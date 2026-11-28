@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T20:35:46.154Z",
+  "updatedAt": "2026-11-28T21:40:44.181Z",
   "groups": {
     "kem:1.1": {
       "today": {
@@ -11828,7 +11828,7 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -11920,7 +11920,7 @@
         ],
         "totalOnHours": 18,
         "totalOffHours": 6,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:1.2": {
@@ -12006,7 +12006,7 @@
         ],
         "totalOnHours": 16.5,
         "totalOffHours": 7.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -12098,7 +12098,7 @@
         ],
         "totalOnHours": 18,
         "totalOffHours": 6,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:2.1": {
@@ -12200,7 +12200,7 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -12284,7 +12284,7 @@
         ],
         "totalOnHours": 18,
         "totalOffHours": 6,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:2.2": {
@@ -12386,7 +12386,7 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -12478,7 +12478,7 @@
         ],
         "totalOnHours": 16.5,
         "totalOffHours": 7.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:3.1": {
@@ -12588,7 +12588,7 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -12688,7 +12688,7 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:3.2": {
@@ -12790,7 +12790,7 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -12890,7 +12890,7 @@
         ],
         "totalOnHours": 17,
         "totalOffHours": 7,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:4.1": {
@@ -13000,7 +13000,7 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -13100,7 +13100,7 @@
         ],
         "totalOnHours": 17.5,
         "totalOffHours": 6.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:4.2": {
@@ -13202,7 +13202,7 @@
         ],
         "totalOnHours": 16.5,
         "totalOffHours": 7.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -13302,7 +13302,7 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:5.1": {
@@ -13396,16 +13396,16 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -13455,10 +13455,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 510,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 510,
+            "start": "01:30",
             "end": "08:30",
-            "durationHours": 8.5,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -13494,9 +13502,9 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 21:54"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:5.2": {
@@ -13582,7 +13590,7 @@
         ],
         "totalOnHours": 17.5,
         "totalOffHours": 6.5,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
@@ -13682,7 +13690,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:6.1": {
@@ -13776,16 +13784,16 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -13835,10 +13843,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 510,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 510,
+            "start": "01:30",
             "end": "08:30",
-            "durationHours": 8.5,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -13874,9 +13890,9 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 16.5,
-        "totalOffHours": 7.5,
-        "updatedAt": "28.11.2026 21:54"
+        "totalOnHours": 15,
+        "totalOffHours": 9,
+        "updatedAt": "28.11.2026 23:26"
       }
     },
     "krem:6.2": {
@@ -13970,16 +13986,16 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 21:54"
+        "updatedAt": "28.11.2026 23:26"
       },
       "tomorrow": {
         "dateKey": "2026-11-29",
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -14029,10 +14045,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 600,
+            "start": "01:30",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -14068,9 +14092,9 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026 21:54"
+        "totalOnHours": 14.5,
+        "totalOffHours": 9.5,
+        "updatedAt": "28.11.2026 23:26"
       }
     }
   },
@@ -14126,6 +14150,33 @@
     "ios_abdd5bf3856b45d1bbadd9d9e30ed626|addr_1794899324245:change:2026-11-28:ononononononononononononononononoffoffoffoffoffoffoffoffononononononononononoffoffoffoffoffoffoffoffoffoffonononon:ononononononononononononoffoffoffoffoffoffoffoffononononononononononoffoffoffoffoffoffoffoffoffoffonononononononon": "2026-11-28T20:30:48.356Z"
   },
   "recentChanges": [
+    {
+      "id": "krem:6.2:1795902044180:tomorrow",
+      "groupKey": "krem:6.2",
+      "region": "krem",
+      "group": "6.2",
+      "dayLabel": "Завтра",
+      "summaryText": "Завтра: було (10:00–13:30, 18:30–23:00) → стало (00:00–01:30, 10:00–13:30, 18:30–23:00)",
+      "detectedAt": "2026-11-28T21:40:44.180Z"
+    },
+    {
+      "id": "krem:6.1:1795902044180:tomorrow",
+      "groupKey": "krem:6.1",
+      "region": "krem",
+      "group": "6.1",
+      "dayLabel": "Завтра",
+      "summaryText": "Завтра: було (08:30–12:30, 18:30–22:00) → стало (00:00–01:30, 08:30–12:30, 18:30–22:00)",
+      "detectedAt": "2026-11-28T21:40:44.180Z"
+    },
+    {
+      "id": "krem:5.1:1795902044180:tomorrow",
+      "groupKey": "krem:5.1",
+      "region": "krem",
+      "group": "5.1",
+      "dayLabel": "Завтра",
+      "summaryText": "Завтра: було (08:30–13:30, 19:30–23:00) → стало (00:00–01:30, 08:30–13:30, 19:30–23:00)",
+      "detectedAt": "2026-11-28T21:40:44.180Z"
+    },
     {
       "id": "kem:9.1:1795897848129:tomorrow",
       "groupKey": "kem:9.1",
@@ -14367,33 +14418,6 @@
       "group": "4.1",
       "dayLabel": "Завтра",
       "summaryText": "Завтра: було (Очікується публікація графіка) → стало (10:30–15:30, 20:30–24:00)",
-      "detectedAt": "2026-11-28T20:30:48.129Z"
-    },
-    {
-      "id": "kem:39.1:1795897848129:tomorrow",
-      "groupKey": "kem:39.1",
-      "region": "kem",
-      "group": "39.1",
-      "dayLabel": "Завтра",
-      "summaryText": "Завтра: було (Очікується публікація графіка) → стало (10:00–15:00, 19:30–24:00)",
-      "detectedAt": "2026-11-28T20:30:48.129Z"
-    },
-    {
-      "id": "kem:38.1:1795897848129:tomorrow",
-      "groupKey": "kem:38.1",
-      "region": "kem",
-      "group": "38.1",
-      "dayLabel": "Завтра",
-      "summaryText": "Завтра: було (Очікується публікація графіка) → стало (10:00–14:30, 19:00–24:00)",
-      "detectedAt": "2026-11-28T20:30:48.129Z"
-    },
-    {
-      "id": "kem:37.1:1795897848129:tomorrow",
-      "groupKey": "kem:37.1",
-      "region": "kem",
-      "group": "37.1",
-      "dayLabel": "Завтра",
-      "summaryText": "Завтра: було (Очікується публікація графіка) → стало (09:30–14:00, 18:30–22:00)",
       "detectedAt": "2026-11-28T20:30:48.129Z"
     }
   ]
