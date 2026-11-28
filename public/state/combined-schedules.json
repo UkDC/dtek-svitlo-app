@@ -102,12 +102,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -128,15 +128,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -146,13 +137,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -161,51 +161,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1110,
-            "endMinutes": 1320,
-            "start": "18:30",
-            "end": "22:00",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "10.1": {
       "groupKey": "GPV10.1",
@@ -228,8 +196,8 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -268,18 +236,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 420,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "07:00",
+            "durationHours": 7,
             "status": "on"
           },
           {
-            "startMinutes": 360,
+            "startMinutes": 420,
             "endMinutes": 630,
-            "start": "06:00",
+            "start": "07:00",
             "end": "10:30",
-            "durationHours": 4.5,
+            "durationHours": 3.5,
             "status": "off"
           },
           {
@@ -307,14 +275,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -328,15 +296,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -347,16 +306,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -368,51 +336,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "11.1": {
       "groupKey": "GPV11.1",
@@ -516,12 +452,12 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -541,32 +477,32 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -575,51 +511,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 540,
-            "start": "00:00",
-            "end": "09:00",
-            "durationHours": 9,
-            "status": "on"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 810,
-            "start": "09:00",
-            "end": "13:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 960,
-            "start": "13:30",
-            "end": "16:00",
-            "durationHours": 2.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 960,
-            "endMinutes": 1320,
-            "start": "16:00",
-            "end": "22:00",
-            "durationHours": 6,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 13.5,
-        "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "12.1": {
       "groupKey": "GPV12.1",
@@ -723,12 +627,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -749,15 +653,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -765,16 +660,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on"
@@ -782,51 +686,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1050,
-            "start": "14:00",
-            "end": "17:30",
-            "durationHours": 3.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "13.1": {
       "groupKey": "GPV13.1",
@@ -930,12 +802,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -956,15 +828,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -974,13 +837,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -989,51 +861,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1110,
-            "endMinutes": 1320,
-            "start": "18:30",
-            "end": "22:00",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "14.1": {
       "groupKey": "GPV14.1",
@@ -1044,8 +884,8 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1096,10 +936,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 600,
+            "start": "01:00",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 9,
             "status": "on"
           },
           {
@@ -1127,14 +975,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -1156,15 +1004,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -1174,57 +1013,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 870,
-            "start": "10:00",
-            "end": "14:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1140,
-            "start": "14:30",
-            "end": "19:00",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "15.1": {
       "groupKey": "GPV15.1",
@@ -1235,9 +1059,9 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1287,10 +1111,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 600,
+            "start": "01:30",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -1318,14 +1150,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -1347,16 +1179,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -1366,56 +1188,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1170,
-            "start": "15:00",
-            "end": "19:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "16.1": {
       "groupKey": "GPV16.1",
@@ -1428,13 +1236,13 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1478,10 +1286,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "on"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 270,
+            "start": "01:00",
+            "end": "04:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 630,
+            "start": "04:30",
             "end": "10:30",
-            "durationHours": 10.5,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -1509,14 +1333,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -1539,16 +1363,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -1559,54 +1373,40 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
-            "start": "00:00",
-            "end": "10:30",
-            "durationHours": 10.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "17.1": {
       "groupKey": "GPV17.1",
@@ -1620,15 +1420,15 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1669,10 +1469,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 360,
+            "start": "01:30",
+            "end": "06:00",
+            "durationHours": 4.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 810,
+            "start": "06:00",
             "end": "13:30",
-            "durationHours": 13.5,
+            "durationHours": 7.5,
             "status": "on"
           },
           {
@@ -1700,14 +1516,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -1736,14 +1552,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -1754,50 +1562,34 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
-            "start": "00:00",
-            "end": "13:30",
-            "durationHours": 13.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 1050,
-            "start": "13:30",
-            "end": "17:30",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "18.1": {
       "groupKey": "GPV18.1",
@@ -1817,11 +1609,11 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1860,10 +1652,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
+            "endMinutes": 270,
             "start": "00:00",
+            "end": "04:30",
+            "durationHours": 4.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 420,
+            "start": "04:30",
+            "end": "07:00",
+            "durationHours": 2.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 840,
+            "start": "07:00",
             "end": "14:00",
-            "durationHours": 14,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -1883,14 +1691,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 17,
+        "totalOffHours": 7,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -1920,15 +1728,15 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -1944,35 +1752,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
-            "start": "00:00",
-            "end": "14:00",
-            "durationHours": 14,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1110,
             "endMinutes": 1440,
-            "start": "18:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "19.1": {
       "groupKey": "GPV19.1",
@@ -2076,12 +1868,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -2095,12 +1887,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2111,16 +1897,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -2135,51 +1927,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 540,
-            "start": "06:00",
-            "end": "09:00",
-            "durationHours": 3,
-            "status": "off"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 840,
-            "start": "09:00",
-            "end": "14:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1140,
-            "start": "14:00",
-            "end": "19:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "2.1": {
       "groupKey": "GPV2.1",
@@ -2190,8 +1950,8 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -2242,10 +2002,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 600,
+            "start": "01:00",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 9,
             "status": "on"
           },
           {
@@ -2273,14 +2041,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -2302,15 +2070,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2320,57 +2079,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 870,
-            "start": "10:00",
-            "end": "14:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1140,
-            "start": "14:30",
-            "end": "19:00",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "20.1": {
       "groupKey": "GPV20.1",
@@ -2474,12 +2218,12 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -2493,13 +2237,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2510,16 +2247,23 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -2533,51 +2277,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 570,
-            "start": "06:00",
-            "end": "09:30",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 870,
-            "start": "09:30",
-            "end": "14:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1170,
-            "start": "14:30",
-            "end": "19:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "21.1": {
       "groupKey": "GPV21.1",
@@ -2681,12 +2393,12 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -2700,14 +2412,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2718,16 +2422,24 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -2740,51 +2452,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 600,
-            "start": "06:00",
-            "end": "10:00",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1200,
-            "start": "15:00",
-            "end": "20:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1200,
             "endMinutes": 1440,
-            "start": "20:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "22.1": {
       "groupKey": "GPV22.1",
@@ -2807,8 +2487,8 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -2847,18 +2527,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 420,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "07:00",
+            "durationHours": 7,
             "status": "on"
           },
           {
-            "startMinutes": 360,
+            "startMinutes": 420,
             "endMinutes": 630,
-            "start": "06:00",
+            "start": "07:00",
             "end": "10:30",
-            "durationHours": 4.5,
+            "durationHours": 3.5,
             "status": "off"
           },
           {
@@ -2886,14 +2566,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -2907,15 +2587,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2926,16 +2597,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -2947,51 +2627,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "23.1": {
       "groupKey": "GPV23.1",
@@ -3095,12 +2743,12 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -3120,32 +2768,32 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -3154,51 +2802,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 540,
-            "start": "00:00",
-            "end": "09:00",
-            "durationHours": 9,
-            "status": "on"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 810,
-            "start": "09:00",
-            "end": "13:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 960,
-            "start": "13:30",
-            "end": "16:00",
-            "durationHours": 2.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 960,
-            "endMinutes": 1320,
-            "start": "16:00",
-            "end": "22:00",
-            "durationHours": 6,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 13.5,
-        "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "24.1": {
       "groupKey": "GPV24.1",
@@ -3302,12 +2918,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -3328,15 +2944,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -3344,16 +2951,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on"
@@ -3361,51 +2977,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1050,
-            "start": "14:00",
-            "end": "17:30",
-            "durationHours": 3.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "25.1": {
       "groupKey": "GPV25.1",
@@ -3509,12 +3093,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -3535,15 +3119,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -3553,13 +3128,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -3568,51 +3152,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1110,
-            "endMinutes": 1320,
-            "start": "18:30",
-            "end": "22:00",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "26.1": {
       "groupKey": "GPV26.1",
@@ -3623,8 +3175,8 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -3675,10 +3227,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 600,
+            "start": "01:00",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 9,
             "status": "on"
           },
           {
@@ -3706,14 +3266,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -3735,15 +3295,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -3753,57 +3304,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 870,
-            "start": "10:00",
-            "end": "14:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1140,
-            "start": "14:30",
-            "end": "19:00",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "27.1": {
       "groupKey": "GPV27.1",
@@ -3814,9 +3350,9 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -3866,10 +3402,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 600,
+            "start": "01:30",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -3897,14 +3441,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -3926,16 +3470,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -3945,56 +3479,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1170,
-            "start": "15:00",
-            "end": "19:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "28.1": {
       "groupKey": "GPV28.1",
@@ -4007,13 +3527,13 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4057,10 +3577,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "on"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 270,
+            "start": "01:00",
+            "end": "04:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 630,
+            "start": "04:30",
             "end": "10:30",
-            "durationHours": 10.5,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -4088,14 +3624,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -4118,16 +3654,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -4138,54 +3664,40 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
-            "start": "00:00",
-            "end": "10:30",
-            "durationHours": 10.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "29.1": {
       "groupKey": "GPV29.1",
@@ -4199,15 +3711,15 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4248,10 +3760,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 360,
+            "start": "01:30",
+            "end": "06:00",
+            "durationHours": 4.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 810,
+            "start": "06:00",
             "end": "13:30",
-            "durationHours": 13.5,
+            "durationHours": 7.5,
             "status": "on"
           },
           {
@@ -4279,14 +3807,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -4315,14 +3843,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -4333,50 +3853,34 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
-            "start": "00:00",
-            "end": "13:30",
-            "durationHours": 13.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 1050,
-            "start": "13:30",
-            "end": "17:30",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "3.1": {
       "groupKey": "GPV3.1",
@@ -4387,9 +3891,9 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4439,10 +3943,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 600,
+            "start": "01:30",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -4470,14 +3982,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -4499,16 +4011,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -4518,56 +4020,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1170,
-            "start": "15:00",
-            "end": "19:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "30.1": {
       "groupKey": "GPV30.1",
@@ -4587,11 +4075,11 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4630,10 +4118,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
+            "endMinutes": 270,
             "start": "00:00",
+            "end": "04:30",
+            "durationHours": 4.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 420,
+            "start": "04:30",
+            "end": "07:00",
+            "durationHours": 2.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 840,
+            "start": "07:00",
             "end": "14:00",
-            "durationHours": 14,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -4653,14 +4157,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 17,
+        "totalOffHours": 7,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -4690,15 +4194,15 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -4714,35 +4218,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
-            "start": "00:00",
-            "end": "14:00",
-            "durationHours": 14,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1110,
             "endMinutes": 1440,
-            "start": "18:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "31.1": {
       "groupKey": "GPV31.1",
@@ -4846,12 +4334,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -4865,12 +4353,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -4881,16 +4363,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -4905,51 +4393,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 540,
-            "start": "06:00",
-            "end": "09:00",
-            "durationHours": 3,
-            "status": "off"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 840,
-            "start": "09:00",
-            "end": "14:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1140,
-            "start": "14:00",
-            "end": "19:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "32.1": {
       "groupKey": "GPV32.1",
@@ -5053,12 +4509,12 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -5072,13 +4528,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -5089,16 +4538,23 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -5112,51 +4568,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 570,
-            "start": "06:00",
-            "end": "09:30",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 870,
-            "start": "09:30",
-            "end": "14:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1170,
-            "start": "14:30",
-            "end": "19:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "33.1": {
       "groupKey": "GPV33.1",
@@ -5260,12 +4684,12 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -5279,14 +4703,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -5297,16 +4713,24 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -5319,51 +4743,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 600,
-            "start": "06:00",
-            "end": "10:00",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1200,
-            "start": "15:00",
-            "end": "20:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1200,
             "endMinutes": 1440,
-            "start": "20:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "34.1": {
       "groupKey": "GPV34.1",
@@ -5386,8 +4778,8 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -5426,18 +4818,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 420,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "07:00",
+            "durationHours": 7,
             "status": "on"
           },
           {
-            "startMinutes": 360,
+            "startMinutes": 420,
             "endMinutes": 630,
-            "start": "06:00",
+            "start": "07:00",
             "end": "10:30",
-            "durationHours": 4.5,
+            "durationHours": 3.5,
             "status": "off"
           },
           {
@@ -5465,14 +4857,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -5486,15 +4878,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -5505,16 +4888,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -5526,51 +4918,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "35.1": {
       "groupKey": "GPV35.1",
@@ -5674,12 +5034,12 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -5699,32 +5059,32 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -5733,51 +5093,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 540,
-            "start": "00:00",
-            "end": "09:00",
-            "durationHours": 9,
-            "status": "on"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 810,
-            "start": "09:00",
-            "end": "13:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 960,
-            "start": "13:30",
-            "end": "16:00",
-            "durationHours": 2.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 960,
-            "endMinutes": 1320,
-            "start": "16:00",
-            "end": "22:00",
-            "durationHours": 6,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 13.5,
-        "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "36.1": {
       "groupKey": "GPV36.1",
@@ -5881,12 +5209,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -5907,15 +5235,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -5923,16 +5242,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on"
@@ -5940,51 +5268,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1050,
-            "start": "14:00",
-            "end": "17:30",
-            "durationHours": 3.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "37.1": {
       "groupKey": "GPV37.1",
@@ -6088,12 +5384,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -6114,15 +5410,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -6132,13 +5419,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -6147,51 +5443,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1110,
-            "endMinutes": 1320,
-            "start": "18:30",
-            "end": "22:00",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "38.1": {
       "groupKey": "GPV38.1",
@@ -6202,8 +5466,8 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6254,10 +5518,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 600,
+            "start": "01:00",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 9,
             "status": "on"
           },
           {
@@ -6285,14 +5557,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -6314,15 +5586,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -6332,57 +5595,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 870,
-            "start": "10:00",
-            "end": "14:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1140,
-            "start": "14:30",
-            "end": "19:00",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "39.1": {
       "groupKey": "GPV39.1",
@@ -6393,9 +5641,9 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6445,10 +5693,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 600,
+            "start": "01:30",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -6476,14 +5732,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -6505,16 +5761,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -6524,56 +5770,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1170,
-            "start": "15:00",
-            "end": "19:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "4.1": {
       "groupKey": "GPV4.1",
@@ -6586,13 +5818,13 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6636,10 +5868,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "on"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 270,
+            "start": "01:00",
+            "end": "04:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 630,
+            "start": "04:30",
             "end": "10:30",
-            "durationHours": 10.5,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -6667,14 +5915,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -6697,16 +5945,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -6717,54 +5955,40 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
-            "start": "00:00",
-            "end": "10:30",
-            "durationHours": 10.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "40.1": {
       "groupKey": "GPV40.1",
@@ -6777,13 +6001,13 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6827,10 +6051,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "on"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 270,
+            "start": "01:00",
+            "end": "04:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 630,
+            "start": "04:30",
             "end": "10:30",
-            "durationHours": 10.5,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -6858,14 +6098,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -6888,16 +6128,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -6908,54 +6138,40 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
-            "start": "00:00",
-            "end": "10:30",
-            "durationHours": 10.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "41.1": {
       "groupKey": "GPV41.1",
@@ -6969,15 +6185,15 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -7018,10 +6234,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 360,
+            "start": "01:30",
+            "end": "06:00",
+            "durationHours": 4.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 810,
+            "start": "06:00",
             "end": "13:30",
-            "durationHours": 13.5,
+            "durationHours": 7.5,
             "status": "on"
           },
           {
@@ -7049,14 +6281,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -7085,14 +6317,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -7103,50 +6327,34 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
-            "start": "00:00",
-            "end": "13:30",
-            "durationHours": 13.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 1050,
-            "start": "13:30",
-            "end": "17:30",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "42.1": {
       "groupKey": "GPV42.1",
@@ -7166,11 +6374,11 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -7209,10 +6417,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
+            "endMinutes": 270,
             "start": "00:00",
+            "end": "04:30",
+            "durationHours": 4.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 420,
+            "start": "04:30",
+            "end": "07:00",
+            "durationHours": 2.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 840,
+            "start": "07:00",
             "end": "14:00",
-            "durationHours": 14,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -7232,14 +6456,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 17,
+        "totalOffHours": 7,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -7269,15 +6493,15 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -7293,35 +6517,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
-            "start": "00:00",
-            "end": "14:00",
-            "durationHours": 14,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1110,
             "endMinutes": 1440,
-            "start": "18:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "43.1": {
       "groupKey": "GPV43.1",
@@ -7425,12 +6633,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -7444,12 +6652,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -7460,16 +6662,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -7484,51 +6692,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 540,
-            "start": "06:00",
-            "end": "09:00",
-            "durationHours": 3,
-            "status": "off"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 840,
-            "start": "09:00",
-            "end": "14:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1140,
-            "start": "14:00",
-            "end": "19:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "44.1": {
       "groupKey": "GPV44.1",
@@ -7632,12 +6808,12 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -7651,13 +6827,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -7668,16 +6837,23 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -7691,51 +6867,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 570,
-            "start": "06:00",
-            "end": "09:30",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 870,
-            "start": "09:30",
-            "end": "14:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1170,
-            "start": "14:30",
-            "end": "19:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "45.1": {
       "groupKey": "GPV45.1",
@@ -7839,12 +6983,12 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -7858,14 +7002,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -7876,16 +7012,24 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -7898,51 +7042,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 600,
-            "start": "06:00",
-            "end": "10:00",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1200,
-            "start": "15:00",
-            "end": "20:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1200,
             "endMinutes": 1440,
-            "start": "20:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "46.1": {
       "groupKey": "GPV46.1",
@@ -7965,8 +7077,8 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -8005,18 +7117,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 420,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "07:00",
+            "durationHours": 7,
             "status": "on"
           },
           {
-            "startMinutes": 360,
+            "startMinutes": 420,
             "endMinutes": 630,
-            "start": "06:00",
+            "start": "07:00",
             "end": "10:30",
-            "durationHours": 4.5,
+            "durationHours": 3.5,
             "status": "off"
           },
           {
@@ -8044,14 +7156,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -8065,15 +7177,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -8084,16 +7187,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -8105,51 +7217,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "47.1": {
       "groupKey": "GPV47.1",
@@ -8253,12 +7333,12 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -8278,32 +7358,32 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -8312,51 +7392,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 540,
-            "start": "00:00",
-            "end": "09:00",
-            "durationHours": 9,
-            "status": "on"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 810,
-            "start": "09:00",
-            "end": "13:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 960,
-            "start": "13:30",
-            "end": "16:00",
-            "durationHours": 2.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 960,
-            "endMinutes": 1320,
-            "start": "16:00",
-            "end": "22:00",
-            "durationHours": 6,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 13.5,
-        "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "48.1": {
       "groupKey": "GPV48.1",
@@ -8460,12 +7508,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -8486,15 +7534,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -8502,16 +7541,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on"
@@ -8519,51 +7567,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1050,
-            "start": "14:00",
-            "end": "17:30",
-            "durationHours": 3.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "49.1": {
       "groupKey": "GPV49.1",
@@ -8667,12 +7683,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -8693,15 +7709,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -8711,13 +7718,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -8726,51 +7742,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1110,
-            "endMinutes": 1320,
-            "start": "18:30",
-            "end": "22:00",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "5.1": {
       "groupKey": "GPV5.1",
@@ -8784,15 +7768,15 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -8833,10 +7817,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 360,
+            "start": "01:30",
+            "end": "06:00",
+            "durationHours": 4.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 810,
+            "start": "06:00",
             "end": "13:30",
-            "durationHours": 13.5,
+            "durationHours": 7.5,
             "status": "on"
           },
           {
@@ -8864,14 +7864,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -8900,14 +7900,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -8918,50 +7910,34 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
-            "start": "00:00",
-            "end": "13:30",
-            "durationHours": 13.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 1050,
-            "start": "13:30",
-            "end": "17:30",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "50.1": {
       "groupKey": "GPV50.1",
@@ -8972,8 +7948,8 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9024,10 +8000,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 600,
+            "start": "01:00",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 9,
             "status": "on"
           },
           {
@@ -9055,14 +8039,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -9084,15 +8068,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -9102,57 +8077,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 870,
-            "start": "10:00",
-            "end": "14:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1140,
-            "start": "14:30",
-            "end": "19:00",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "51.1": {
       "groupKey": "GPV51.1",
@@ -9163,9 +8123,9 @@
         "timestamp": 1795903200,
         "status": "ScheduleApplies",
         "slots": [
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9215,10 +8175,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 600,
+            "start": "01:30",
             "end": "10:00",
-            "durationHours": 10,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -9246,14 +8214,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -9275,16 +8243,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -9294,56 +8252,42 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 600,
-            "start": "00:00",
-            "end": "10:00",
-            "durationHours": 10,
-            "status": "on"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1170,
-            "start": "15:00",
-            "end": "19:30",
-            "durationHours": 4.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "52.1": {
       "groupKey": "GPV52.1",
@@ -9356,13 +8300,13 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9406,10 +8350,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
+            "endMinutes": 60,
             "start": "00:00",
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "on"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 270,
+            "start": "01:00",
+            "end": "04:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 630,
+            "start": "04:30",
             "end": "10:30",
-            "durationHours": 10.5,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -9437,14 +8397,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -9467,16 +8427,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -9487,54 +8437,40 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 630,
-            "start": "00:00",
-            "end": "10:30",
-            "durationHours": 10.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "53.1": {
       "groupKey": "GPV53.1",
@@ -9548,15 +8484,15 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9597,10 +8533,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
+            "endMinutes": 90,
             "start": "00:00",
+            "end": "01:30",
+            "durationHours": 1.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 90,
+            "endMinutes": 360,
+            "start": "01:30",
+            "end": "06:00",
+            "durationHours": 4.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 810,
+            "start": "06:00",
             "end": "13:30",
-            "durationHours": 13.5,
+            "durationHours": 7.5,
             "status": "on"
           },
           {
@@ -9628,14 +8580,14 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -9664,14 +8616,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -9682,50 +8626,34 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 810,
-            "start": "00:00",
-            "end": "13:30",
-            "durationHours": 13.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 1050,
-            "start": "13:30",
-            "end": "17:30",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
-            "status": "off"
+            "durationHours": 24,
+            "status": "on"
           }
         ],
-        "totalOnHours": 18.5,
-        "totalOffHours": 5.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "54.1": {
       "groupKey": "GPV54.1",
@@ -9745,11 +8673,11 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9788,10 +8716,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
+            "endMinutes": 270,
             "start": "00:00",
+            "end": "04:30",
+            "durationHours": 4.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 420,
+            "start": "04:30",
+            "end": "07:00",
+            "durationHours": 2.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 840,
+            "start": "07:00",
             "end": "14:00",
-            "durationHours": 14,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -9811,14 +8755,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 17,
+        "totalOffHours": 7,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -9848,15 +8792,15 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -9872,35 +8816,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
-            "start": "00:00",
-            "end": "14:00",
-            "durationHours": 14,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1110,
             "endMinutes": 1440,
-            "start": "18:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "55.1": {
       "groupKey": "GPV55.1",
@@ -10004,12 +8932,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -10023,12 +8951,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -10039,16 +8961,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -10063,51 +8991,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 540,
-            "start": "06:00",
-            "end": "09:00",
-            "durationHours": 3,
-            "status": "off"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 840,
-            "start": "09:00",
-            "end": "14:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1140,
-            "start": "14:00",
-            "end": "19:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "56.1": {
       "groupKey": "GPV56.1",
@@ -10211,12 +9107,12 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -10230,13 +9126,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -10247,16 +9136,23 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -10270,51 +9166,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 570,
-            "start": "06:00",
-            "end": "09:30",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 870,
-            "start": "09:30",
-            "end": "14:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1170,
-            "start": "14:30",
-            "end": "19:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "57.1": {
       "groupKey": "GPV57.1",
@@ -10418,12 +9282,12 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -10437,14 +9301,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -10455,16 +9311,24 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -10477,51 +9341,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 600,
-            "start": "06:00",
-            "end": "10:00",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1200,
-            "start": "15:00",
-            "end": "20:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1200,
             "endMinutes": 1440,
-            "start": "20:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "58.1": {
       "groupKey": "GPV58.1",
@@ -10544,8 +9376,8 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -10584,18 +9416,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 420,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "07:00",
+            "durationHours": 7,
             "status": "on"
           },
           {
-            "startMinutes": 360,
+            "startMinutes": 420,
             "endMinutes": 630,
-            "start": "06:00",
+            "start": "07:00",
             "end": "10:30",
-            "durationHours": 4.5,
+            "durationHours": 3.5,
             "status": "off"
           },
           {
@@ -10623,14 +9455,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -10644,15 +9476,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -10663,16 +9486,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -10684,51 +9516,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 930,
-            "start": "10:30",
-            "end": "15:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 930,
-            "endMinutes": 1230,
-            "start": "15:30",
-            "end": "20:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1230,
             "endMinutes": 1440,
-            "start": "20:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 3.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "59.1": {
       "groupKey": "GPV59.1",
@@ -10832,12 +9632,12 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -10857,32 +9657,32 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -10891,51 +9691,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 540,
-            "start": "00:00",
-            "end": "09:00",
-            "durationHours": 9,
-            "status": "on"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 810,
-            "start": "09:00",
-            "end": "13:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 810,
-            "endMinutes": 960,
-            "start": "13:30",
-            "end": "16:00",
-            "durationHours": 2.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 960,
-            "endMinutes": 1320,
-            "start": "16:00",
-            "end": "22:00",
-            "durationHours": 6,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 2,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 13.5,
-        "totalOffHours": 10.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "6.1": {
       "groupKey": "GPV6.1",
@@ -10955,11 +9723,11 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10998,10 +9766,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
+            "endMinutes": 270,
             "start": "00:00",
+            "end": "04:30",
+            "durationHours": 4.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 270,
+            "endMinutes": 420,
+            "start": "04:30",
+            "end": "07:00",
+            "durationHours": 2.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 840,
+            "start": "07:00",
             "end": "14:00",
-            "durationHours": 14,
+            "durationHours": 7,
             "status": "on"
           },
           {
@@ -11021,14 +9805,14 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026 22:27"
+        "totalOnHours": 17,
+        "totalOffHours": 7,
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -11058,15 +9842,15 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -11082,35 +9866,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 840,
-            "start": "00:00",
-            "end": "14:00",
-            "durationHours": 14,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1110,
-            "start": "14:00",
-            "end": "18:30",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1110,
             "endMinutes": 1440,
-            "start": "18:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 19.5,
-        "totalOffHours": 4.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "60.1": {
       "groupKey": "GPV60.1",
@@ -11214,12 +9982,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -11240,15 +10008,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -11256,16 +10015,25 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on"
@@ -11273,51 +10041,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
-            "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 840,
-            "start": "09:30",
-            "end": "14:00",
-            "durationHours": 4.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1050,
-            "start": "14:00",
-            "end": "17:30",
-            "durationHours": 3.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 1050,
-            "endMinutes": 1350,
-            "start": "17:30",
-            "end": "22:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1350,
             "endMinutes": 1440,
-            "start": "22:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 1.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "7.1": {
       "groupKey": "GPV7.1",
@@ -11421,12 +10157,12 @@
         ],
         "totalOnHours": 16,
         "totalOffHours": 8,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -11440,12 +10176,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -11456,16 +10186,22 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -11480,51 +10216,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 540,
-            "start": "06:00",
-            "end": "09:00",
-            "durationHours": 3,
-            "status": "off"
-          },
-          {
-            "startMinutes": 540,
-            "endMinutes": 840,
-            "start": "09:00",
-            "end": "14:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 840,
-            "endMinutes": 1140,
-            "start": "14:00",
-            "end": "19:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1140,
             "endMinutes": 1440,
-            "start": "19:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 16,
-        "totalOffHours": 8,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "8.1": {
       "groupKey": "GPV8.1",
@@ -11628,12 +10332,12 @@
         ],
         "totalOnHours": 15.5,
         "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -11647,13 +10351,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -11664,16 +10361,23 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -11687,51 +10391,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 570,
-            "start": "06:00",
-            "end": "09:30",
-            "durationHours": 3.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 570,
-            "endMinutes": 870,
-            "start": "09:30",
-            "end": "14:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 870,
-            "endMinutes": 1170,
-            "start": "14:30",
-            "end": "19:30",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1170,
             "endMinutes": 1440,
-            "start": "19:30",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4.5,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     },
     "9.1": {
       "groupKey": "GPV9.1",
@@ -11835,12 +10507,12 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "28.11.2026 22:27"
+        "updatedAt": "28.11.2026 23:47"
       },
       "tomorrow": {
-        "dateKey": "2026-11-29",
-        "timestamp": 1795903200,
-        "status": "ScheduleApplies",
+        "dateKey": "2026-11-30",
+        "timestamp": 0,
+        "status": "WaitingForSchedule",
         "slots": [
           "on",
           "on",
@@ -11854,14 +10526,6 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -11872,16 +10536,24 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -11894,51 +10566,19 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
-            "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 360,
-            "endMinutes": 600,
-            "start": "06:00",
-            "end": "10:00",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 600,
-            "endMinutes": 900,
-            "start": "10:00",
-            "end": "15:00",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 900,
-            "endMinutes": 1200,
-            "start": "15:00",
-            "end": "20:00",
-            "durationHours": 5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1200,
             "endMinutes": 1440,
-            "start": "20:00",
+            "start": "00:00",
             "end": "24:00",
-            "durationHours": 4,
+            "durationHours": 24,
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "28.11.2026, 22:30"
+        "totalOnHours": 24,
+        "totalOffHours": 0,
+        "updatedAt": "28.11.2026 23:47"
       },
       "source": "ДТЭК Киев + YASNO API v2",
-      "updatedAt": "28.11.2026 22:27"
+      "updatedAt": "28.11.2026 23:47"
     }
   },
   "krem": {
@@ -14103,6 +12743,6 @@
     "6.1",
     "6.2"
   ],
-  "fetchedAt": "2026-11-28T22:00:43.691Z",
+  "fetchedAt": "2026-11-28T22:05:45.055Z",
   "sourceLabel": "Outage-Data Киев + YASNO API v2 + Outage-Data Область"
 }
