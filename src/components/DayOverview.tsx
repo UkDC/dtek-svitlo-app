@@ -5,6 +5,7 @@ import {
   GroupSchedule,
   formatDurationHours,
   getCurrentAddressStatus,
+  parseUpdatedAtToMs,
 } from '../services/scheduleNormalizer';
 import { DayRing } from './DayRing';
 import { LightBulb } from './LightBulb';
@@ -14,6 +15,7 @@ interface DayOverviewProps {
   schedule: GroupSchedule | undefined;
   nowMinutes: number;
   isRefreshing: boolean;
+  fromCache?: boolean;
   onRefresh: () => void;
 }
 
@@ -38,6 +40,7 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
   schedule,
   nowMinutes,
   isRefreshing,
+  fromCache = false,
   onRefresh,
 }) => {
   const [selectedDay, setSelectedDay] = useState<DayKey>('today');
@@ -51,6 +54,9 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
 
   const hasData = day?.status === 'ScheduleApplies';
   const onHours = hasData ? sumHours(day, 'on') : 0;
+  const updatedMs = parseUpdatedAtToMs(schedule?.updatedAt);
+  const isStale = updatedMs !== null && Date.now() - updatedMs > 4 * 60 * 60 * 1000;
+  const sourceShort = schedule?.source?.includes('YASNO') ? 'YASNO' : 'ДТЕК';
 
   const renderCenter = () => {
     if (!schedule || !day) {
@@ -154,14 +160,26 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
       {schedule && (
         <button
           type="button"
-          className="updated-line"
+          className={`updated-line${!isRefreshing && (fromCache || isStale) ? ' is-stale' : ''}`}
           onClick={onRefresh}
           disabled={isRefreshing}
           aria-label="Оновити графік"
         >
           <RefreshCw size={14} className={isRefreshing ? 'spin' : ''} aria-hidden="true" />
-          <span>{isRefreshing ? 'Оновлюємо…' : `Дані ДТЕК від ${schedule.updatedAt}`}</span>
+          <span>
+            {isRefreshing
+              ? 'Оновлюємо…'
+              : fromCache
+              ? `Офлайн · ${sourceShort} від ${schedule.updatedAt}`
+              : isStale
+              ? `Дані ${sourceShort} від ${schedule.updatedAt} · застарілі`
+              : `Дані ${sourceShort} від ${schedule.updatedAt}`}
+          </span>
         </button>
+      )}
+
+      {schedule?.emergencyNote && day?.status !== 'EmergencyShutdowns' && (
+        <p className="region-notice">{schedule.emergencyNote}</p>
       )}
     </section>
   );

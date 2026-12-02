@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { handleRequest, YASNO_BASE } from '../cloudflare/address/src/handler';
+import { handleRequest, YASNO_BASE, YASNO_SCHEDULES_URL } from '../cloudflare/address/src/handler';
 
 const ORIGIN = 'https://ukdc.github.io';
 const req = (path: string, init: RequestInit = {}) =>
@@ -9,7 +9,7 @@ function mockUpstream(map: Record<string, unknown>) {
   const calls: string[] = [];
   const fetchImpl = async (url: string) => {
     calls.push(url);
-    const rel = url.replace(YASNO_BASE, '');
+    const rel = url === YASNO_SCHEDULES_URL ? '/kyiv-schedules' : url.replace(YASNO_BASE, '');
     if (rel in map) {
       return new Response(JSON.stringify(map[rel]), { status: 200 });
     }
@@ -68,13 +68,44 @@ describe('address proxy (YASNO, Kyiv only)', () => {
       '/streets?regionId=25&dsoId=902&query=%D0%A5%D1%80%D0%B5%D1%89': [{ id: 7, value: 'вул. Хрещатик' }],
       '/houses?regionId=25&dsoId=902&streetId=7&query=1': [{ id: 70, value: '1' }],
       '/group?regionId=25&dsoId=902&streetId=7&houseId=70': { group: 36, subgroup: 1 },
+      '/kyiv-schedules': { '1.1': { today: { status: 'ScheduleApplies', slots: [] } } },
     });
     const res = await handleRequest(req('/diag'), fetchImpl);
     const body: any = await res.json();
     expect(body.streets).toEqual({ status: 200, count: 1 });
     expect(body.group.sample).toEqual({ group: 36, subgroup: 1 });
+    expect(body.kyivSchedules).toEqual({ status: 200, groups: 1 });
     // DTEK pages are not in the mock -> reported as status 404 flags, never an exception
     expect(body.dtekKem.status).toBe(404);
     expect(body.dtekKrem.hasSchedule).toBe(false);
+  });
+
+  it('forwards /kyiv-schedules with CORS and 60s cache', async () => {
+    const sample = { '1.1': { today: { status: 'EmergencyShutdowns', slots: [], date: '2026-12-02T00:00:00+02:00' } } };
+    const { fetchImpl, calls } = mockUpstream({ '/kyiv-schedules': sample });
+    const res = await handleRequest(req('/kyiv-schedules', { headers: { Origin: ORIGIN } }), fetchImpl);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe(ORIGIN);
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=60');
+    expect(await res.json()).toEqual(sample);
+    expect(calls).toEqual([YASNO_SCHEDULES_URL]);
+  });
+
+  it('rejects foreign origin and maps bad /kyiv-schedules upstream to 502', async () => {
+    const { fetchImpl } = mockUpstream({ '/kyiv-schedules': {} });
+    const badOrigin = await handleRequest(
+      req('/kyiv-schedules', { headers: { Origin: 'https://evil.example' } }),
+      fetchImpl
+    );
+    expect(badOrigin.status).toBe(403);
+
+    const badBody = await handleRequest(req('/kyiv-schedules', { headers: { Origin: ORIGIN } }), fetchImpl);
+    expect(badBody.status).toBe(502);
+
+    const errUpstream = await handleRequest(
+      req('/kyiv-schedules', { headers: { Origin: ORIGIN } }),
+      async () => new Response('err', { status: 500 })
+    );
+    expect(errUpstream.status).toBe(502);
   });
 });

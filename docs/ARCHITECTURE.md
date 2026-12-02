@@ -10,7 +10,7 @@
 ## 1. Продуктовые требования (утверждены владельцем)
 
 - Название строго **«Світло»** (`index.html`, `manifest.webmanifest`, шапка, пуши). Интерфейс на украинском.
-- Регионы: Киев `kem` (ДТЕК Київські електромережі, группы `1.1`–`60.2`) и Киевская область `krem` (ДТЕК Київські регіональні, `1.1`–`6.2`).
+- Регионы: Киев `kem` (ДТЕК Київські електромережі, фактически 60 групп `1.1`–`60.1`) и Киевская область `krem` (ДТЕК Київські регіональні, `1.1`–`6.2`).
 - Несколько адресов с произвольным названием («Дім», «Дача»); редактирование, удаление. Название — единственное, что от адреса попадает в пуш.
 - Группа определяется **автоматически по адресу** (Киев — YASNO, область — сайт ДТЕК); ручная сетка групп — только после неудачи (H6, H8).
 - Главный экран (дизайн B «Кільце доби»): кольцо-циферблат (под ним ничего лишнего: ни легенды, ни строк, ни плашек «Нагадаємо близько …» / «Графік оновлено протягом дня» — список по часам должен влезать без прокрутки; напоминания и изменения графика приходят пушами), вкладки **только «Сьогодні» и «Завтра»**, список интервалов. **Без таймера обратного отсчёта**, без недели.
@@ -27,23 +27,27 @@
 
 ### 2.1 Графики в приложении (`src/services/clientScheduleApi.ts` → `fetchAllSchedules`)
 Браузер на `ukdc.github.io` не может обращаться к YASNO/ДТЕК напрямую (нет CORS). Поэтому:
-1. `./api/schedules` — есть только у локального Express (`server/index.ts`); на Pages падает, это нормально.
-2. **Живые зеркала** `Baskerville42/outage-data-ua` (`raw.githubusercontent.com/.../data/kyiv.json`, `kyiv-region.json`, CORS `*`, обновляются сторонним проектом) — основной источник интервалов.
-3. **Снимок сервера** `state/combined-schedules.json` из `main` через `raw.githubusercontent.com/UkDC/dtek-svitlo-app/main/...` — свежий (бот коммитит при изменениях). Отсюда берётся флаг `EmergencyShutdowns` (YASNO, Киев) — `carryEmergencyFlag`. Группы, которых нет в живых данных, берутся из снимка.
-4. Копия снимка на Pages (`./state/combined-schedules.json`) — **заморожена на момент деплоя**; читается только если `main` недоступен, её флаг экстренности на живые данные не переносится (H16).
-5. Кэш в `localStorage` (`svitlo_cached_schedules_v1`) + перенос через полночь (`rolloverBundle`).
+1. `./api/schedules` — есть только в локальной разработке (`DEV`/`localhost`, Express `server/index.ts`); в продакшене на Pages не запрашивается.
+2. **Прямой канал Киева (YASNO API v2):** Worker `svitlo-address` (`/kyiv-schedules`, Edge-кэш 60 с) — канонический основной источник для Киева (`kem`, без привязки к циклу `push-check` и `outage-data-ua`).
+3. **Живые зеркала** `Baskerville42/outage-data-ua` (`raw.githubusercontent.com/.../data/kyiv.json`, `kyiv-region.json`, CORS `*`) — основной клиентский источник для области (`krem`, включая `attention.text` → `emergencyNote` и проверку `lastUpdateStatus.ok`) и резерв для Киева, если недоступен `/kyiv-schedules` (свежий снимок YASNO из `main` при этом не перезатирается больным зеркалом).
+4. **Снимок сервера** `state/combined-schedules.json` из `main` через `raw.githubusercontent.com/UkDC/dtek-svitlo-app/main/...` — свежий (бот коммитит при изменениях). Отсюда берутся данные YASNO (включая `EmergencyShutdowns` и `tomorrow`) и резерв области (`mrkaktuz`), если живые источники недоступны или в ошибке.
+5. Копия снимка на Pages (`./state/combined-schedules.json`) — **заморожена на момент деплоя**; читается только если `main` недоступен, её флаг экстренности на живые данные не переносится (H16).
+6. Кэш в `localStorage` (`svitlo_cached_schedules_v1`) + перенос через полночь (`rolloverBundle`). При полном отказе сети возвращается с `fromCache: true`, что отражается в кнопке `.updated-line`.
 
-Нормализация (`src/services/scheduleNormalizer.ts`): часовые карты DTEK `"1".."24"` (`yes|no|first|second|maybe`) и минутные слоты YASNO → 48 получасовых слотов и склеенные интервалы; `getCurrentAddressStatus` (on/off/emergency/waiting, `targetTime`).
+Нормализация (`src/services/scheduleNormalizer.ts`): часовые карты DTEK `"1".."24"` (`yes|no|first|second|maybe`) и минутные слоты YASNO (`parseYasnoKyivBundle` с проверкой календарной даты и `'NotPlaned'`) → 48 получасовых слотов и склеенные интервалы; `getCurrentAddressStatus` (on/off/emergency/waiting, `targetTime`).
 
 ### 2.2 Цикл пушей (GitHub Actions)
 ```
 svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check.yml (+ свой schedule */10 как запас)
    npm run push:check → server/cli-push-check.ts → notificationScheduler.runScheduleAndNotificationCheck()
-     1. multiSourceClient: outage-data-ua + YASNO planned-outages (Киев) → state/ и public/state/combined-schedules.json
-        (не перезаписывается, если отличается только fetchedAt)
+     1. multiSourceClient:
+        - Киев (kem): YASNO API v2 primary → outage-data-ua fallback
+        - Область (krem): outage-data-ua primary → mrkaktuz/outages-data fallback (при ok:false/пусто)
+        - stabilizeRegionSchedules (не затирает регион пустым {} и не откатывает ScheduleApplies→WaitingForSchedule)
+        → state/ и public/state/combined-schedules.json (не перезаписывается, если отличается только fetchedAt)
      2. подписчики: GET svitlo-subs /internal/subscribers (SUBS_SECRET); упал → workflow красный
-     3. для каждого адреса: изменения графика (buildChangeNotification) и окно 10..32 мин (evaluateUpcomingAlerts),
-        тихие часы подписчика, журнал дублей notifiedEvents в state/schedule-snapshot.json (ключ на подписчика)
+     3. для каждого адреса: изменения графика (diffGroupSnapshot + buildChangeNotification) и окно 10..32 мин (evaluateUpcomingAlerts),
+        тихие часы подписчика, журнал дублей notifiedEvents в state/schedule-snapshot.json (ключ на подписчика + статус/переход в changeHash)
      4. web-push (VAPID) → APNs; 404/410 → POST /internal/remove (мёртвый endpoint)
    коммит state/*.json public/state/ «chore(schedules): … [skip ci]», 4 попытки, иначе ошибка
 ```
@@ -111,7 +115,7 @@ svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check
 | `scripts/chrome-e2e.ts` | **Устарел** (селекторы до дизайна B), не использовать |
 | `cloudflare/trigger/` | `svitlo-trigger`: cron → `workflow_dispatch` push-check |
 | `cloudflare/subs/` | `svitlo-subs`: подписки в KV `SUBS` |
-| `cloudflare/address/` | `svitlo-address`: прокси YASNO (без секретов) |
+| `cloudflare/address/` | `svitlo-address`: прокси YASNO — адреса Киева + `/kyiv-schedules` (Edge-кэш 60 с, без секретов) |
 | `cloudflare/lookup/` | `svitlo-lookup`: задания области в KV `LOOKUPS` |
 | `.github/workflows/push-check.yml` | Цикл пушей; ручные входы `test_push`, `sample_push` |
 | `.github/workflows/deploy-pages.yml` | Проверки → сборка → `gh-pages` |

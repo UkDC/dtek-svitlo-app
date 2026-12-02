@@ -7,12 +7,15 @@
  *   GET /streets?query=<2..40 chars>
  *   GET /houses?streetId=<n>&query=<1..20 chars>
  *   GET /group?streetId=<n>&houseId=<n>
+ *   GET /kyiv-schedules
  *   GET /diag    -> runs one sample lookup and reports upstream status codes (for a human to open)
  * Browser calls are only answered for the allowed origins; no secrets, no state.
  */
 export const ALLOWED_ORIGINS = ['https://ukdc.github.io'];
 export const YASNO_BASE =
   'https://app.yasno.ua/api/blackout-service/public/shutdowns/addresses/v2';
+export const YASNO_SCHEDULES_URL =
+  'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902/planned-outages';
 const KYIV = 'regionId=25&dsoId=902';
 const MAX_ITEMS = 50;
 
@@ -108,6 +111,24 @@ export async function handleRequest(
     return json(r.data, 200, origin, 3600);
   }
 
+  if (url.pathname === '/kyiv-schedules') {
+    try {
+      const res = await fetchImpl(YASNO_SCHEDULES_URL, {
+        headers: { Accept: 'application/json', 'User-Agent': 'svitlo-address-proxy/1.0' },
+        signal: AbortSignal.timeout(8000),
+        cf: { cacheTtl: 60, cacheEverything: true },
+      });
+      if (!res.ok) return json({ error: 'upstream', status: res.status }, 502, origin);
+      const data = await res.json();
+      if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).length === 0) {
+        return json({ error: 'upstream', status: res.status }, 502, origin);
+      }
+      return json(data, 200, origin, 60);
+    } catch {
+      return json({ error: 'upstream', status: 0 }, 502, origin);
+    }
+  }
+
   if (url.pathname === '/diag') {
     const out: Record<string, unknown> = {};
     const s = await upstream(fetchImpl, `/streets?${KYIV}&query=${encodeURIComponent('Хрещ')}`);
@@ -149,6 +170,19 @@ export async function handleRequest(
         : { status: rr.status };
     } catch {
       out.yasnoRegions = { status: 0 };
+    }
+    try {
+      const sr = await fetchImpl(YASNO_SCHEDULES_URL, {
+        headers: { Accept: 'application/json', 'User-Agent': 'svitlo-address-proxy/1.0' },
+        signal: AbortSignal.timeout(8000),
+      });
+      const sd: any = sr.ok ? await sr.json() : null;
+      out.kyivSchedules = {
+        status: sr.status,
+        groups: sd && typeof sd === 'object' && !Array.isArray(sd) ? Object.keys(sd).length : null,
+      };
+    } catch {
+      out.kyivSchedules = { status: 0, groups: null };
     }
     out.dtekKem = await probeDtekPage(fetchImpl, 'https://www.dtek-kem.com.ua/ua/shutdowns');
     out.dtekKrem = await probeDtekPage(fetchImpl, 'https://www.dtek-krem.com.ua/ua/shutdowns');

@@ -808,6 +808,19 @@ body {
   font-weight: 500;
 }
 
+.updated-line.is-stale {
+  color: var(--status-maybe);
+}
+
+.region-notice {
+  margin-top: 6px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 /* ───────── Порожній екран ───────── */
 .empty-state {
   flex: 1;

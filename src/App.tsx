@@ -31,7 +31,7 @@ const STORAGE_KEY_QUIET = 'svitlo_quiet_hours_v1';
 // v2: the old key stored 'dark' for everyone (it was the default); the new default follows the system
 const STORAGE_KEY_THEME = 'svitlo_theme_v2';
 const SUBS_REFRESH_KEY = 'svitlo_subs_refreshed_at';
-const CURRENT_BUILD_TIMESTAMP = '2026-11-17T07:06:21.421Z';
+const CURRENT_BUILD_TIMESTAMP = '2026-12-02T12:35:25.558Z';
 
 export const App: React.FC = () => {
   const [addresses, setAddresses] = useState<SavedAddress[]>(() => {
@@ -152,15 +152,27 @@ export const App: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const inFlightRefreshRef = useRef<Promise<void> | null>(null);
+
   const refreshSchedules = useCallback(
-    async (force = false) => {
-      setIsRefreshing(true);
-      try {
-        const nextBundle = await fetchAllSchedules(force);
-        setBundle(nextBundle);
-      } finally {
-        setIsRefreshing(false);
+    (force = false): Promise<void> => {
+      if (inFlightRefreshRef.current) {
+        return inFlightRefreshRef.current;
       }
+      const p = (async () => {
+        setIsRefreshing(true);
+        try {
+          const nextBundle = await fetchAllSchedules(force);
+          setBundle(nextBundle);
+        } catch {
+          // ignore network/parse failures, keep previous bundle
+        } finally {
+          inFlightRefreshRef.current = null;
+          setIsRefreshing(false);
+        }
+      })();
+      inFlightRefreshRef.current = p;
+      return p;
     },
     []
   );
@@ -393,6 +405,7 @@ export const App: React.FC = () => {
           schedule={activeSchedule}
           nowMinutes={kyivClock.nowMinutes}
           isRefreshing={isRefreshing}
+          fromCache={bundle?.fromCache ?? false}
           onRefresh={() => refreshSchedules(true)}
         />
       ) : (

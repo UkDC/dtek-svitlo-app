@@ -1,10 +1,13 @@
 import {
   GroupSchedule,
   RegionId,
+  YasnoGroupEntry,
+  formatKyivUpdatedAt,
   getKyivTimeContext,
   kyivDateKeyFromTimestamp,
   normalizeGroupCode,
   parseDtekFactDay,
+  parseYasnoKyivBundle,
   rolloverGroupSchedule,
   sortGroupCodes,
 } from './scheduleNormalizer';
@@ -52,16 +55,31 @@ export interface RegionSchedulesBundle {
   kremGroups: string[];
   fetchedAt: string;
   sourceLabel: string;
+  fromCache?: boolean;
 }
 
-interface OutageDataUaJson {
+export interface OutageDataUaJson {
   regionId?: string;
   lastUpdated?: string;
+  attention?: {
+    text?: string | null;
+  };
+  lastUpdateStatus?: {
+    ok?: boolean;
+    status?: string;
+    code?: number;
+    message?: string | null;
+    at?: string;
+  };
   fact?: {
     data?: Record<string, Record<string, Record<string, string>>>;
     update?: string;
     today?: number;
   };
+}
+
+export function isOutageMirrorHealthy(raw: OutageDataUaJson | null | undefined): boolean {
+  return Boolean(raw?.fact?.data) && raw?.lastUpdateStatus?.ok !== false;
 }
 
 export function parseOutageDataUaBundle(
@@ -98,8 +116,11 @@ export function parseOutageDataUaBundle(
     ...Object.keys(tomorrowGroups),
   ]);
 
-  const updatedAt =
-    raw.fact?.update || raw.lastUpdated || new Date().toLocaleTimeString('uk-UA');
+  const updatedAt = formatKyivUpdatedAt(raw.fact?.update || raw.lastUpdated || new Date());
+  const attentionText =
+    typeof raw.attention?.text === 'string' && raw.attention.text.trim()
+      ? raw.attention.text.trim()
+      : undefined;
 
   for (const rawGroupKey of allRawGroupKeys) {
     const displayGroup = normalizeGroupCode(rawGroupKey);
@@ -130,6 +151,7 @@ export function parseOutageDataUaBundle(
       tomorrow: tomorrowSchedule,
       source: sourceName,
       updatedAt,
+      ...(attentionText ? { emergencyNote: attentionText } : {}),
     };
   }
 
@@ -169,29 +191,53 @@ export function saveCachedSchedules(bundle: RegionSchedulesBundle): void {
   }
 }
 
+async function fetchJsonSafe<T>(
+  url: string,
+  init?: RequestInit,
+  timeoutMs = 8000
+): Promise<T | null> {
+  try {
+    const res = await fetch(url, {
+      ...init,
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchAllSchedules(
   forceRefresh = false
 ): Promise<RegionSchedulesBundle> {
-  try {
-    const apiRes = await fetch(
-      `./api/schedules${forceRefresh ? '?refresh=1' : ''}`,
-      {
-        headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(4500),
-      }
-    );
-    if (apiRes.ok) {
-      const contentType = apiRes.headers.get('content-type') || '';
-      if (contentType.includes('application/json')) {
-        const bundle = (await apiRes.json()) as RegionSchedulesBundle;
-        if (bundle && bundle.kem && bundle.krem) {
-          saveCachedSchedules(bundle);
-          return bundle;
+  const isLocalDev =
+    Boolean((import.meta as any).env?.DEV) ||
+    (typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'));
+
+  if (isLocalDev) {
+    try {
+      const apiRes = await fetch(
+        `./api/schedules${forceRefresh ? '?refresh=1' : ''}`,
+        {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(4500),
+        }
+      );
+      if (apiRes.ok) {
+        const contentType = apiRes.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const bundle = (await apiRes.json()) as RegionSchedulesBundle;
+          if (bundle && bundle.kem && bundle.krem) {
+            saveCachedSchedules(bundle);
+            return bundle;
+          }
         }
       }
+    } catch {
+      // Fallback to direct CORS-friendly cloud sources
     }
-  } catch {
-    // Fallback to direct CORS-friendly GitHub cloud sources
   }
 
   const cacheBust = forceRefresh ? `?t=${Date.now()}` : `?t=${Math.floor(Date.now() / 60000)}`;
@@ -200,36 +246,34 @@ export async function fetchAllSchedules(
   // (the app then falls back to the stale repo snapshot). `cache: 'no-store'` + the `?t=` query is enough.
   const fetchOpts: RequestInit = forceRefresh ? { cache: 'no-store' } : { cache: 'default' };
 
-  const [kyivRes, regionRes, mainSnapshotRes] = await Promise.allSettled([
-    fetch(`${OUTAGE_DATA_KYIV_URL}${cacheBust}`, fetchOpts),
-    fetch(`${OUTAGE_DATA_REGION_URL}${cacheBust}`, fetchOpts),
-    fetch(`${SNAPSHOT_MAIN_URL}${cacheBust}`, fetchOpts),
+  const [yasnoRaw, mainSnapRaw, kyivJson, regionJson] = await Promise.all([
+    // Do NOT append ?t= to /kyiv-schedules so Cloudflare Edge cache (60s) is shared across clients.
+    fetchJsonSafe<Record<string, YasnoGroupEntry>>(`${ADDRESS_API_URL}/kyiv-schedules`, {
+      cache: forceRefresh ? 'no-cache' : 'default',
+    }),
+    fetchJsonSafe<RegionSchedulesBundle>(`${SNAPSHOT_MAIN_URL}${cacheBust}`, fetchOpts),
+    fetchJsonSafe<OutageDataUaJson>(`${OUTAGE_DATA_KYIV_URL}${cacheBust}`, fetchOpts),
+    fetchJsonSafe<OutageDataUaJson>(`${OUTAGE_DATA_REGION_URL}${cacheBust}`, fetchOpts),
   ]);
 
   let kem: Record<string, GroupSchedule> = {};
   let krem: Record<string, GroupSchedule> = {};
   const sourceParts: string[] = [];
 
-  // Prefer the fresh snapshot from `main`; the copy baked into the Pages build is only a fallback.
-  const readSnapshot = async (
-    res: PromiseSettledResult<Response>
-  ): Promise<RegionSchedulesBundle | null> => {
-    if (res.status !== 'fulfilled' || !res.value.ok) return null;
-    try {
-      const snap = (await res.value.json()) as RegionSchedulesBundle;
-      return snap?.kem || snap?.krem ? snap : null;
-    } catch {
-      return null;
-    }
-  };
-  const mainSnap = await readSnapshot(mainSnapshotRes);
+  const validSnap = (snap: RegionSchedulesBundle | null): RegionSchedulesBundle | null =>
+    snap && (snap.kem || snap.krem) ? snap : null;
+
+  const mainSnap = validSnap(mainSnapRaw);
   const snapshotIsFresh = mainSnap !== null;
   // The Pages copy is requested only when `main` is unreachable (saves a few hundred KB per refresh).
   const repoSnap =
     mainSnap ??
-    (await readSnapshot(
-      await Promise.allSettled([fetch(`./state/combined-schedules.json${cacheBust}`, fetchOpts)]).then((r) => r[0])
-    ));
+    validSnap(
+      await fetchJsonSafe<RegionSchedulesBundle>(
+        `./state/combined-schedules.json${cacheBust}`,
+        fetchOpts
+      )
+    );
 
   if (repoSnap) {
     const rolled = rolloverBundle({
@@ -242,30 +286,66 @@ export async function fetchAllSchedules(
     if (repoSnap.sourceLabel) sourceParts.push(repoSnap.sourceLabel);
   }
 
-  if (kyivRes.status === 'fulfilled' && kyivRes.value.ok) {
-    const kyivJson = (await kyivRes.value.json()) as OutageDataUaJson;
+  // Kyiv: direct YASNO API v2 via Cloudflare Worker is canonical primary.
+  const yasnoGroups = new Set<string>();
+  if (yasnoRaw) {
+    const parsedYasno = parseYasnoKyivBundle(yasnoRaw, 'YASNO API v2');
+    if (Object.keys(parsedYasno).length > 0) {
+      for (const [grp, sched] of Object.entries(parsedYasno)) {
+        kem[grp] = sched;
+        yasnoGroups.add(grp);
+      }
+      sourceParts.push('YASNO API v2');
+    }
+  }
+
+  if (kyivJson) {
     const parsedKem = parseOutageDataUaBundle(
       kyivJson,
       'kem',
       'ДТЭК Киев + YASNO'
     );
+    const kyivMirrorHealthy = isOutageMirrorHealthy(kyivJson);
     if (Object.keys(parsedKem).length > 0) {
+      let usedMirror = false;
       for (const [grp, sched] of Object.entries(parsedKem)) {
-        kem[grp] = carryEmergencyFlag(kem[grp], sched, snapshotIsFresh);
+        if (yasnoGroups.has(grp)) continue;
+        const existing = kem[grp];
+        if (snapshotIsFresh && existing && (existing.source?.includes('YASNO') || !kyivMirrorHealthy)) {
+          continue;
+        }
+        const merged = carryEmergencyFlag(existing, sched, snapshotIsFresh);
+        if (
+          snapshotIsFresh &&
+          existing?.tomorrow?.status === 'ScheduleApplies' &&
+          merged.tomorrow.status === 'WaitingForSchedule'
+        ) {
+          merged.tomorrow = existing.tomorrow;
+        }
+        kem[grp] = merged;
+        usedMirror = true;
       }
-      sourceParts.push('ДТЭК Киев (Live)');
+      if (usedMirror) {
+        sourceParts.push('ДТЭК Киев (Live)');
+      }
     }
   }
 
-  if (regionRes.status === 'fulfilled' && regionRes.value.ok) {
-    const regionJson = (await regionRes.value.json()) as OutageDataUaJson;
+  if (regionJson) {
     const parsedKrem = parseOutageDataUaBundle(
       regionJson,
       'krem',
       'ДТЭК Киевская обл.'
     );
+    const regionHealthy = isOutageMirrorHealthy(regionJson);
     if (Object.keys(parsedKrem).length > 0) {
-      krem = { ...krem, ...parsedKrem };
+      if (regionHealthy || !snapshotIsFresh) {
+        krem = { ...krem, ...parsedKrem };
+      } else {
+        for (const [grp, sched] of Object.entries(parsedKrem)) {
+          if (!krem[grp]) krem[grp] = sched;
+        }
+      }
       sourceParts.push('ДТЭК Область (Live)');
     }
   }
@@ -299,7 +379,7 @@ export async function fetchAllSchedules(
   }
 
   const cached = loadCachedSchedules();
-  if (cached) return cached;
+  if (cached) return { ...cached, fromCache: true };
 
   return bundle;
 }

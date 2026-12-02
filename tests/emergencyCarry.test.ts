@@ -92,4 +92,67 @@ describe('fetchAllSchedules: a stale Pages snapshot must not keep «emergency» 
     const r = await fetchAllSchedules(true);
     expect(r.kem['13.1'].today.status).toBe('ScheduleApplies');
   });
+
+  it('worker /kyiv-schedules overrides stale outage-data-ua', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('/kyiv-schedules')) {
+          return json({
+            '13.1': {
+              updatedOn: '2026-11-10T13:00:00+00:00',
+              today: { date: `${TODAY}T00:00:00+02:00`, status: 'EmergencyShutdowns', slots: [] },
+              tomorrow: { date: `${TOMORROW}T00:00:00+02:00`, status: 'WaitingForSchedule', slots: [] },
+            },
+          });
+        }
+        if (url.includes('Baskerville42') && url.includes('/kyiv.json')) return json(live);
+        return missing;
+      })
+    );
+    const r = await fetchAllSchedules(true);
+    expect(r.kem['13.1'].today.status).toBe('EmergencyShutdowns');
+    expect(r.kem['13.1'].source).toBe('YASNO API v2');
+  });
+
+  it('fresh YASNO mainSnap is not overwritten by unhealthy outage-data-ua and keeps tomorrow', async () => {
+    const snap = bundle('EmergencyShutdowns');
+    snap.kem['13.1'].source = 'YASNO API v2';
+    snap.kem['13.1'].tomorrow = parseDtekFactDay({ '1': 'no' }, TODAY_TS + 86400, TOMORROW);
+    const unhealthyLive = { ...live, lastUpdateStatus: { ok: false, code: 422 } };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('Baskerville42') && url.includes('/kyiv.json')) return json(unhealthyLive);
+        if (url.includes('raw.githubusercontent.com/UkDC')) return json(snap);
+        return missing;
+      })
+    );
+    const r = await fetchAllSchedules(true);
+    expect(r.kem['13.1'].today.status).toBe('EmergencyShutdowns');
+    expect(r.kem['13.1'].tomorrow.status).toBe('ScheduleApplies');
+  });
+
+  it('broken json response does not crash fetchAllSchedules and falls back to cache with fromCache', async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => store.set(k, v),
+      removeItem: (k: string) => store.delete(k),
+    });
+    store.set('svitlo_cached_schedules_v1', JSON.stringify(bundle('ScheduleApplies')));
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => {
+          throw new SyntaxError('Unexpected token <');
+        },
+      }))
+    );
+    const r = await fetchAllSchedules(true);
+    expect(r.fromCache).toBe(true);
+    expect(r.kem['13.1'].today.status).toBe('ScheduleApplies');
+  });
 });

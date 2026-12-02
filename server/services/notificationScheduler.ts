@@ -4,6 +4,7 @@ import webpush from 'web-push';
 import {
   DaySchedule,
   SavedAddress,
+  ScheduleDiffResult,
   computeScheduleDiff,
   evaluateUpcomingAlerts,
   buildChangeNotification,
@@ -348,6 +349,37 @@ export async function sendPushPayload(
   }
 }
 
+export function buildChangeDedupeHash(changes: ScheduleChange[]): string {
+  return changes
+    .map(
+      (c) =>
+        `${c.dayLabel}:${c.next.dateKey}:${c.prev.status}:${c.prev.slots.join('')}->${c.next.status}:${c.next.slots.join('')}`
+    )
+    .join('|');
+}
+
+export function diffGroupSnapshot(
+  prev: { today: DaySchedule; tomorrow: DaySchedule },
+  next: { today: DaySchedule; tomorrow: DaySchedule }
+): {
+  todayDiff: ScheduleDiffResult;
+  tomorrowDiff: ScheduleDiffResult;
+  prevToday: DaySchedule;
+} {
+  const prevToday =
+    prev.today.dateKey === next.today.dateKey
+      ? prev.today
+      : prev.tomorrow.dateKey === next.today.dateKey
+      ? prev.tomorrow
+      : prev.today;
+
+  return {
+    todayDiff: computeScheduleDiff(prevToday, next.today, 'Сьогодні'),
+    tomorrowDiff: computeScheduleDiff(prev.tomorrow, next.tomorrow, 'Завтра'),
+    prevToday,
+  };
+}
+
 /**
  * Executes a full check cycle:
  * 1. Fetches fresh multi-source schedules (Outage-Data-UA + YASNO API v2 + DTEK)
@@ -418,16 +450,11 @@ export async function runScheduleAndNotificationCheck(options?: {
     const prev = snapshot.groups[snapKey];
 
     if (prev) {
-      const todayDiff = computeScheduleDiff(prev.today, item.today, 'Сьогодні');
-      const tomorrowDiff = computeScheduleDiff(
-        prev.tomorrow,
-        item.tomorrow,
-        'Завтра'
-      );
+      const { todayDiff, tomorrowDiff, prevToday } = diffGroupSnapshot(prev, item);
 
       const changesForGroup: ScheduleChange[] = [];
       if (todayDiff.hasChanged) {
-        changesForGroup.push({ dayLabel: 'Сьогодні', prev: prev.today, next: item.today });
+        changesForGroup.push({ dayLabel: 'Сьогодні', prev: prevToday, next: item.today });
         changesDetected++;
         snapshot.recentChanges.unshift({
           id: `${snapKey}:${Date.now()}:today`,
@@ -492,7 +519,7 @@ export async function runScheduleAndNotificationCheck(options?: {
           nowMinutes
         );
 
-        const changeHash = `${groupSched.today.dateKey}:${groupSched.today.slots.join('')}:${groupSched.tomorrow.slots.join('')}`;
+        const changeHash = buildChangeDedupeHash(groupChanges);
         const changeEventId = ledgerKey(sub.id, `${addr.id}:change:${changeHash}`);
 
         if (

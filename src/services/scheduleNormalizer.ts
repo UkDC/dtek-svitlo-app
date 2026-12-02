@@ -242,6 +242,95 @@ export interface YasnoRawDay {
   status: string;
 }
 
+export interface YasnoGroupEntry {
+  today?: YasnoRawDay;
+  tomorrow?: YasnoRawDay;
+  updatedOn?: string;
+}
+
+const kyivDateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Kyiv',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+function extractKyivParts(date: Date): {
+  year: string;
+  month: string;
+  day: string;
+  hour: string;
+  minute: string;
+} {
+  const map: Record<string, string> = {};
+  for (const p of kyivDateTimeFormatter.formatToParts(date)) {
+    map[p.type] = p.value;
+  }
+  const hourNum = parseInt(map.hour || '0', 10) % 24;
+  return {
+    year: map.year,
+    month: map.month,
+    day: map.day,
+    hour: String(hourNum).padStart(2, '0'),
+    minute: map.minute || '00',
+  };
+}
+
+/**
+ * Formats an ISO timestamp, Date, or existing "DD.MM.YYYY HH:mm" string into Kyiv "DD.MM.YYYY HH:mm".
+ */
+export function formatKyivUpdatedAt(input?: string | Date): string {
+  if (typeof input === 'string') {
+    const trimmed = input.trim();
+    if (/^\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}$/.test(trimmed)) {
+      return trimmed.replace(/\s+/, ' ');
+    }
+    if (!trimmed) return '';
+    const parsed = new Date(trimmed);
+    if (isNaN(parsed.getTime())) return trimmed;
+    const p = extractKyivParts(parsed);
+    return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;
+  }
+  const date = input instanceof Date ? input : new Date();
+  if (isNaN(date.getTime())) return '';
+  const p = extractKyivParts(date);
+  return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;
+}
+
+/**
+ * Parses "DD.MM.YYYY HH:mm" (in Europe/Kyiv) or an ISO timestamp into UTC milliseconds.
+ */
+export function parseUpdatedAtToMs(updatedAt?: string): number | null {
+  if (!updatedAt) return null;
+  const trimmed = updatedAt.trim();
+  const dmyMatch = trimmed.match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})$/);
+  if (dmyMatch) {
+    const day = Number(dmyMatch[1]);
+    const month = Number(dmyMatch[2]);
+    const year = Number(dmyMatch[3]);
+    const hour = Number(dmyMatch[4]);
+    const minute = Number(dmyMatch[5]);
+    const guess = Date.UTC(year, month - 1, day, hour, minute);
+    const kp = extractKyivParts(new Date(guess));
+    const kyivAsUtc = Date.UTC(
+      Number(kp.year),
+      Number(kp.month) - 1,
+      Number(kp.day),
+      Number(kp.hour),
+      Number(kp.minute)
+    );
+    return guess - (kyivAsUtc - guess);
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+    const ms = Date.parse(trimmed);
+    return Number.isFinite(ms) ? ms : null;
+  }
+  return null;
+}
+
 /**
  * Normalizes YASNO API v2 day object into a 48-slot DaySchedule
  */
@@ -278,7 +367,11 @@ export function parseYasnoDay(
       const startSlot = Math.max(0, Math.floor(s.start / 30));
       const endSlot = Math.min(48, Math.ceil(s.end / 30));
       const slotStatus: HalfHourSlotStatus =
-        s.type === 'Definite' ? 'off' : s.type === 'NotPlanned' ? 'on' : 'maybe';
+        s.type === 'Definite'
+          ? 'off'
+          : s.type === 'NotPlanned' || s.type === 'NotPlaned'
+          ? 'on'
+          : 'maybe';
       for (let idx = startSlot; idx < endSlot; idx++) {
         slots[idx] = slotStatus;
       }
@@ -300,6 +393,73 @@ export function parseYasnoDay(
     totalOffHours,
     updatedAt: updatedOn,
   };
+}
+
+/**
+ * Parses YASNO API v2 planned-outages response (all Kyiv groups) keyed by real Kyiv calendar date.
+ */
+export function parseYasnoKyivBundle(
+  raw: Record<string, YasnoGroupEntry>,
+  sourceName: string = 'YASNO API v2'
+): Record<string, GroupSchedule> {
+  const result: Record<string, GroupSchedule> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
+
+  const { todayDateKey, tomorrowDateKey } = getKyivTimeContext();
+
+  for (const [rawKey, entry] of Object.entries(raw)) {
+    const displayGroup = normalizeGroupCode(rawKey);
+    if (!displayGroup || !entry || typeof entry !== 'object') continue;
+
+    const candidates = [entry.today, entry.tomorrow].filter(
+      (d): d is YasnoRawDay => Boolean(d && typeof d === 'object')
+    );
+    const dayByDate = new Map<string, YasnoRawDay>();
+    let hasAnyDate = false;
+    for (const d of candidates) {
+      if (typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d.date)) {
+        hasAnyDate = true;
+        dayByDate.set(d.date.slice(0, 10), d);
+      }
+    }
+
+    let rawToday: YasnoRawDay | undefined;
+    let rawTomorrow: YasnoRawDay | undefined;
+    if (hasAnyDate) {
+      rawToday = dayByDate.get(todayDateKey);
+      rawTomorrow = dayByDate.get(tomorrowDateKey);
+      if (!rawToday && !rawTomorrow) continue;
+    } else if (candidates.length > 0) {
+      rawToday = entry.today;
+      rawTomorrow = entry.tomorrow;
+    } else {
+      continue;
+    }
+
+    const updatedAt = formatKyivUpdatedAt(entry.updatedOn || new Date());
+    const today = parseYasnoDay(rawToday, todayDateKey, updatedAt);
+
+    // YASNO mirrors EmergencyShutdowns with empty slots onto tomorrow, which breaks the "Завтра"
+    // tab and doubles change-push text. Normalize empty tomorrow EmergencyShutdowns to WaitingForSchedule.
+    const isEmptyTomorrowEmergency =
+      rawTomorrow?.status === 'EmergencyShutdowns' &&
+      (!Array.isArray(rawTomorrow.slots) || rawTomorrow.slots.length === 0);
+    const tomorrow = isEmptyTomorrowEmergency
+      ? { ...makeWaitingDay(tomorrowDateKey), updatedAt }
+      : parseYasnoDay(rawTomorrow, tomorrowDateKey, updatedAt);
+
+    result[displayGroup] = {
+      groupKey: `GPV${displayGroup}`,
+      displayGroup,
+      region: 'kem',
+      today,
+      tomorrow,
+      source: sourceName,
+      updatedAt,
+    };
+  }
+
+  return result;
 }
 
 /**
@@ -335,13 +495,8 @@ export function getKyivTimeContext(now: Date = new Date()): {
 
   const todayDateKey = `${year}-${month}-${day}`;
 
-  const tomorrowDate = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-  const tomParts = formatter.formatToParts(tomorrowDate);
-  const tomMap: Record<string, string> = {};
-  for (const p of tomParts) {
-    tomMap[p.type] = p.value;
-  }
-  const tomorrowDateKey = `${tomMap.year}-${tomMap.month}-${tomMap.day}`;
+  const nextDay = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day) + 1));
+  const tomorrowDateKey = nextDay.toISOString().slice(0, 10);
 
   const nowMinutes = hour * 60 + minute;
   const currentTimeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
