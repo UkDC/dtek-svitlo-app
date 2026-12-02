@@ -121,6 +121,7 @@ export function parseOutageDataUaBundle(
     typeof raw.attention?.text === 'string' && raw.attention.text.trim()
       ? raw.attention.text.trim()
       : undefined;
+  const sourceStale = raw.lastUpdateStatus?.ok === false;
 
   for (const rawGroupKey of allRawGroupKeys) {
     const displayGroup = normalizeGroupCode(rawGroupKey);
@@ -152,6 +153,7 @@ export function parseOutageDataUaBundle(
       source: sourceName,
       updatedAt,
       ...(attentionText ? { emergencyNote: attentionText } : {}),
+      ...(sourceStale ? { sourceStale: true } : {}),
     };
   }
 

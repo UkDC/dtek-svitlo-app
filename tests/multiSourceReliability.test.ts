@@ -3,6 +3,7 @@ import {
   DaySchedule,
   GroupSchedule,
   formatKyivUpdatedAt,
+  formatShortKyivMoment,
   getKyivTimeContext,
   makeWaitingDay,
   parseDtekFactDay,
@@ -10,6 +11,7 @@ import {
   parseYasnoDay,
   parseYasnoKyivBundle,
 } from '../src/services/scheduleNormalizer';
+import { parseOutageDataUaBundle } from '../src/services/clientScheduleApi';
 import {
   fetchMultiSourceSchedules,
   stabilizeRegionSchedules,
@@ -71,6 +73,41 @@ describe('Kyiv time, formatting and YASNO normalization', () => {
     expect(summerMs).toBe(Date.UTC(2026, 6, 15, 9, 0));
 
     expect(parseUpdatedAtToMs('2026-12-02T07:44:15+00:00')).toBe(Date.parse('2026-12-02T07:44:15+00:00'));
+
+    expect(formatShortKyivMoment('02.12.2026 09:44', '2026-12-02')).toBe('09:44');
+    expect(formatShortKyivMoment('2026-12-02T12:49:00Z', '2026-12-02')).toBe('14:49');
+    expect(formatShortKyivMoment('01.12.2026 23:10', '2026-12-02')).toBe('01.12 23:10');
+  });
+
+  it('sets sourceStale only when outage-data-ua reports lastUpdateStatus.ok === false', () => {
+    const stale = parseOutageDataUaBundle(
+      {
+        lastUpdateStatus: { ok: false, code: 422 },
+        fact: { update: '02.12.2026 09:54', data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'no' } } } },
+      },
+      'krem',
+      'ДТЭК'
+    );
+    expect(stale['1.1'].sourceStale).toBe(true);
+
+    const healthy = parseOutageDataUaBundle(
+      {
+        lastUpdateStatus: { ok: true, code: 200 },
+        fact: { update: '02.12.2026 11:14', data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'no' } } } },
+      },
+      'krem',
+      'ДТЭК'
+    );
+    expect(healthy['1.1'].sourceStale).toBeUndefined();
+
+    const noMeta = parseOutageDataUaBundle(
+      {
+        fact: { update: '02.12.2026 11:14', data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'no' } } } },
+      },
+      'krem',
+      'ДТЭК'
+    );
+    expect(noMeta['1.1'].sourceStale).toBeUndefined();
   });
 
   it('treats YASNO NotPlaned typo as "on" and filters stale/midnight dates in parseYasnoKyivBundle', () => {

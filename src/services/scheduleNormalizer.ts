@@ -36,6 +36,7 @@ export interface GroupSchedule {
   source: string;
   updatedAt: string;
   emergencyNote?: string;
+  sourceStale?: boolean;
 }
 
 export interface SavedAddress {
@@ -298,6 +299,24 @@ export function formatKyivUpdatedAt(input?: string | Date): string {
   if (isNaN(date.getTime())) return '';
   const p = extractKyivParts(date);
   return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;
+}
+
+/**
+ * Formats an ISO timestamp, Date, or "DD.MM.YYYY HH:mm" string compactly for the UI:
+ * returns "HH:mm" when the Kyiv calendar date matches `todayDateKey`, otherwise "DD.MM HH:mm".
+ */
+export function formatShortKyivMoment(
+  input?: string | Date,
+  todayDateKey?: string
+): string {
+  const full = formatKyivUpdatedAt(input);
+  if (!full) return '';
+  const match = full.match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}:\d{2})$/);
+  if (!match) return full;
+  const [, day, month, year, hhmm] = match;
+  const dateKey = `${year}-${month}-${day}`;
+  const currentToday = todayDateKey || getKyivTimeContext().todayDateKey;
+  return dateKey === currentToday ? hhmm : `${day}.${month} ${hhmm}`;
 }
 
 /**

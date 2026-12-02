@@ -4,6 +4,7 @@ import {
   DaySchedule,
   GroupSchedule,
   formatDurationHours,
+  formatShortKyivMoment,
   getCurrentAddressStatus,
   parseUpdatedAtToMs,
 } from '../services/scheduleNormalizer';
@@ -16,6 +17,8 @@ interface DayOverviewProps {
   nowMinutes: number;
   isRefreshing: boolean;
   fromCache?: boolean;
+  fetchedAt?: string;
+  todayDateKey?: string;
   onRefresh: () => void;
 }
 
@@ -41,6 +44,8 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
   nowMinutes,
   isRefreshing,
   fromCache = false,
+  fetchedAt,
+  todayDateKey,
   onRefresh,
 }) => {
   const [selectedDay, setSelectedDay] = useState<DayKey>('today');
@@ -54,9 +59,37 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
 
   const hasData = day?.status === 'ScheduleApplies';
   const onHours = hasData ? sumHours(day, 'on') : 0;
-  const updatedMs = parseUpdatedAtToMs(schedule?.updatedAt);
-  const isStale = updatedMs !== null && Date.now() - updatedMs > 4 * 60 * 60 * 1000;
+  const checkedMs = parseUpdatedAtToMs(fetchedAt);
+  const checkIsOld = checkedMs !== null && Date.now() - checkedMs > 2 * 60 * 60 * 1000;
+  const isWarning = !isRefreshing && Boolean(fromCache || schedule?.sourceStale || checkIsOld);
   const sourceShort = schedule?.source?.includes('YASNO') ? 'YASNO' : 'ДТЕК';
+  const checkedLabel = fetchedAt ? formatShortKyivMoment(fetchedAt, todayDateKey) : '';
+  const updatedLabel = schedule?.updatedAt
+    ? formatShortKyivMoment(schedule.updatedAt, todayDateKey)
+    : '';
+  const kindWord = day?.status === 'EmergencyShutdowns' ? 'статус' : 'графік';
+
+  let updatedMain = 'Оновлюємо…';
+  let updatedSub = '';
+  if (!isRefreshing && schedule) {
+    if (fromCache) {
+      updatedMain = `Офлайн · ${sourceShort}`;
+      updatedSub = updatedLabel ? `збережені дані від ${updatedLabel}` : '';
+    } else if (schedule.sourceStale) {
+      updatedMain = `Джерело ${sourceShort} не оновлюється`;
+      updatedSub = updatedLabel
+        ? `дані від ${updatedLabel}${checkedLabel ? ` · перевірено ${checkedLabel}` : ''}`
+        : '';
+    } else if (checkIsOld) {
+      updatedMain = `Перевірено о ${checkedLabel} · ${sourceShort}`;
+      updatedSub = 'натисніть, щоб оновити';
+    } else {
+      updatedMain = checkedLabel
+        ? `Перевірено о ${checkedLabel} · ${sourceShort}`
+        : `Дані ${sourceShort}`;
+      updatedSub = updatedLabel ? `${kindWord} від ${updatedLabel}` : '';
+    }
+  }
 
   const renderCenter = () => {
     if (!schedule || !day) {
@@ -160,20 +193,15 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
       {schedule && (
         <button
           type="button"
-          className={`updated-line${!isRefreshing && (fromCache || isStale) ? ' is-stale' : ''}`}
+          className={`updated-line${isWarning ? ' is-stale' : ''}`}
           onClick={onRefresh}
           disabled={isRefreshing}
           aria-label="Оновити графік"
         >
           <RefreshCw size={14} className={isRefreshing ? 'spin' : ''} aria-hidden="true" />
-          <span>
-            {isRefreshing
-              ? 'Оновлюємо…'
-              : fromCache
-              ? `Офлайн · ${sourceShort} від ${schedule.updatedAt}`
-              : isStale
-              ? `Дані ${sourceShort} від ${schedule.updatedAt} · застарілі`
-              : `Дані ${sourceShort} від ${schedule.updatedAt}`}
+          <span className="updated-line-text">
+            <span className="updated-line-main">{updatedMain}</span>
+            {updatedSub && <span className="updated-line-sub">{updatedSub}</span>}
           </span>
         </button>
       )}
