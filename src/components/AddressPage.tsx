@@ -273,7 +273,7 @@ export const AddressPage: React.FC<AddressPageProps> = ({
     setGroupVia('manual');
   };
 
-  const canSave = hasAddress && group !== null;
+  const canSave = group !== null && (hasAddress || groupVia === 'manual');
   const oblastNeedsLookup = region === 'krem' && group === null && !manualOpen;
 
   const handleSubmit = (e: React.FormEvent) => {
