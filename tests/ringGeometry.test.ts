@@ -7,8 +7,13 @@ import {
   RING_RADIUS_OUTER,
   RING_STROKE_ACTIVE,
   RING_STROKE_IDLE,
+  RING_PAD,
+  RING_SIZE,
+  boxesOverlap,
+  buildDialMarks,
   buildHourLabels,
   buildRingArcs,
+  layoutDialLabels,
   buildRingAriaLabel,
   circumferenceOf,
   planDial,
@@ -275,5 +280,120 @@ describe('buildRingAriaLabel', () => {
   it('labels a light period that runs to midnight as 24:00', () => {
     const slots = slotsFromRanges([[1320, 1440]]);
     expect(buildRingAriaLabel(buildRingArcs(slots))).toContain('22:00–24:00');
+  });
+});
+
+describe('buildDialMarks: which boundaries get their time on the dial', () => {
+  it('in the morning: from the start of the current interval on; the next change is emphasised even across 12:00', () => {
+    const marks = buildDialMarks({ slots: TODAY, nowMinutes: 600 });
+    expect(marks.map((m) => [m.text, m.role, m.half, m.to])).toEqual([
+      ['09:30', 'start', 0, 'on'],
+      ['12:30', 'active', 1, 'off'],
+      ['19:30', 'idle', 1, 'on'],
+      ['22:00', 'idle', 1, 'off'],
+    ]);
+  });
+
+  it('in the evening: the outer half is «active», plus the end of tomorrow’s first interval inside', () => {
+    const marks = buildDialMarks({ slots: TODAY, nowMinutes: 1200, nextDaySlots: TOMORROW });
+    expect(marks.map((m) => [m.text, m.role, m.half, m.to, !!m.nextDay])).toEqual([
+      ['19:30', 'start', 1, 'on', false],
+      ['22:00', 'active', 1, 'off', false],
+      ['04:30', 'idle', 0, 'off', true],
+    ]);
+  });
+
+  it('on the tomorrow tab every boundary is labelled: morning ones active, evening ones idle', () => {
+    const marks = buildDialMarks({ slots: TODAY, nowMinutes: null });
+    expect(marks.map((m) => [m.text, m.role])).toEqual([
+      ['03:30', 'active'],
+      ['09:30', 'active'],
+      ['12:30', 'idle'],
+      ['19:30', 'idle'],
+      ['22:00', 'idle'],
+    ]);
+  });
+
+  it('positions follow the clock: 15:00 is at 3 o’clock of the outer half, 12:00 at the top', () => {
+    const slots = slotsFromRanges([[720, 900]]);
+    const marks = buildDialMarks({ slots, nowMinutes: null });
+    expect(marks.map((m) => [m.text, m.half, m.fraction])).toEqual([
+      ['12:00', 1, 0],
+      ['15:00', 1, 0.25],
+    ]);
+  });
+
+  it('no boundaries on a day without changes', () => {
+    expect(buildDialMarks({ slots: Array(48).fill('on'), nowMinutes: 600 })).toEqual([]);
+  });
+});
+
+describe('layoutDialLabels', () => {
+  const dist = (x: number, y: number) => Math.hypot(x - RING_CENTER, y - RING_CENTER);
+
+  it('puts 00–12 times inside the inner ring and 12–24 times outside; at 3/9 o’clock at most 12 units past the viewBox (svg overflow: visible)', () => {
+    const input = { slots: slotsFromRanges([[0, 210], [570, 900], [1170, 1260]]), nowMinutes: null };
+    const labels = layoutDialLabels({ marks: buildDialMarks(input), plan: planDial(input), obstacles: [] });
+    for (const l of labels) {
+      if (l.half === 0) expect(dist(l.x, l.y)).toBeLessThan(RING_RADIUS_INNER - RING_STROKE_ACTIVE / 2);
+      else expect(dist(l.x, l.y)).toBeGreaterThan(RING_RADIUS_OUTER + RING_STROKE_ACTIVE / 2);
+      expect(l.box.x).toBeGreaterThanOrEqual(-RING_PAD - 12);
+      expect(l.box.x + l.box.w).toBeLessThanOrEqual(RING_SIZE + RING_PAD + 12);
+    }
+  });
+
+  it('never lets two labels overlap and keeps every transition when there is room', () => {
+    const input = { slots: TODAY, nowMinutes: null };
+    const labels = layoutDialLabels({ marks: buildDialMarks(input), plan: planDial(input), obstacles: [] });
+    labels.forEach((a, i) => labels.slice(i + 1).forEach((b) => expect(boxesOverlap(a.box, b.box)).toBe(false)));
+    expect(labels.filter((l) => l.kind === 'mark').map((l) => l.text)).toEqual(['03:30', '09:30', '12:30', '19:30', '22:00']);
+  });
+
+  it('a scale digit gives way to a transition at its place', () => {
+    const input = { slots: slotsFromRanges([[0, 900]]), nowMinutes: null };
+    const labels = layoutDialLabels({ marks: buildDialMarks(input), plan: planDial(input), obstacles: [] });
+    expect(labels.map((l) => l.text)).toContain('15:00');
+    expect(labels.map((l) => l.text)).not.toContain('15');
+    expect(labels.map((l) => l.text)).toContain('18');
+  });
+
+  it('the start of the current interval at the seam (12:00) gets no label', () => {
+    // outage 12:00–20:00, now 13:27 (owner's screen 2026-12-03)
+    const slots: HalfHourSlotStatus[] = Array(48).fill('on');
+    for (let i = 24; i < 40; i++) slots[i] = 'off';
+    const input = { slots, nowMinutes: 807 };
+    const texts = layoutDialLabels({ marks: buildDialMarks(input), plan: planDial(input), obstacles: [] }).map((l) => l.text);
+    expect(texts).not.toContain('12:00');
+    expect(texts).toContain('20:00');
+  });
+
+  it('no scale digit at the seam: neither «00» nor «12», the other six stay', () => {
+    const input = { slots: Array(48).fill('on') as HalfHourSlotStatus[], nowMinutes: 600 };
+    const texts = layoutDialLabels({ marks: [], plan: planDial(input), obstacles: [] }).map((l) => l.text);
+    expect(texts.sort()).toEqual(['03', '06', '09', '15', '18', '21']);
+  });
+
+  it('a future change at 12:00 is labelled at the seam with its full time', () => {
+    const input = { slots: slotsFromRanges([[0, 720]]), nowMinutes: 600 };
+    const texts = layoutDialLabels({ marks: buildDialMarks(input), plan: planDial(input), obstacles: [] }).map((l) => l.text);
+    expect(texts).toContain('12:00');
+  });
+
+  it('leaves out labels that would hit the centre content', () => {
+    const input = { slots: TODAY, nowMinutes: null };
+    const plan = planDial(input);
+    const centre = { x: 60, y: 60, w: 200, h: 200 };
+    const labels = layoutDialLabels({ marks: buildDialMarks(input), plan, obstacles: [centre] });
+    expect(labels.some((l) => l.half === 0)).toBe(false);
+    expect(labels.filter((l) => l.kind === 'mark').map((l) => l.text)).toEqual(['12:30', '19:30', '22:00']);
+  });
+
+  it('with frequent switching keeps the earliest times of the current half and drops the crowded ones', () => {
+    // light 08:30–09:00 and 10:00–10:30 only: 30-minute pieces
+    const input = { slots: slotsFromRanges([[510, 540], [600, 630]]), nowMinutes: 490 };
+    const labels = layoutDialLabels({ marks: buildDialMarks(input), plan: planDial(input), obstacles: [] });
+    const texts = labels.filter((l) => l.kind === 'mark').map((l) => l.text);
+    expect(texts[0]).toBe('08:30');
+    labels.forEach((a, i) => labels.slice(i + 1).forEach((b) => expect(boxesOverlap(a.box, b.box)).toBe(false)));
   });
 });

@@ -46,6 +46,9 @@
   --ring-marker-fill: #ffffff;
   --ring-marker-stroke: #1b1d22;
   --ring-tick: #b9b2a2;
+  --ring-scale: #a39c8c;
+  /* transition time «light comes»: brighter than --on-text, still 3.7:1 on the canvas for bold digits */
+  --ring-mark-on: #ad7200;
   --ring-past-opacity: 0.45;
 
   --on-text: #8a5a00;
@@ -115,6 +118,9 @@
     --ring-marker-fill: #f2efe8;
     --ring-marker-stroke: #14161a;
     --ring-tick: #4a505c;
+    --ring-scale: #626875;
+  --ring-mark-on: #ffc21a;
+    --ring-mark-on: #ffc21a;
     --ring-past-opacity: 0.5;
 
     --on-text: #ffc21a;
@@ -173,6 +179,7 @@
   --ring-marker-fill: #f2efe8;
   --ring-marker-stroke: #14161a;
   --ring-tick: #4a505c;
+  --ring-scale: #626875;
   --ring-past-opacity: 0.5;
 
   --on-text: #ffc21a;
@@ -451,14 +458,48 @@ body {
   opacity: var(--ring-past-opacity);
 }
 
-.ring-hour-label {
-  fill: var(--text-secondary);
-  font-family: var(--font-sans);
+.ring-notch {
+  stroke: var(--bg-canvas);
+  stroke-width: 2.5;
 }
 
-/* Digits of the half that is not «now» */
-.ring-hour-label-dim {
-  opacity: 0.55;
+/* Scale digits 00/03/…/21: quiet, they only help to read the clock and give way to transition times */
+.ring-scale {
+  fill: var(--ring-scale);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Clock time of a transition, next to its boundary: colour = what begins (light / outage) */
+.ring-mark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-mark-to-on {
+  fill: var(--ring-mark-on);
+}
+
+.ring-mark-to-off {
+  fill: var(--text-primary);
+}
+
+.ring-mark-to-maybe {
+  fill: var(--text-secondary);
+}
+
+/* Transitions of the other (thin) half */
+.ring-mark-idle {
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* Start of the current interval: already behind the hand */
+.ring-mark-start {
+  font-weight: 500;
+  fill: var(--text-secondary);
+  opacity: 0.75;
 }
 
 .day-ring-center {
@@ -469,7 +510,8 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0 28.6%;
+  /* same 147 dial units as before RING_PAD grew to 28 (viewBox 376): 0.5 - 73.6/376 */
+  padding: 0 30.4%;
 }
 
 .ring-center-time {
@@ -497,6 +539,14 @@ body {
   color: var(--on-text);
 }
 
+.ring-center-target.ring-center-target-split {
+  /* keeps the middle row free for the 03/09 o'clock times; one line even at 320 px.
+     Two classes: must beat the narrow-phone .ring-center-target margin below */
+  margin-top: 7.5cqw;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
 .ring-center-note {
   font-size: 15px;
   font-weight: 600;
@@ -509,12 +559,14 @@ body {
    Never `height: auto` / percentage width here: WebKit (iPhone) sizes an SVG flex item with
    height:auto by its intrinsic 150 px, which stretched the centre column past the inner dial (H21).
    Selector beats `.day-ring svg { width: 100%; height: auto }`.
-   Budget: bulb + «до …» must fit between the 00 and 06 labels (~31% of the ring height);
+   Budget: bulb + «до …» must fit inside the inner ring; transition times inside the ring go around them
+   (DayRing measures the centre and leaves out a label that would touch it);
    the current time lives in the header (.top-header-time), not here. */
 .day-ring-center .light-bulb {
   flex: none;
-  width: 25cqw;
-  height: 23cqw;
+  /* 86×79 dial units of a 376-unit viewBox (RING_PAD 28) */
+  width: 22.9cqw;
+  height: 21cqw;
   margin: 0;
 }
 
@@ -647,6 +699,9 @@ body {
   }
   .ring-center-note {
     font-size: 13px;
+  }
+  .ring-center-target.ring-center-target-split {
+    font-size: 12px;
   }
 }
 

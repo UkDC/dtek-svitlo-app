@@ -104,9 +104,10 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
       }
       return (
         <>
+          {/* No «Завтра» title (the tab already says it); date above and hours below the middle,
+              so the 3 and 9 o'clock transition times of the thick morning ring have room */}
           <span className="ring-center-time">{dayLabel(day.dateKey)}</span>
-          <span className="ring-center-title">Завтра</span>
-          <span className="ring-center-target">зі світлом {hoursText(onHours)}</span>
+          <span className="ring-center-target ring-center-target-split">зі світлом {hoursText(onHours)}</span>
         </>
       );
     }
