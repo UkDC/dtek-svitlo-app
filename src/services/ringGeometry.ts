@@ -390,10 +390,12 @@ export const boxesOverlap = (a: DialBox, b: DialBox): boolean =>
 
 /** Font sizes (viewBox units) of the dial texts */
 export const DIAL_FONT = {
-  activeOuter: 15,
-  activeInner: 14,
-  idle: 12.5,
-  start: 12,
+  activeOuter: 17,
+  /** Inside the inner ring there is less room (bulb, «до …»): one step smaller than outside */
+  activeInner: 15,
+  idleOuter: 14,
+  idleInner: 13,
+  start: 13,
   scale: 12,
 } as const;
 
@@ -472,7 +474,15 @@ export function layoutDialLabels(input: {
   const innerEdge = RING_RADIUS_INNER - plan.inner.strokeWidth / 2;
   const order: DialMarkRole[] = ['active', 'idle', 'start'];
   const fontOf = (m: DialMark) =>
-    m.role === 'active' ? (m.half === 1 ? DIAL_FONT.activeOuter : DIAL_FONT.activeInner) : m.role === 'idle' ? DIAL_FONT.idle : DIAL_FONT.start;
+    m.role === 'active'
+      ? m.half === 1
+        ? DIAL_FONT.activeOuter
+        : DIAL_FONT.activeInner
+      : m.role === 'idle'
+      ? m.half === 1
+        ? DIAL_FONT.idleOuter
+        : DIAL_FONT.idleInner
+      : DIAL_FONT.start;
 
   const candidates: Omit<DialLabel, 'x' | 'y' | 'box'>[] = [];
   // The start of the current interval on a scale position (15:00, 18:00…) is already said by the scale digit;

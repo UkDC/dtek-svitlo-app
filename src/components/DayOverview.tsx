@@ -24,7 +24,8 @@ interface DayOverviewProps {
 
 type DayKey = 'today' | 'tomorrow';
 
-const WEEKDAYS = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
+// Short weekday: the full «пʼятниця, 04.12» was wide enough to block the transition times inside the ring
+const WEEKDAYS = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 
 const hoursText = (h: number) => formatDurationHours(h).replace('.', ',');
 
