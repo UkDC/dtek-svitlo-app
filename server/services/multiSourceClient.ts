@@ -1,5 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import {
+  extractAttentionText,
+  extractFact,
+  looksLikeRealPage,
+} from '../../scripts/dtek/lookupCore.ts';
 import {
   GroupSchedule,
   RegionId,
@@ -10,9 +17,12 @@ import {
   sortGroupCodes,
 } from '../../src/services/scheduleNormalizer.ts';
 import {
-  OutageDataUaJson,
+  MRKAKTUZ_KEM_URL,
+  MRKAKTUZ_KREM_URL,
+  MrKaktuzJson,
   RegionSchedulesBundle,
-  isOutageMirrorHealthy,
+  isMrKaktuzHealthy,
+  parseMrKaktuzBundle,
   parseOutageDataUaBundle,
 } from '../../src/services/clientScheduleApi.ts';
 import {
@@ -20,28 +30,78 @@ import {
   OBLAST_STREETS_FALLBACK,
 } from '../../src/services/addressCatalog.ts';
 
-const OUTAGE_KYIV_URL =
-  'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv.json';
-const OUTAGE_REGION_URL =
-  'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv-region.json';
-const MRKAKTUZ_REGION_URL =
-  'https://raw.githubusercontent.com/mrkaktuz/outages-data/data/dtek-krem.json';
+const execFileAsync = promisify(execFile);
 
+const DTEK_KREM_URL = 'https://www.dtek-krem.com.ua/ua/shutdowns';
 const YASNO_BASE =
   'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions/25/dsos/902';
 
 const USER_AGENT =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1';
+const DTEK_CURL_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15';
 
-interface MrKaktuzRegionJson {
-  updatedAt?: string;
-  status?: {
-    ok?: boolean;
-    sourceUpdatedAt?: string | null;
-  };
-  raw?: {
-    fact?: OutageDataUaJson['fact'];
-  };
+export interface DirectDtekKremPage {
+  status: number;
+  bytes: number;
+  html: string;
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Fetches `dtek-krem.com.ua/ua/shutdowns` directly via `curl` (same transport proven in `scripts/dtek-lookup.ts`).
+ * Imperva blocks Cloudflare/some residential IPs, but GitHub Actions runners typically pass cleanly.
+ */
+export async function fetchDirectDtekKremPage(): Promise<DirectDtekKremPage> {
+  let last: DirectDtekKremPage = { status: 0, bytes: 0, html: '' };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const { stdout } = await execFileAsync(
+        'curl',
+        [
+          '-sS',
+          '--max-time',
+          '15',
+          '-A',
+          DTEK_CURL_UA,
+          '-H',
+          'Accept: text/html,application/xhtml+xml',
+          '-H',
+          'Accept-Language: uk-UA,uk;q=0.9',
+          '-w',
+          '\n%{http_code}',
+          DTEK_KREM_URL,
+        ],
+        { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 }
+      );
+      const splitIdx = stdout.lastIndexOf('\n');
+      const html = splitIdx >= 0 ? stdout.slice(0, splitIdx) : '';
+      const status = Number((splitIdx >= 0 ? stdout.slice(splitIdx + 1) : stdout).trim()) || 0;
+      const bytes = Buffer.byteLength(html, 'utf8');
+      last = { status, bytes, html };
+      if (looksLikeRealPage(status, bytes)) return last;
+    } catch {
+      // curl timeout / DNS / non-zero exit: retried once below
+    }
+    if (attempt < 2) await wait(2000);
+  }
+  return last;
+}
+
+export function parseDirectDtekKremHtml(html: string): Record<string, GroupSchedule> {
+  const fact = extractFact(html);
+  if (!fact) return {};
+  const attentionText = extractAttentionText(html);
+  return parseOutageDataUaBundle(
+    {
+      fact,
+      ...(attentionText ? { attention: { text: attentionText } } : {}),
+      lastUpdateStatus: { ok: true, code: 200 },
+    },
+    'krem',
+    'ДТЭК Киевская обл.'
+  );
 }
 
 let cachedBundle: RegionSchedulesBundle | null = null;
@@ -129,13 +189,17 @@ function loadPreviousSnapshotBundle(): RegionSchedulesBundle | null {
 
 /**
  * Aggregates operational sources:
- * - Kyiv (`kem`): YASNO API v2 canonical primary, Outage-Data-UA fallback
- * - Oblast (`krem`): Outage-Data-UA primary, MrKaktuz outages-data fallback
+ * - Kyiv (`kem`): YASNO API v2 canonical primary, MrKaktuz `dtek-kem.json` fallback
+ * - Oblast (`krem`): direct `dtek-krem.com.ua` (HTML `DisconSchedule.fact` + `.m-attention__text`) primary,
+ *   MrKaktuz `dtek-krem.json` fallback
  * Saves the unified RegionSchedulesBundle to state/combined-schedules.json
  */
 export async function fetchMultiSourceSchedules(
   forceRefresh = false,
-  options?: { persist?: boolean }
+  options?: {
+    persist?: boolean;
+    fetchDirectKrem?: () => Promise<DirectDtekKremPage>;
+  }
 ): Promise<RegionSchedulesBundle> {
   const now = Date.now();
   if (!forceRefresh && cachedBundle && now - lastFetchTimestamp < 60_000) {
@@ -143,17 +207,11 @@ export async function fetchMultiSourceSchedules(
   }
 
   const prevBundle = loadPreviousSnapshotBundle();
+  const directKremLoader = options?.fetchDirectKrem ?? fetchDirectDtekKremPage;
 
-  const [yasnoKemMap, kyivMirrorRes, regionMirrorRes] = await Promise.all([
+  const [yasnoKemMap, directKremPage] = await Promise.all([
     fetchYasnoKyivSchedules(),
-    fetch(`${OUTAGE_KYIV_URL}?t=${now}`, {
-      headers: { 'User-Agent': USER_AGENT },
-      signal: AbortSignal.timeout(8000),
-    }).catch(() => null),
-    fetch(`${OUTAGE_REGION_URL}?t=${now}`, {
-      headers: { 'User-Agent': USER_AGENT },
-      signal: AbortSignal.timeout(8000),
-    }).catch(() => null),
+    directKremLoader().catch((): DirectDtekKremPage => ({ status: 0, bytes: 0, html: '' })),
   ]);
 
   let kem: Record<string, GroupSchedule> = { ...yasnoKemMap };
@@ -162,81 +220,56 @@ export async function fetchMultiSourceSchedules(
 
   if (Object.keys(kem).length > 0) {
     activeSources.push('YASNO API v2');
-  }
-
-  // Kyiv fallback: only fill groups missing from YASNO (or all groups if YASNO failed)
-  if (kyivMirrorRes && kyivMirrorRes.ok) {
+  } else {
+    // Kyiv fallback: MrKaktuz dtek-kem.json only when YASNO returned nothing
     try {
-      const json = (await kyivMirrorRes.json()) as OutageDataUaJson;
-      const mirrorKem = parseOutageDataUaBundle(json, 'kem', 'ДТЭК Киев (Outage-Data)');
-      let usedMirror = false;
-      for (const [grp, sched] of Object.entries(mirrorKem)) {
-        if (!kem[grp]) {
-          kem[grp] = sched;
-          usedMirror = true;
-        }
-      }
-      if (usedMirror) {
-        activeSources.push('Outage-Data Киев');
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  // Oblast primary: Outage-Data-UA
-  let regionMirrorHealthy = false;
-  let parsedPrimaryKrem: Record<string, GroupSchedule> = {};
-  if (regionMirrorRes && regionMirrorRes.ok) {
-    try {
-      const json = (await regionMirrorRes.json()) as OutageDataUaJson;
-      parsedPrimaryKrem = parseOutageDataUaBundle(json, 'krem', 'ДТЭК Киевская обл.');
-      regionMirrorHealthy = isOutageMirrorHealthy(json) && Object.keys(parsedPrimaryKrem).length > 0;
-      if (regionMirrorHealthy) {
-        krem = parsedPrimaryKrem;
-        activeSources.push('Outage-Data Область');
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  // Oblast fallback: MrKaktuz outages-data when primary is empty or unhealthy
-  if (!regionMirrorHealthy) {
-    let usedFallback = false;
-    try {
-      const mkRes = await fetch(`${MRKAKTUZ_REGION_URL}?t=${now}`, {
+      const mkRes = await fetch(`${MRKAKTUZ_KEM_URL}?t=${now}`, {
         headers: { 'User-Agent': USER_AGENT },
         signal: AbortSignal.timeout(8000),
       });
       if (mkRes.ok) {
-        const mk = (await mkRes.json()) as MrKaktuzRegionJson;
-        if (mk?.status?.ok === true && mk?.raw?.fact?.data) {
-          const adapted: OutageDataUaJson = {
-            lastUpdated: mk.updatedAt,
-            fact: {
-              ...mk.raw.fact,
-              update: mk.raw.fact.update || mk.status.sourceUpdatedAt || undefined,
-            },
-          };
-          const parsedMk = parseOutageDataUaBundle(
-            adapted,
-            'krem',
-            'ДТЭК Киевская обл. (MrKaktuz)'
-          );
+        const mk = (await mkRes.json()) as MrKaktuzJson;
+        if (isMrKaktuzHealthy(mk)) {
+          const parsedMk = parseMrKaktuzBundle(mk, 'kem', 'ДТЭК Киев (MrKaktuz)');
           if (Object.keys(parsedMk).length > 0) {
-            krem = parsedMk;
-            activeSources.push('MrKaktuz Область');
-            usedFallback = true;
+            kem = parsedMk;
+            activeSources.push('MrKaktuz Киев');
           }
         }
       }
     } catch {
-      // ignore
+      // ignore -> stabilizeRegionSchedules preserves previous snapshot
     }
-    if (!usedFallback && Object.keys(parsedPrimaryKrem).length > 0) {
-      krem = parsedPrimaryKrem;
-      activeSources.push('Outage-Data Область');
+  }
+
+  // Oblast primary: direct dtek-krem.com.ua/ua/shutdowns (DisconSchedule.fact + .m-attention__text)
+  if (looksLikeRealPage(directKremPage.status, directKremPage.bytes)) {
+    const parsedDirect = parseDirectDtekKremHtml(directKremPage.html);
+    if (Object.keys(parsedDirect).length > 0) {
+      krem = parsedDirect;
+      activeSources.push('ДТЭК КРЕМ');
+    }
+  }
+
+  // Oblast fallback: MrKaktuz dtek-krem.json when direct DTEK fetch is blocked or empty
+  if (Object.keys(krem).length === 0) {
+    try {
+      const mkRes = await fetch(`${MRKAKTUZ_KREM_URL}?t=${now}`, {
+        headers: { 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (mkRes.ok) {
+        const mk = (await mkRes.json()) as MrKaktuzJson;
+        if (isMrKaktuzHealthy(mk)) {
+          const parsedMk = parseMrKaktuzBundle(mk, 'krem', 'ДТЭК Киевская обл. (MrKaktuz)');
+          if (Object.keys(parsedMk).length > 0) {
+            krem = parsedMk;
+            activeSources.push('MrKaktuz Область');
+          }
+        }
+      }
+    } catch {
+      // ignore -> stabilizeRegionSchedules preserves previous snapshot
     }
   }
 

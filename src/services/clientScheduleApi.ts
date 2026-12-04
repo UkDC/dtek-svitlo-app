@@ -7,6 +7,7 @@ import {
   kyivDateKeyFromTimestamp,
   normalizeGroupCode,
   parseDtekFactDay,
+  parseUpdatedAtToMs,
   parseYasnoKyivBundle,
   rolloverGroupSchedule,
   sortGroupCodes,
@@ -17,10 +18,10 @@ import {
   OBLAST_STREETS_FALLBACK,
 } from './addressCatalog';
 
-const OUTAGE_DATA_KYIV_URL =
-  'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv.json';
-const OUTAGE_DATA_REGION_URL =
-  'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv-region.json';
+export const MRKAKTUZ_KREM_URL =
+  'https://raw.githubusercontent.com/mrkaktuz/outages-data/data/dtek-krem.json';
+export const MRKAKTUZ_KEM_URL =
+  'https://raw.githubusercontent.com/mrkaktuz/outages-data/data/dtek-kem.json';
 
 /**
  * The bot refreshes `state/combined-schedules.json` on `main` every few minutes, but the copy that ships
@@ -78,8 +79,42 @@ export interface OutageDataUaJson {
   };
 }
 
+export interface MrKaktuzJson {
+  updatedAt?: string;
+  status?: {
+    ok?: boolean;
+    code?: string;
+    message?: string | null;
+    sourceUpdatedAt?: string | null;
+  };
+  raw?: {
+    fact?: OutageDataUaJson['fact'];
+  };
+}
+
 export function isOutageMirrorHealthy(raw: OutageDataUaJson | null | undefined): boolean {
   return Boolean(raw?.fact?.data) && raw?.lastUpdateStatus?.ok !== false;
+}
+
+export function isMrKaktuzHealthy(raw: MrKaktuzJson | null | undefined): boolean {
+  return Boolean(raw?.raw?.fact?.data) && raw?.status?.ok === true;
+}
+
+export function parseMrKaktuzBundle(
+  raw: MrKaktuzJson | null | undefined,
+  region: RegionId,
+  sourceName: string
+): Record<string, GroupSchedule> {
+  if (!raw?.raw?.fact?.data) return {};
+  const adapted: OutageDataUaJson = {
+    lastUpdated: raw.updatedAt,
+    lastUpdateStatus: { ok: raw.status?.ok === true },
+    fact: {
+      ...raw.raw.fact,
+      update: raw.raw.fact.update || raw.status?.sourceUpdatedAt || undefined,
+    },
+  };
+  return parseOutageDataUaBundle(adapted, region, sourceName);
 }
 
 export function parseOutageDataUaBundle(
@@ -248,14 +283,13 @@ export async function fetchAllSchedules(
   // (the app then falls back to the stale repo snapshot). `cache: 'no-store'` + the `?t=` query is enough.
   const fetchOpts: RequestInit = forceRefresh ? { cache: 'no-store' } : { cache: 'default' };
 
-  const [yasnoRaw, mainSnapRaw, kyivJson, regionJson] = await Promise.all([
+  const [yasnoRaw, mainSnapRaw, mrkKremJson] = await Promise.all([
     // Do NOT append ?t= to /kyiv-schedules so Cloudflare Edge cache (60s) is shared across clients.
     fetchJsonSafe<Record<string, YasnoGroupEntry>>(`${ADDRESS_API_URL}/kyiv-schedules`, {
       cache: forceRefresh ? 'no-cache' : 'default',
     }),
     fetchJsonSafe<RegionSchedulesBundle>(`${SNAPSHOT_MAIN_URL}${cacheBust}`, fetchOpts),
-    fetchJsonSafe<OutageDataUaJson>(`${OUTAGE_DATA_KYIV_URL}${cacheBust}`, fetchOpts),
-    fetchJsonSafe<OutageDataUaJson>(`${OUTAGE_DATA_REGION_URL}${cacheBust}`, fetchOpts),
+    fetchJsonSafe<MrKaktuzJson>(`${MRKAKTUZ_KREM_URL}${cacheBust}`, fetchOpts),
   ]);
 
   let kem: Record<string, GroupSchedule> = {};
@@ -301,54 +335,101 @@ export async function fetchAllSchedules(
     }
   }
 
-  if (kyivJson) {
-    const parsedKem = parseOutageDataUaBundle(
-      kyivJson,
-      'kem',
-      'ДТЭК Киев + YASNO'
+  // Kyiv fallback: fetch MrKaktuz dtek-kem.json lazily only when direct YASNO failed and
+  // we don't already have a fresh YASNO snapshot from `main` (saves ~395 KB per refresh).
+  const hasFreshYasnoSnap =
+    snapshotIsFresh &&
+    Object.values(kem).some((g) => Boolean(g.source?.includes('YASNO')));
+  if (yasnoGroups.size === 0 && !hasFreshYasnoSnap) {
+    const mrkKemJson = await fetchJsonSafe<MrKaktuzJson>(
+      `${MRKAKTUZ_KEM_URL}${cacheBust}`,
+      fetchOpts
     );
-    const kyivMirrorHealthy = isOutageMirrorHealthy(kyivJson);
-    if (Object.keys(parsedKem).length > 0) {
-      let usedMirror = false;
-      for (const [grp, sched] of Object.entries(parsedKem)) {
-        if (yasnoGroups.has(grp)) continue;
-        const existing = kem[grp];
-        if (snapshotIsFresh && existing && (existing.source?.includes('YASNO') || !kyivMirrorHealthy)) {
-          continue;
+    if (mrkKemJson) {
+      const parsedKem = parseMrKaktuzBundle(
+        mrkKemJson,
+        'kem',
+        'ДТЭК Киев (MrKaktuz)'
+      );
+      const kemMirrorHealthy = isMrKaktuzHealthy(mrkKemJson);
+      if (Object.keys(parsedKem).length > 0) {
+        let usedMirror = false;
+        for (const [grp, sched] of Object.entries(parsedKem)) {
+          const existing = kem[grp];
+          if (snapshotIsFresh && existing && !kemMirrorHealthy) {
+            continue;
+          }
+          const merged = carryEmergencyFlag(existing, sched, snapshotIsFresh);
+          if (
+            snapshotIsFresh &&
+            existing?.tomorrow?.status === 'ScheduleApplies' &&
+            merged.tomorrow.status === 'WaitingForSchedule'
+          ) {
+            merged.tomorrow = existing.tomorrow;
+          }
+          kem[grp] = merged;
+          usedMirror = true;
         }
-        const merged = carryEmergencyFlag(existing, sched, snapshotIsFresh);
-        if (
-          snapshotIsFresh &&
-          existing?.tomorrow?.status === 'ScheduleApplies' &&
-          merged.tomorrow.status === 'WaitingForSchedule'
-        ) {
-          merged.tomorrow = existing.tomorrow;
+        if (usedMirror) {
+          sourceParts.push('ДТЭК Киев (MrKaktuz)');
         }
-        kem[grp] = merged;
-        usedMirror = true;
-      }
-      if (usedMirror) {
-        sourceParts.push('ДТЭК Киев (Live)');
       }
     }
   }
 
-  if (regionJson) {
-    const parsedKrem = parseOutageDataUaBundle(
-      regionJson,
+  // Oblast: `main` snapshot carries direct DTEK KREM (with emergencyNote); MrKaktuz serves as
+  // live client fallback and overrides `main` only when strictly newer (same DTEK fact.update clock).
+  if (mrkKremJson) {
+    const parsedKrem = parseMrKaktuzBundle(
+      mrkKremJson,
       'krem',
-      'ДТЭК Киевская обл.'
+      'ДТЭК Киевская обл. (MrKaktuz)'
     );
-    const regionHealthy = isOutageMirrorHealthy(regionJson);
+    const regionHealthy = isMrKaktuzHealthy(mrkKremJson);
     if (Object.keys(parsedKrem).length > 0) {
-      if (regionHealthy || !snapshotIsFresh) {
-        krem = { ...krem, ...parsedKrem };
-      } else {
-        for (const [grp, sched] of Object.entries(parsedKrem)) {
-          if (!krem[grp]) krem[grp] = sched;
+      let usedMrk = false;
+      for (const [grp, sched] of Object.entries(parsedKrem)) {
+        const existing = krem[grp];
+        if (!existing) {
+          krem[grp] = sched;
+          usedMrk = true;
+          continue;
+        }
+        if (!regionHealthy) {
+          continue;
+        }
+        if (!snapshotIsFresh) {
+          krem[grp] = sched;
+          usedMrk = true;
+          continue;
+        }
+        const mkMs = parseUpdatedAtToMs(sched.updatedAt);
+        const exMs = parseUpdatedAtToMs(existing.updatedAt);
+        const waitingToApplies =
+          existing.today.status === 'WaitingForSchedule' &&
+          sched.today.status === 'ScheduleApplies';
+        const isStrictlyNewer =
+          mkMs !== null && (exMs === null || mkMs > exMs);
+        if (waitingToApplies || isStrictlyNewer) {
+          const merged: GroupSchedule = {
+            ...sched,
+            ...(existing.emergencyNote && !sched.emergencyNote
+              ? { emergencyNote: existing.emergencyNote }
+              : {}),
+          };
+          if (
+            existing.tomorrow.status === 'ScheduleApplies' &&
+            merged.tomorrow.status === 'WaitingForSchedule'
+          ) {
+            merged.tomorrow = existing.tomorrow;
+          }
+          krem[grp] = merged;
+          usedMrk = true;
         }
       }
-      sourceParts.push('ДТЭК Область (Live)');
+      if (usedMrk) {
+        sourceParts.push('ДТЭК Область (MrKaktuz)');
+      }
     }
   }
 

@@ -200,45 +200,28 @@ describe('stabilizeRegionSchedules & fetchMultiSourceSchedules', () => {
     expect(stabilizedEmerg['2.1'].today.status).toBe('EmergencyShutdowns');
   });
 
-  it('uses YASNO as canonical primary for Kyiv even when outage-data-ua has a newer timestamp, and falls back to MrKaktuz for unhealthy krem', async () => {
+  it('uses YASNO for Kyiv (without calling Baskerville42) and falls back to MrKaktuz when direct DTEK KREM is blocked', async () => {
     const jsonRes = (body: unknown) =>
       new Response(JSON.stringify(body), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });
 
+    const fetchedUrls: string[] = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
+        fetchedUrls.push(url);
         if (url.includes('app.yasno.ua')) {
           return jsonRes({
             '1.1': {
-              updatedOn: '2026-12-02T07:44:15+00:00', // 09:44 Kyiv (older than 09:54!)
+              updatedOn: '2026-12-02T07:44:15+00:00',
               today: { date: `${TODAY}T00:00:00+02:00`, status: 'EmergencyShutdowns', slots: [] },
               tomorrow: { date: `${TOMORROW}T00:00:00+02:00`, status: 'EmergencyShutdowns', slots: [] },
             },
           });
         }
-        if (url.includes('Baskerville42') && url.includes('kyiv.json')) {
-          return jsonRes({
-            lastUpdateStatus: { ok: false, code: 422 },
-            fact: {
-              update: '02.12.2026 09:54',
-              data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'no' }, 'GPV2.1': { '2': 'no' } } },
-            },
-          });
-        }
-        if (url.includes('Baskerville42') && url.includes('kyiv-region.json')) {
-          return jsonRes({
-            lastUpdateStatus: { ok: false, code: 500 },
-            attention: { text: 'Екстрені в Бучанському районі' },
-            fact: {
-              update: '02.12.2026 08:00',
-              data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'yes' } } },
-            },
-          });
-        }
-        if (url.includes('mrkaktuz/outages-data')) {
+        if (url.includes('mrkaktuz/outages-data') && url.includes('dtek-krem.json')) {
           return jsonRes({
             updatedAt: '2026-12-02T11:19:23+02:00',
             status: { ok: true, sourceUpdatedAt: '02.12.2026 11:14' },
@@ -254,48 +237,74 @@ describe('stabilizeRegionSchedules & fetchMultiSourceSchedules', () => {
       })
     );
 
-    const bundle = await fetchMultiSourceSchedules(true, { persist: false });
+    const bundle = await fetchMultiSourceSchedules(true, {
+      persist: false,
+      fetchDirectKrem: async () => ({ status: 200, bytes: 212, html: '<meta name="imperva"/>' }),
+    });
+    expect(fetchedUrls.some((u) => u.includes('Baskerville42'))).toBe(false);
+    // When YASNO succeeds, dtek-kem.json fallback is not fetched
+    expect(fetchedUrls.some((u) => u.includes('dtek-kem.json'))).toBe(false);
     expect(bundle.kem['1.1'].today.status).toBe('EmergencyShutdowns');
     expect(bundle.kem['1.1'].source).toBe('YASNO API v2');
-    // Group missing in YASNO still falls back to outage-data-ua
-    expect(bundle.kem['2.1'].today.totalOffHours).toBe(1);
-    // Unhealthy krem mirror falls back to MrKaktuz
+    // Blocked direct DTEK KREM falls back to MrKaktuz
     expect(bundle.krem['1.1'].source).toContain('MrKaktuz');
     expect(bundle.krem['1.1'].today.totalOffHours).toBe(1);
     expect(bundle.krem['1.1'].updatedAt).toBe('02.12.2026 11:14');
   });
 
-  it('preserves attention.text as emergencyNote when outage-data-ua krem is healthy', async () => {
+  it('uses direct DTEK KREM HTML (with .m-attention__text) as primary and falls back to MrKaktuz dtek-kem when YASNO is down', async () => {
     const jsonRes = (body: unknown) =>
       new Response(JSON.stringify(body), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });
 
+    const fetchedUrls: string[] = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
+        fetchedUrls.push(url);
         if (url.includes('app.yasno.ua')) return new Response('down', { status: 503 });
-        if (url.includes('Baskerville42') && url.includes('kyiv.json')) {
+        if (url.includes('mrkaktuz/outages-data') && url.includes('dtek-kem.json')) {
           return jsonRes({
-            fact: { update: '02.12.2026 10:00', data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'no' } } } },
-          });
-        }
-        if (url.includes('Baskerville42') && url.includes('kyiv-region.json')) {
-          return jsonRes({
-            lastUpdateStatus: { ok: true, code: 200 },
-            attention: { text: 'У Бучанському районі екстрені відключення.' },
-            fact: { update: '02.12.2026 11:14', data: { [String(TODAY_TS)]: { 'GPV1.1': { '2': 'no' } } } },
+            updatedAt: '2026-12-02T10:05:00+02:00',
+            status: { ok: true, sourceUpdatedAt: '02.12.2026 10:00' },
+            raw: {
+              fact: {
+                update: '02.12.2026 10:00',
+                data: { [String(TODAY_TS)]: { 'GPV1.1': { '1': 'no' } } },
+              },
+            },
           });
         }
         return new Response('not found', { status: 404 });
       })
     );
 
-    const bundle = await fetchMultiSourceSchedules(true, { persist: false });
-    // Kyiv falls back to outage-data-ua when YASNO is down
+    const directHtml = `<!doctype html><html><body>
+      <div class="m-attention__text"><p>У Бучанському районі екстрені відключення.</p></div>
+      <script>
+        DisconSchedule.fact = ${JSON.stringify({
+          update: '02.12.2026 11:14',
+          today: TODAY_TS,
+          data: { [String(TODAY_TS)]: { 'GPV1.1': { '2': 'no' } } },
+        })};
+      </script>
+      ${' '.repeat(25000)}
+    </body></html>`;
+
+    const bundle = await fetchMultiSourceSchedules(true, {
+      persist: false,
+      fetchDirectKrem: async () => ({ status: 200, bytes: directHtml.length, html: directHtml }),
+    });
+    expect(fetchedUrls.some((u) => u.includes('Baskerville42'))).toBe(false);
+    // Direct DTEK KREM succeeded -> MrKaktuz dtek-krem.json is not fetched
+    expect(fetchedUrls.some((u) => u.includes('dtek-krem.json'))).toBe(false);
+    // Kyiv falls back to MrKaktuz dtek-kem.json when YASNO is down
+    expect(bundle.kem['1.1'].source).toContain('MrKaktuz');
     expect(bundle.kem['1.1'].today.totalOffHours).toBe(1);
-    // Oblast stays ScheduleApplies while carrying regional notice
+    // Oblast comes directly from DTEK KREM while carrying regional notice
+    expect(bundle.krem['1.1'].source).toBe('ДТЭК Киевская обл.');
     expect(bundle.krem['1.1'].today.status).toBe('ScheduleApplies');
     expect(bundle.krem['1.1'].emergencyNote).toBe('У Бучанському районі екстрені відключення.');
   });

@@ -26,11 +26,13 @@
 ## 2. Потоки данных
 
 ### 2.1 Графики в приложении (`src/services/clientScheduleApi.ts` → `fetchAllSchedules`)
-Браузер на `ukdc.github.io` не может обращаться к YASNO/ДТЕК напрямую (нет CORS). Поэтому:
+Браузер на `ukdc.github.io` не может обращаться к YASNO/ДТЕК напрямую (нет CORS / Imperva). Поэтому:
 1. `./api/schedules` — есть только в локальной разработке (`DEV`/`localhost`, Express `server/index.ts`); в продакшене на Pages не запрашивается.
-2. **Прямой канал Киева (YASNO API v2):** Worker `svitlo-address` (`/kyiv-schedules`, Edge-кэш 60 с) — канонический основной источник для Киева (`kem`, без привязки к циклу `push-check` и `outage-data-ua`).
-3. **Живые зеркала** `Baskerville42/outage-data-ua` (`raw.githubusercontent.com/.../data/kyiv.json`, `kyiv-region.json`, CORS `*`) — основной клиентский источник для области (`krem`, включая `attention.text` → `emergencyNote` и проверку `lastUpdateStatus.ok`) и резерв для Киева, если недоступен `/kyiv-schedules` (свежий снимок YASNO из `main` при этом не перезатирается больным зеркалом).
-4. **Снимок сервера** `state/combined-schedules.json` из `main` через `raw.githubusercontent.com/UkDC/dtek-svitlo-app/main/...` — свежий (бот коммитит при изменениях). Отсюда берутся данные YASNO (включая `EmergencyShutdowns` и `tomorrow`) и резерв области (`mrkaktuz`), если живые источники недоступны или в ошибке.
+2. **Прямой канал Киева (YASNO API v2):** Worker `svitlo-address` (`/kyiv-schedules`, Edge-кэш 60 с) — канонический основной источник для Киева (`kem`, без привязки к циклу `push-check`).
+3. **Снимок сервера** `state/combined-schedules.json` из `main` через `raw.githubusercontent.com/UkDC/dtek-svitlo-app/main/...` — свежий (бот коммитит каждые ~5 мин при изменениях). Содержит данные YASNO (Киев, включая `EmergencyShutdowns` и `tomorrow`) и прямой `dtek-krem.com.ua` (область, включая баннер `emergencyNote`).
+4. **Живое резервное зеркало** `mrkaktuz/outages-data` (`raw.githubusercontent.com/.../data/dtek-krem.json`, CORS `*`):
+   - для области (`krem`) запрашивается параллельно со снимком и заменяет `main` только если содержит строго более свежую ревизию `fact.update` (либо если `main` недоступен), сохраняя `emergencyNote` и `tomorrow`;
+   - для Киева (`dtek-kem.json`) запрашивается **лениво** — только если упал `/kyiv-schedules` и в `main` нет свежего снимка YASNO (экономит ~395 КБ на каждом обновлении).
 5. Копия снимка на Pages (`./state/combined-schedules.json`) — **заморожена на момент деплоя**; читается только если `main` недоступен, её флаг экстренности на живые данные не переносится (H16).
 6. Кэш в `localStorage` (`svitlo_cached_schedules_v1`) + перенос через полночь (`rolloverBundle`). При полном отказе сети возвращается с `fromCache: true`, что отражается в кнопке `.updated-line`.
 
@@ -41,8 +43,8 @@
 svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check.yml (+ свой schedule */10 как запас)
    npm run push:check → server/cli-push-check.ts → notificationScheduler.runScheduleAndNotificationCheck()
      1. multiSourceClient:
-        - Киев (kem): YASNO API v2 primary → outage-data-ua fallback
-        - Область (krem): outage-data-ua primary → mrkaktuz/outages-data fallback (при ok:false/пусто)
+        - Киев (kem): YASNO API v2 primary → mrkaktuz/outages-data (dtek-kem.json) fallback
+        - Область (krem): прямой dtek-krem.com.ua через curl (DisconSchedule.fact + .m-attention__text) primary → mrkaktuz/outages-data (dtek-krem.json) fallback
         - stabilizeRegionSchedules (не затирает регион пустым {} и не откатывает ScheduleApplies→WaitingForSchedule)
         → state/ и public/state/combined-schedules.json (не перезаписывается, если отличается только fetchedAt)
      2. подписчики: GET svitlo-subs /internal/subscribers (SUBS_SECRET); упал → workflow красный
@@ -106,7 +108,7 @@ svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check
 | `src/services/pushSyncService.ts` | Регистрация SW, подписка, синхронизация с `svitlo-subs`, код-приглашения |
 | `src/index.css` | Единственная таблица стилей; токены дизайна B заданы **трижды**: `:root` (светлая), `@media (prefers-color-scheme: dark)`, `:root[data-theme='dark']` — меняя токен, правьте все три |
 | `server/cli-push-check.ts`, `server/services/notificationScheduler.ts` | Цикл пушей (2.2), VAPID, журнал дублей |
-| `server/services/multiSourceClient.ts` | Агрегатор outage-data-ua + YASNO, запись снимка |
+| `server/services/multiSourceClient.ts` | Агрегатор YASNO + прямой `dtek-krem.com.ua` + резерв `mrkaktuz`, запись снимка |
 | `server/cli-sync-schedules.ts` | Только обновить снимок (используется деплоем) |
 | `server/index.ts` | Локальный Express: `/api/schedules`, статика (для прода не используется) |
 | `server/fetch-all-streets.ts` | Пересборка справочников улиц/сёл |
@@ -179,7 +181,7 @@ URL Worker'ов (`*.svitlo-b79d27.workers.dev`) прописаны в `src/servi
 
 **Дубли пушей.** Проверить, что журнал коммитится (шаг «Commit updated schedule snapshot» в push-check зелёный) и никто не запускал push-логику вне push-check (H4).
 
-**График в приложении устарел / не тот.** Сравнить с `outage-data-ua` (`raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv.json`) — если там старое, это у источника. Если там свежее, а в приложении нет — строка «Дані ДТЕК від …» (нажать = обновить), кэш `svitlo_cached_schedules_v1`, парсер `parseOutageDataUaBundle` (формат зеркала мог измениться — тесты на реальном образце).
+**График в приложении устарел / не тот.** Для Киева проверить `svitlo-address/kyiv-schedules` (YASNO API v2); для области — сверить `state/combined-schedules.json` в `main` (прямой `dtek-krem.com.ua` или `mrkaktuz`) и `raw.githubusercontent.com/mrkaktuz/outages-data/data/dtek-krem.json`. Если в источнике свежее, а в приложении нет — строка «Дані ДТЕК від …» (нажать = обновить), кэш `svitlo_cached_schedules_v1`, парсеры `parseYasnoKyivBundle` / `parseMrKaktuzBundle` / `parseDirectDtekKremHtml`.
 
 **«Екстрені відключення» висят / не появляются.** Флаг идёт только из `state/combined-schedules.json` в `main` (YASNO, Киев). Посмотреть `today.status` нужной группы там; если в `main` правильно, а в приложении нет — логика `carryEmergencyFlag` (H16).
 

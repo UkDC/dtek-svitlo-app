@@ -157,7 +157,7 @@ export async function handleRequest(
     // Does YASNO also cover Kyiv oblast? List the regions/operators it knows (public reference data only).
     try {
       const rr = await (fetchImpl as FetchLike)(
-        'https://app.yasno.ua/api/blackout-service/public/shutdowns/regions',
+        `${YASNO_BASE}/regions`,
         { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(6000) }
       );
       const rd: any = rr.ok ? await rr.json() : null;

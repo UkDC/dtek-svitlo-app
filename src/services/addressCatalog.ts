@@ -90,7 +90,6 @@ export const KYIV_STREETS_FALLBACK: StreetSample[] = [
     name: 'вул. Січових Стрільців',
   },
   {
-    id: 1094,
     name: 'вул. Хрещатик',
   },
   {

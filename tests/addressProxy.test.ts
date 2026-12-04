@@ -68,12 +68,14 @@ describe('address proxy (YASNO, Kyiv only)', () => {
       '/streets?regionId=25&dsoId=902&query=%D0%A5%D1%80%D0%B5%D1%89': [{ id: 7, value: 'вул. Хрещатик' }],
       '/houses?regionId=25&dsoId=902&streetId=7&query=1': [{ id: 70, value: '1' }],
       '/group?regionId=25&dsoId=902&streetId=7&houseId=70': { group: 36, subgroup: 1 },
+      '/regions': [{ id: 25, value: 'Київ', dsos: [{ id: 902, name: 'ДТЕК КЕМ' }] }],
       '/kyiv-schedules': { '1.1': { today: { status: 'ScheduleApplies', slots: [] } } },
     });
     const res = await handleRequest(req('/diag'), fetchImpl);
     const body: any = await res.json();
     expect(body.streets).toEqual({ status: 200, count: 1 });
     expect(body.group.sample).toEqual({ group: 36, subgroup: 1 });
+    expect(body.yasnoRegions).toEqual([{ id: 25, name: 'Київ', dsos: [{ id: 902, name: 'ДТЕК КЕМ' }] }]);
     expect(body.kyivSchedules).toEqual({ status: 200, groups: 1 });
     // DTEK pages are not in the mock -> reported as status 404 flags, never an exception
     expect(body.dtekKem.status).toBe(404);

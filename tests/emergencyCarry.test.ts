@@ -39,8 +39,12 @@ describe('carryEmergencyFlag', () => {
   });
 });
 
-describe('fetchAllSchedules: a stale Pages snapshot must not keep «emergency» on screen', () => {
-  const live = { fact: { data: { [String(TODAY_TS)]: { 'GPV13.1': { '1': 'yes' } } } } };
+describe('fetchAllSchedules: Variant B sources and stale Pages protection', () => {
+  const mrkLiveKem = {
+    updatedAt: '2026-11-10T12:05:00+02:00',
+    status: { ok: true, sourceUpdatedAt: '10.11.2026 12:00' },
+    raw: { fact: { update: '10.11.2026 12:00', data: { [String(TODAY_TS)]: { 'GPV13.1': { '1': 'yes' } } } } },
+  };
   const bundle = (status: 'ScheduleApplies' | 'EmergencyShutdowns') => ({
     kem: { '13.1': group(status) },
     krem: {},
@@ -57,8 +61,8 @@ describe('fetchAllSchedules: a stale Pages snapshot must not keep «emergency» 
       'fetch',
       vi.fn(async (url: string) => {
         if (url.startsWith('./api/schedules')) return missing;
-        if (url.includes('Baskerville42') && url.includes('/kyiv.json')) return json(live);
-        if (url.includes('Baskerville42')) return missing;
+        if (url.includes('mrkaktuz/outages-data') && url.includes('dtek-kem.json')) return json(mrkLiveKem);
+        if (url.includes('mrkaktuz/outages-data')) return missing;
         if (url.includes('raw.githubusercontent.com/UkDC')) return opts.main ? json(opts.main) : missing;
         if (url.startsWith('./state/')) return opts.pages ? json(opts.pages) : missing;
         return missing;
@@ -93,10 +97,12 @@ describe('fetchAllSchedules: a stale Pages snapshot must not keep «emergency» 
     expect(r.kem['13.1'].today.status).toBe('ScheduleApplies');
   });
 
-  it('worker /kyiv-schedules overrides stale outage-data-ua', async () => {
+  it('worker /kyiv-schedules is primary and skips lazy dtek-kem.json fetch and Baskerville42', async () => {
+    const urls: string[] = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
+        urls.push(url);
         if (url.includes('/kyiv-schedules')) {
           return json({
             '13.1': {
@@ -106,24 +112,25 @@ describe('fetchAllSchedules: a stale Pages snapshot must not keep «emergency» 
             },
           });
         }
-        if (url.includes('Baskerville42') && url.includes('/kyiv.json')) return json(live);
         return missing;
       })
     );
     const r = await fetchAllSchedules(true);
     expect(r.kem['13.1'].today.status).toBe('EmergencyShutdowns');
     expect(r.kem['13.1'].source).toBe('YASNO API v2');
+    expect(urls.some((u) => u.includes('Baskerville42'))).toBe(false);
+    expect(urls.some((u) => u.includes('dtek-kem.json'))).toBe(false);
   });
 
-  it('fresh YASNO mainSnap is not overwritten by unhealthy outage-data-ua and keeps tomorrow', async () => {
+  it('fresh YASNO mainSnap skips lazy dtek-kem.json fetch and keeps emergency + tomorrow', async () => {
     const snap = bundle('EmergencyShutdowns');
     snap.kem['13.1'].source = 'YASNO API v2';
     snap.kem['13.1'].tomorrow = parseDtekFactDay({ '1': 'no' }, TODAY_TS + 86400, TOMORROW);
-    const unhealthyLive = { ...live, lastUpdateStatus: { ok: false, code: 422 } };
+    const urls: string[] = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
-        if (url.includes('Baskerville42') && url.includes('/kyiv.json')) return json(unhealthyLive);
+        urls.push(url);
         if (url.includes('raw.githubusercontent.com/UkDC')) return json(snap);
         return missing;
       })
@@ -131,6 +138,61 @@ describe('fetchAllSchedules: a stale Pages snapshot must not keep «emergency» 
     const r = await fetchAllSchedules(true);
     expect(r.kem['13.1'].today.status).toBe('EmergencyShutdowns');
     expect(r.kem['13.1'].tomorrow.status).toBe('ScheduleApplies');
+    expect(urls.some((u) => u.includes('dtek-kem.json'))).toBe(false);
+  });
+
+  it('krem keeps direct DTEK from mainSnap with emergencyNote unless MrKaktuz is strictly newer', async () => {
+    const kremSnap: GroupSchedule = {
+      groupKey: 'GPV1.1',
+      displayGroup: '1.1',
+      region: 'krem',
+      today: parseDtekFactDay({ '1': 'no' }, TODAY_TS, TODAY, '10.11.2026 12:00'),
+      tomorrow: parseDtekFactDay(undefined, 0, TOMORROW),
+      source: 'ДТЭК Киевская обл.',
+      updatedAt: '10.11.2026 12:00',
+      emergencyNote: 'Стабілізаційні відключення',
+    };
+    const snap = { ...bundle('ScheduleApplies'), krem: { '1.1': kremSnap }, kremGroups: ['1.1'] };
+
+    // Case 1: MrKaktuz has same or older timestamp -> keep direct DTEK from mainSnap
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('raw.githubusercontent.com/UkDC')) return json(snap);
+        if (url.includes('dtek-krem.json')) {
+          return json({
+            updatedAt: '2026-11-10T12:05:00+02:00',
+            status: { ok: true, sourceUpdatedAt: '10.11.2026 12:00' },
+            raw: { fact: { update: '10.11.2026 12:00', data: { [String(TODAY_TS)]: { 'GPV1.1': { '2': 'no', '3': 'no' } } } } },
+          });
+        }
+        return missing;
+      })
+    );
+    const sameTs = await fetchAllSchedules(true);
+    expect(sameTs.krem['1.1'].source).toBe('ДТЭК Киевская обл.');
+    expect(sameTs.krem['1.1'].today.totalOffHours).toBe(1);
+    expect(sameTs.krem['1.1'].emergencyNote).toBe('Стабілізаційні відключення');
+
+    // Case 2: MrKaktuz has strictly newer timestamp -> adopt newer slots while preserving emergencyNote
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('raw.githubusercontent.com/UkDC')) return json(snap);
+        if (url.includes('dtek-krem.json')) {
+          return json({
+            updatedAt: '2026-11-10T13:10:00+02:00',
+            status: { ok: true, sourceUpdatedAt: '10.11.2026 13:05' },
+            raw: { fact: { update: '10.11.2026 13:05', data: { [String(TODAY_TS)]: { 'GPV1.1': { '2': 'no', '3': 'no' } } } } },
+          });
+        }
+        return missing;
+      })
+    );
+    const newerMrk = await fetchAllSchedules(true);
+    expect(newerMrk.krem['1.1'].source).toContain('MrKaktuz');
+    expect(newerMrk.krem['1.1'].today.totalOffHours).toBe(2);
+    expect(newerMrk.krem['1.1'].emergencyNote).toBe('Стабілізаційні відключення');
   });
 
   it('broken json response does not crash fetchAllSchedules and falls back to cache with fromCache', async () => {

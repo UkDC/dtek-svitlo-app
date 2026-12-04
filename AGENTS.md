@@ -22,12 +22,13 @@
 
 ```
 Браузер/PWA (React+Vite, src/)                      GitHub Actions (server/, scripts/)
- ├─ графики: outage-data-ua (raw GitHub, CORS *)     push-check.yml  ← svitlo-trigger (Cloudflare cron, каждые 5 мин)
- │          + снимок state/combined-schedules.json    ├─ тянет outage-data-ua + YASNO → state/combined-schedules.json
- │            из main (raw) — флаг «екстрені»         ├─ читает подписчиков из svitlo-subs (KV, SUBS_SECRET)
- ├─ группа по адресу: Київ → svitlo-address (YASNO)   ├─ шлёт Web Push (VAPID) → Apple APNs → iPhone (public/sw.js)
- │                    область → svitlo-lookup ─┐      └─ коммитит снимок + журнал дублей [skip ci]
- └─ подписка на пуши → svitlo-subs (код-приглашение)  dtek-lookup.yml ← svitlo-lookup: раннер ходит на dtek-krem.com.ua
+ ├─ графики: Київ → svitlo-address (YASNO API v2)    push-check.yml  ← svitlo-trigger (Cloudflare cron, каждые 5 мин)
+ │          область → снимок state/combined-schedules ├─ тянет YASNO (Київ) + прямой dtek-krem.com.ua (область),
+ │            из main (raw) + резерв mrkaktuz (CORS *)│   резерв обоих — mrkaktuz/outages-data → state/combined-schedules.json
+ ├─ группа по адресу: Київ → svitlo-address (YASNO)   ├─ читает подписчиков из svitlo-subs (KV, SUBS_SECRET)
+ │                    область → svitlo-lookup ─┐      ├─ шлёт Web Push (VAPID) → Apple APNs → iPhone (public/sw.js)
+ └─ подписка на пуши → svitlo-subs (код-приглашение)  └─ коммитит снимок + журнал дублей [skip ci]
+                                                      dtek-lookup.yml ← svitlo-lookup: раннер ходит на dtek-krem.com.ua
                                                  └──→ (Cloudflare там заблокирован, раннер — нет)
 ```
 

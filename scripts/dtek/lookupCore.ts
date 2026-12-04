@@ -90,6 +90,88 @@ export function extractStreetsMap(html: string): StreetsMap | undefined {
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
+export interface DtekFact {
+  data: Record<string, Record<string, Record<string, string>>>;
+  update?: string;
+  today?: number;
+}
+
+/** Extracts `DisconSchedule.fact` (daily hourly schedule map) from a DTEK shutdowns HTML page. */
+export function extractFact(html: string): DtekFact | undefined {
+  const raw = extractAssignedJson(html, 'fact');
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const obj = raw as Record<string, unknown>;
+  if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return undefined;
+  if (Object.keys(obj.data as Record<string, unknown>).length === 0) return undefined;
+  return {
+    data: obj.data as DtekFact['data'],
+    update: typeof obj.update === 'string' ? obj.update : undefined,
+    today: typeof obj.today === 'number' ? obj.today : undefined,
+  };
+}
+
+const HTML_ENTITIES: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  mdash: '—',
+  ndash: '–',
+  laquo: '«',
+  raquo: '»',
+};
+
+function decodeHtmlEntities(text: string): string {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (full, body: string) => {
+    if (body.startsWith('#x') || body.startsWith('#X')) {
+      const code = parseInt(body.slice(2), 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : full;
+    }
+    if (body.startsWith('#')) {
+      const code = parseInt(body.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : full;
+    }
+    return HTML_ENTITIES[body.toLowerCase()] ?? full;
+  });
+}
+
+/**
+ * Extracts plain text of the `.m-attention__text` notice block from a DTEK shutdowns HTML page.
+ * Returns undefined when the block is absent or empty.
+ */
+export function extractAttentionText(html: string): string | undefined {
+  const openRe = /<div\b[^>]*class=(?:"[^"]*\bm-attention__text\b[^"]*"|'[^']*\bm-attention__text\b[^']*')[^>]*>/i;
+  const open = openRe.exec(html);
+  if (!open) return undefined;
+  const start = open.index + open[0].length;
+  const divRe = /<\/?div\b[^>]*>/gi;
+  divRe.lastIndex = start;
+  let depth = 1;
+  let end = -1;
+  let m: RegExpExecArray | null;
+  while ((m = divRe.exec(html))) {
+    depth += m[0][1] === '/' ? -1 : 1;
+    if (depth === 0) {
+      end = m.index;
+      break;
+    }
+  }
+  if (end === -1) return undefined;
+  const inner = html
+    .slice(start, end)
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li)>/gi, '\n')
+    .replace(/<[^>]+>/g, '');
+  const lines = decodeHtmlEntities(inner)
+    .split('\n')
+    .map((line) => line.replace(/[ \t\r]+/g, ' ').trim())
+    .filter(Boolean);
+  return lines.length > 0 ? lines.join('\n') : undefined;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Name matching (city / street)
 // ---------------------------------------------------------------------------------------------

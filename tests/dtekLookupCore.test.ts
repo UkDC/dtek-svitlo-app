@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  extractAttentionText,
   extractCsrf,
+  extractFact,
   extractStreetsMap,
   findCity,
   findStreet,
@@ -45,6 +47,37 @@ describe('streets map extraction', () => {
     expect(extractStreetsMap('<html/>')).toBeUndefined();
     expect(extractStreetsMap('DisconSchedule.streets = {"a":[')).toBeUndefined();
     expect(extractStreetsMap('DisconSchedule.streets = []')).toBeUndefined();
+  });
+});
+
+describe('fact and attention extraction', () => {
+  it('extracts DisconSchedule.fact with data, update, and today', () => {
+    const html = `<script>
+      DisconSchedule.fact = {"data":{"1796335200":{"GPV1.1":{"1":"no","2":"yes"}}},"update":"04.12.2026 06:05","today":1796335200};
+    </script>`;
+    const fact = extractFact(html);
+    expect(fact).toEqual({
+      data: { '1796335200': { 'GPV1.1': { '1': 'no', '2': 'yes' } } },
+      update: '04.12.2026 06:05',
+      today: 1796335200,
+    });
+    expect(extractFact('<script>DisconSchedule.fact = {"data":{}};</script>')).toBeUndefined();
+    expect(extractFact('<html></html>')).toBeUndefined();
+  });
+
+  it('extracts .m-attention__text preserving line breaks, nested divs, and entities', () => {
+    const html = `
+      <div class="m-attention">
+        <div class="m-attention__text">
+          <div class="inner"><p>За наказом НЕК &laquo;Укренерго&raquo; діють стабілізаційні відключення.</p></div>
+          <p>Лінія 1<br/>Лінія 2&nbsp;&mdash; тест &amp; перевірка</p>
+        </div>
+      </div>`;
+    expect(extractAttentionText(html)).toBe(
+      'За наказом НЕК «Укренерго» діють стабілізаційні відключення.\nЛінія 1\nЛінія 2 — тест & перевірка'
+    );
+    expect(extractAttentionText('<div class="m-attention__text">   </div>')).toBeUndefined();
+    expect(extractAttentionText('<html><body>ok</body></html>')).toBeUndefined();
   });
 });
 
