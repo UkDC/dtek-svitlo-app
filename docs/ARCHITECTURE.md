@@ -59,8 +59,8 @@ svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check
 
 ### 2.3 Определение группы по адресу (`src/components/AddressPage.tsx`)
 - **Киев.** Улицы — из локального справочника `public/state/kyiv-streets.json` (~3,4 тыс.). Дом и группа — Worker `svitlo-address` (прокси к адресному API YASNO: `/streets`, `/houses`, `/group`; `/diag` — диагностика). Исходный API: `https://app.yasno.ua/api/blackout-service/public/shutdowns/addresses/v2` — `GET /streets?regionId=25&dsoId=902&query=…` → `[{id, value}]`; `GET /houses?…&streetId=…&query=…` → `[{id, value}]`; `GET /group?…&streetId=…&houseId=…` → `{group, subgroup}` (группа = `group.subgroup`). Точные запросы — `cloudflare/address/src/handler.ts`, серверные — `server/services/multiSourceClient.ts`. Запросы с debounce; номера сравниваются терпимо (`normalizeHouseNumber`, H7). Подсказки домов группы не несут — группа запрашивается при выборе.
-- **Область.** Населённые пункты — `public/state/oblast-settlements.json` (~1 тыс.); улицы — живой поиск Nominatim/Overpass (OpenStreetMap, CORS `*`). Группа — кнопка «Визначити групу» → `src/services/oblastLookup.ts` → Worker `svitlo-lookup` `POST /start` (нужен код-приглашения) → Worker запускает `dtek-lookup.yml` с одним `job_id` → раннер (`scripts/dtek-lookup.ts`) берёт адрес `GET /internal/job` (одноразово), ходит на `dtek-krem.com.ua` через `curl` с cookie, отдаёт `POST /internal/result` → клиент опрашивает `GET /result` до 150 с. Обычно 20–90 с. Неоднозначность → кандидаты (чипы) или «не вдалося», затем ручная сетка.
-- Справочники обновляются вручную скриптом `server/fetch-all-streets.ts`.
+- **Область.** Населённые пункты — `public/state/oblast-settlements.json` (~1 тыс.); улицы — официальный статический справочник ДТЕК КРЕМ `public/state/oblast-streets.json` (обновляется еженедельно workflow `.github/workflows/sync-catalogs.yml` через `scripts/sync-oblast-streets.ts` из `DisconSchedule.streets`) + резервный поиск Nominatim (OpenStreetMap, CORS `*`, без `overpass-api.de`). Группа — кнопка «Визначити групу» → `src/services/oblastLookup.ts` → Worker `svitlo-lookup` `POST /start` (нужен код-приглашения) → Worker запускает `dtek-lookup.yml` с одним `job_id` → раннер (`scripts/dtek-lookup.ts`) берёт адрес `GET /internal/job` (одноразово), ходит на `dtek-krem.com.ua` через `curl` с cookie, отдаёт `POST /internal/result` → клиент опрашивает `GET /result` до 150 с. Обычно 20–90 с. Неоднозначность → кандидаты (чипы) или «не вдалося», затем ручная сетка.
+- Справочники Киева обновляются вручную скриптом `server/fetch-all-streets.ts`; справочники области — `scripts/sync-oblast-streets.ts` (`sync-catalogs.yml`).
 
 ### 2.4 Подписка на пуши (`src/services/pushSyncService.ts`, Worker `svitlo-subs`)
 - Публичный VAPID-ключ — из `./state/vapid-public.json` (кладёт деплой из секрета). Подписка Service Worker'а → `POST svitlo-subs/subscribe` с заголовком `X-Invite` (код-приглашения) → Worker выдаёт **токен устройства** (хранится в `svitlo_device_write_token`, в KV — только хеш). Изменения и `/unsubscribe` — с этим токеном.
@@ -126,7 +126,7 @@ svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check
 | `public/icon-v6.svg` + `icon-*-v6.png` | Иконка: SVG — источник, PNG рендерятся из него скриншотом Playwright (H15); старые версии не удаляем |
 | `state/combined-schedules.json`, `public/state/combined-schedules.json` | Снимок графиков (пишет бот; в Pages попадает копия из `state/` на момент деплоя) |
 | `state/schedule-snapshot.json` | Журнал дублей `notifiedEvents` (хранится 48 ч) и последние изменения |
-| `state/` и `public/state/` `kyiv-streets.json`, `oblast-settlements.json` | Справочники |
+| `state/` и `public/state/` `kyiv-streets.json`, `oblast-settlements.json`, `oblast-streets.json` | Справочники |
 | `tests/` | Vitest; имена файлов = тестируемые модули |
 
 ---

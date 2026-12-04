@@ -600,10 +600,49 @@ async function lookupKyivHouseViaProxy(
   return { houses, failure: 'group' };
 }
 
-// In-memory caches of full Kyiv streets (~3,406) & Kyiv Oblast settlements (~1,038+)
+// In-memory caches of full Kyiv streets (~3,406), Kyiv Oblast settlements & official DTEK streets map
 let cachedKyivStreets: StreetSearchItem[] | null = null;
 let cachedOblastSettlements: string[] | null = null;
-const cachedVillageStreets = new Map<string, string[]>();
+let cachedOblastStreetsByExact: Map<string, string[]> | null = null;
+let cachedOblastStreetsByClean: Map<string, string[]> | null = null;
+
+/** Resets in-memory oblast streets cache (used in tests). */
+export function resetOblastStreetsCache(): void {
+  cachedOblastStreetsByExact = null;
+  cachedOblastStreetsByClean = null;
+}
+
+async function ensureOblastStreetsMapLoaded(): Promise<boolean> {
+  if (cachedOblastStreetsByExact !== null) {
+    return cachedOblastStreetsByExact.size > 0;
+  }
+  const byExact = new Map<string, string[]>();
+  const byClean = new Map<string, string[]>();
+  try {
+    const res = await fetch('./state/oblast-streets.json');
+    if (res.ok) {
+      const data = (await res.json()) as Record<string, unknown>;
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        for (const [city, streets] of Object.entries(data)) {
+          if (!Array.isArray(streets)) continue;
+          const cleanStreets = streets.filter((s): s is string => typeof s === 'string' && s.trim().length > 0);
+          if (cleanStreets.length === 0) continue;
+          byExact.set(city.trim().toLowerCase(), cleanStreets);
+          const stripped = city.replace(/\s*\([^)]*\)\s*$/, '').trim();
+          const cleanKey = cleanSettlementNameForSort(stripped);
+          if (cleanKey && !byClean.has(cleanKey)) {
+            byClean.set(cleanKey, cleanStreets);
+          }
+        }
+      }
+    }
+  } catch {
+    // ignore -> fallback to OBLAST_STREETS_FALLBACK + Nominatim
+  }
+  cachedOblastStreetsByExact = byExact;
+  cachedOblastStreetsByClean = byClean;
+  return byExact.size > 0;
+}
 
 export function cleanSettlementNameForSort(name: string): string {
   return name
@@ -823,51 +862,29 @@ export async function searchSettlements(
 }
 
 /**
- * Fetches and caches all streets in a given Kyiv Oblast village/town via Overpass API (CORS: *)
+ * Looks up official DTEK KREM streets for a Kyiv Oblast settlement from the static catalog
+ * (`./state/oblast-streets.json`), falling back to common street names when unavailable.
  */
-async function ensureVillageStreetsLoaded(cleanCity: string): Promise<string[]> {
+async function ensureVillageStreetsLoaded(rawCity: string, cleanCity: string): Promise<string[]> {
   if (!cleanCity) return OBLAST_STREETS_FALLBACK;
-  const cacheKey = cleanCity.toLowerCase();
-  const existing = cachedVillageStreets.get(cacheKey);
-  if (existing && existing.length > 0) return existing;
 
-  const streetSet = new Set<string>();
+  await ensureOblastStreetsMapLoaded();
+  if (cachedOblastStreetsByExact && cachedOblastStreetsByClean) {
+    const exactHit = cachedOblastStreetsByExact.get(rawCity.trim().toLowerCase());
+    if (exactHit && exactHit.length > 0) return exactHit;
 
-  try {
-    const safeCity = cleanCity.replace(/["\\]/g, '');
-    const overpassQuery = `[out:json][timeout:8];area["ISO3166-2"="UA-32"]->.obl;area["name"="${safeCity}"](area.obl)->.v;way["highway"]["name"](area.v);out tags;`;
-    const res = await fetch(
-      `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(
-        overpassQuery
-      )}`,
-      { signal: AbortSignal.timeout(4500) }
-    );
-    if (res.ok) {
-      const data = await res.json();
-      for (const el of data.elements || []) {
-        const raw = el.tags?.['name:uk'] || el.tags?.name;
-        if (raw) {
-          streetSet.add(formatOsmRoadName(raw));
-        }
-      }
-    }
-  } catch {
-    // ignore Overpass timeout
+    const cleanKey = cleanSettlementNameForSort(cleanCity);
+    const cleanHit = cachedOblastStreetsByClean.get(cleanKey);
+    if (cleanHit && cleanHit.length > 0) return cleanHit;
   }
 
-  for (const fb of OBLAST_STREETS_FALLBACK) {
-    streetSet.add(fb);
-  }
-
-  const list = Array.from(streetSet).sort((a, b) =>
+  return [...OBLAST_STREETS_FALLBACK].sort((a, b) =>
     compareStreetsAlphabetically(a, b)
   );
-  cachedVillageStreets.set(cacheKey, list);
-  return list;
 }
 
 /**
- * Searches streets for Kyiv (`kem`, 3,406 streets) or Kyiv Oblast (`krem`, any village/town via Overpass/Nominatim CORS *)
+ * Searches streets for Kyiv (`kem`, ~3,400 streets) or Kyiv Oblast (`krem`, official DTEK catalog + Nominatim fallback)
  */
 export async function searchStreets(
   region: RegionId,
@@ -938,7 +955,7 @@ export async function searchStreets(
     .replace(/\s*\([^)]*\)\s*$/, '')
     .trim();
 
-  const villageStreets = await ensureVillageStreetsLoaded(cleanCity);
+  const villageStreets = await ensureVillageStreetsLoaded(city, cleanCity);
   const results: StreetSearchItem[] = [];
   const seenNames = new Set<string>();
 

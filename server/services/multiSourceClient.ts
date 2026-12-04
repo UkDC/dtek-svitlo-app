@@ -47,46 +47,34 @@ export interface DirectDtekKremPage {
   html: string;
 }
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/**
- * Fetches `dtek-krem.com.ua/ua/shutdowns` directly via `curl` (same transport proven in `scripts/dtek-lookup.ts`).
- * Imperva blocks Cloudflare/some residential IPs, but GitHub Actions runners typically pass cleanly.
- */
 export async function fetchDirectDtekKremPage(): Promise<DirectDtekKremPage> {
-  let last: DirectDtekKremPage = { status: 0, bytes: 0, html: '' };
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      const { stdout } = await execFileAsync(
-        'curl',
-        [
-          '-sS',
-          '--max-time',
-          '15',
-          '-A',
-          DTEK_CURL_UA,
-          '-H',
-          'Accept: text/html,application/xhtml+xml',
-          '-H',
-          'Accept-Language: uk-UA,uk;q=0.9',
-          '-w',
-          '\n%{http_code}',
-          DTEK_KREM_URL,
-        ],
-        { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 }
-      );
-      const splitIdx = stdout.lastIndexOf('\n');
-      const html = splitIdx >= 0 ? stdout.slice(0, splitIdx) : '';
-      const status = Number((splitIdx >= 0 ? stdout.slice(splitIdx + 1) : stdout).trim()) || 0;
-      const bytes = Buffer.byteLength(html, 'utf8');
-      last = { status, bytes, html };
-      if (looksLikeRealPage(status, bytes)) return last;
-    } catch {
-      // curl timeout / DNS / non-zero exit: retried once below
-    }
-    if (attempt < 2) await wait(2000);
+  try {
+    const { stdout } = await execFileAsync(
+      'curl',
+      [
+        '-sS',
+        '--max-time',
+        '8',
+        '-A',
+        DTEK_CURL_UA,
+        '-H',
+        'Accept: text/html,application/xhtml+xml',
+        '-H',
+        'Accept-Language: uk-UA,uk;q=0.9',
+        '-w',
+        '\n%{http_code}',
+        DTEK_KREM_URL,
+      ],
+      { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 }
+    );
+    const splitIdx = stdout.lastIndexOf('\n');
+    const html = splitIdx >= 0 ? stdout.slice(0, splitIdx) : '';
+    const status = Number((splitIdx >= 0 ? stdout.slice(splitIdx + 1) : stdout).trim()) || 0;
+    const bytes = Buffer.byteLength(html, 'utf8');
+    return { status, bytes, html };
+  } catch {
+    return { status: 0, bytes: 0, html: '' };
   }
-  return last;
 }
 
 export function parseDirectDtekKremHtml(html: string): Record<string, GroupSchedule> {

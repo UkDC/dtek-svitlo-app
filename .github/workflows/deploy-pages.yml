@@ -47,6 +47,7 @@ jobs:
           cp state/combined-schedules.json dist/state/ || true
           cp state/kyiv-streets.json dist/state/ || true
           cp state/oblast-settlements.json dist/state/ || true
+          cp state/oblast-streets.json dist/state/ || true
 
       # The public VAPID key comes from the repository secret, never from a committed file.
       - name: Publish VAPID public key for the client

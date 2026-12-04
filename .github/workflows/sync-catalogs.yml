@@ -1,0 +1,64 @@
+name: Sync Kyiv Oblast Streets Catalog
+
+on:
+  schedule:
+    # Weekly on Sunday at 04:00 UTC
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: 'svitlo-sync-catalogs'
+  cancel-in-progress: false
+
+jobs:
+  sync_oblast_streets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install playwright-core (for Chromium fallback when Imperva blocks curl)
+        run: npm install --no-save playwright-core
+
+      - name: Harvest official DTEK KREM settlements & streets catalog
+        run: |
+          if command -v xvfb-run >/dev/null; then
+            xvfb-run --auto-servernum npx tsx scripts/sync-oblast-streets.ts
+          else
+            npx tsx scripts/sync-oblast-streets.ts
+          fi
+
+      - name: Commit updated oblast catalog
+        run: |
+          git config user.name "svitlo-bot"
+          git config user.email "svitlo-bot@users.noreply.github.com"
+          git add state/oblast-settlements.json public/state/oblast-settlements.json state/oblast-streets.json public/state/oblast-streets.json
+          if git diff --staged --quiet; then
+            echo "No catalog changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(catalog): sync DTEK KREM settlements & streets [skip ci]"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push oblast catalog to main after 4 attempts"
+          exit 1

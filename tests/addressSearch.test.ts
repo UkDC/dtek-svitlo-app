@@ -3,12 +3,17 @@ import {
   cleanSettlementNameForSort,
   cleanStreetNameForSort,
   lookupHouseGroup,
+  resetOblastStreetsCache,
   searchSettlements,
   searchStreets,
 } from '../src/services/clientScheduleApi';
+import { buildOblastCatalogs } from '../scripts/sync-oblast-streets';
 
 describe('Address search and alphabetical sorting', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    resetOblastStreetsCache();
+    vi.unstubAllGlobals();
+  });
 
   it('correctly strips prefixes for clean Ukrainian alphabetical sorting', () => {
     expect(cleanSettlementNameForSort('с. Гатне (Києво-Святошинський район)')).toBe('гатне києво-святошинський район');
@@ -37,16 +42,58 @@ describe('Address search and alphabetical sorting', () => {
     expect(firstClean.startsWith('а')).toBe(true);
   });
 
-  it('village streets are sorted alphabetically and filterable', async () => {
-    const streets = await searchStreets('krem', 'с. Гатне', '');
-    expect(streets.length).toBeGreaterThan(10);
+  it('village streets are sorted alphabetically and filterable without calling overpass-api.de', async () => {
+    const urls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        urls.push(String(url));
+        if (String(url).includes('oblast-streets.json')) {
+          return {
+            ok: true,
+            json: async () => ({
+              'с. Гатне': [
+                'вул. Абрикосова',
+                'вул. Вишнева',
+                'вул. Київська',
+                'вул. Козацька',
+                'вул. Лісова',
+                'вул. Миру',
+                'вул. Молодіжна',
+                'вул. Польова',
+                'вул. Садова',
+                'вул. Центральна',
+                'вул. Шевченка',
+              ],
+            }),
+          };
+        }
+        return { ok: false, json: async () => ({}) };
+      })
+    );
+
+    const streets = await searchStreets('krem', 'с. Гатне (Фастівський район)', '');
+    expect(streets.length).toBe(11);
+    expect(streets[0].name).toBe('вул. Абрикосова');
     const names = streets.map((s) => s.name);
     const sorted = [...names].sort((a, b) =>
       cleanStreetNameForSort(a).localeCompare(cleanStreetNameForSort(b), 'uk')
     );
-    expect(names.slice(0, 5)).toEqual(sorted.slice(0, 5));
-    const filtered = await searchStreets('krem', 'с. Гатне', 'Центр');
-    expect(filtered.some((s) => s.name.includes('Центральна'))).toBe(true);
+    expect(names).toEqual(sorted);
+
+    const filtered = await searchStreets('krem', 'с. Гатне', 'Козац');
+    expect(filtered.map((s) => s.name)).toEqual(['вул. Козацька']);
+    expect(urls.some((u) => u.includes('overpass-api.de'))).toBe(false);
+  });
+
+  it('buildOblastCatalogs sorts and deduplicates settlements and streets cleanly', () => {
+    const built = buildOblastCatalogs({
+      'м. Буча': ['вул. Яблунська', 'вул. Вокзальна', 'вул. вокзальна', ''],
+      'с. Абрамівка': ['вул. Центральна'],
+    });
+    expect(built.settlements).toEqual(['с. Абрамівка', 'м. Буча']);
+    expect(built.streetsBySettlement['м. Буча']).toEqual(['вул. Вокзальна', 'вул. Яблунська']);
+    expect(built.totalStreets).toBe(3);
   });
 
   it('never invents a DTEK group for a house it has no verified data for', async () => {
