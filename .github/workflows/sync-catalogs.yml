@@ -16,7 +16,7 @@ concurrency:
 jobs:
   sync_oblast_streets:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -32,16 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install playwright-core (for Chromium fallback when Imperva blocks curl)
-        run: npm install --no-save playwright-core
-
-      - name: Harvest official DTEK KREM settlements & streets catalog
-        run: |
-          if command -v xvfb-run >/dev/null; then
-            xvfb-run --auto-servernum npx tsx scripts/sync-oblast-streets.ts
-          else
-            npx tsx scripts/sync-oblast-streets.ts
-          fi
+      - name: Harvest official Ukrposhta Kyiv Oblast settlements & streets catalog
+        run: npx tsx scripts/sync-oblast-streets.ts
 
       - name: Commit updated oblast catalog
         run: |
@@ -52,7 +44,7 @@ jobs:
             echo "No catalog changes to commit."
             exit 0
           fi
-          git commit -m "chore(catalog): sync DTEK KREM settlements & streets [skip ci]"
+          git commit -m "chore(catalog): sync Ukrposhta Kyiv Oblast settlements & streets [skip ci]"
           for attempt in 1 2 3 4; do
             if git pull --rebase origin main && git push origin main; then
               exit 0

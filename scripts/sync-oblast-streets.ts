@@ -1,16 +1,48 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { extractStreetsMap, looksLikeRealPage, StreetsMap } from './dtek/lookupCore.ts';
-import { fetchDirectDtekKremPage } from '../server/services/multiSourceClient.ts';
 import {
   cleanSettlementNameForSort,
   compareStreetsAlphabetically,
 } from '../src/services/clientScheduleApi.ts';
 
-const DTEK_KREM_URL = 'https://www.dtek-krem.com.ua/ua/shutdowns';
+export const UKRPOSHTA_HOUSES_ZIP_URL =
+  'https://www.ukrposhta.ua/files/shares/out/houses.zip';
+
 const MIN_SETTLEMENTS = 500;
 
-export function buildOblastCatalogs(rawMap: StreetsMap): {
+export function parseUkrposhtaKyivOblastCsv(csvText: string): Record<string, string[]> {
+  const byCity = new Map<string, Set<string>>();
+  const lines = csvText.split(/\r?\n/);
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const cols = line.split(';');
+    if (cols.length < 7) continue;
+    if (cols[0].trim() !== 'Київська') continue;
+
+    const city = cols[4].trim();
+    const street = cols[6].trim();
+    if (!city) continue;
+
+    let set = byCity.get(city);
+    if (!set) {
+      set = new Set<string>();
+      byCity.set(city, set);
+    }
+    if (street) set.add(street);
+  }
+
+  const out: Record<string, string[]> = {};
+  for (const [city, streets] of byCity.entries()) {
+    out[city] = Array.from(streets);
+  }
+  return out;
+}
+
+export function buildOblastCatalogs(rawMap: Record<string, string[]>): {
   settlements: string[];
   streetsBySettlement: Record<string, string[]>;
   totalStreets: number;
@@ -43,64 +75,37 @@ export function buildOblastCatalogs(rawMap: StreetsMap): {
   return { settlements, streetsBySettlement, totalStreets };
 }
 
-async function fetchStreetsViaBrowser(): Promise<StreetsMap | undefined> {
-  // Loaded dynamically so playwright-core is never required in app dependencies.
-  const pwModule = 'playwright-core';
-  const pw = await import(/* @vite-ignore */ pwModule);
-  const chromePath = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium'].find((p) =>
-    fs.existsSync(p)
-  );
-  const browser = await pw.chromium.launch({
-    ...(chromePath ? { executablePath: chromePath } : {}),
-    headless: !process.env.DISPLAY,
-    args: ['--disable-blink-features=AutomationControlled', '--no-sandbox'],
+async function fetchUkrposhtaCsv(): Promise<string> {
+  const res = await fetch(UKRPOSHTA_HOUSES_ZIP_URL, {
+    headers: { 'User-Agent': 'svitlo-catalog-sync/1.0' },
+    signal: AbortSignal.timeout(30_000),
   });
+  if (!res.ok) {
+    throw new Error(`Ukrposhta houses.zip answered HTTP ${res.status}`);
+  }
+  const zipBuf = Buffer.from(await res.arrayBuffer());
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ukrposhta-'));
+  const zipPath = path.join(tmpDir, 'houses.zip');
   try {
-    const context = await browser.newContext({
-      locale: 'uk-UA',
-      timezoneId: 'Europe/Kyiv',
-      viewport: { width: 1280, height: 800 },
+    fs.writeFileSync(zipPath, zipBuf);
+    const csvBuf = execFileSync('unzip', ['-p', zipPath], {
+      maxBuffer: 128 * 1024 * 1024,
     });
-    const page = await context.newPage();
-    await page.goto(DTEK_KREM_URL, { waitUntil: 'domcontentloaded', timeout: 45_000 });
-    await page.waitForFunction(
-      () => {
-        const ds = (window as any).DisconSchedule;
-        return Boolean(ds && ds.streets && Object.keys(ds.streets).length > 100);
-      },
-      { timeout: 35_000 }
-    );
-    const streets = (await page.evaluate(() => (window as any).DisconSchedule?.streets)) as StreetsMap | undefined;
-    return streets && typeof streets === 'object' ? streets : undefined;
+    return new TextDecoder('windows-1251').decode(csvBuf);
   } finally {
-    await browser.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
 async function main() {
-  let rawMap: StreetsMap | undefined;
-
-  const page = await fetchDirectDtekKremPage();
-  if (looksLikeRealPage(page.status, page.bytes)) {
-    rawMap = extractStreetsMap(page.html);
-    if (rawMap) console.log('[oblast-catalog] fetched via direct curl');
-  } else {
-    console.log(`[oblast-catalog] curl blocked (status=${page.status}, bytes=${page.bytes}), trying browser...`);
-  }
-
-  if (!rawMap) {
-    rawMap = await fetchStreetsViaBrowser();
-    if (rawMap) console.log('[oblast-catalog] fetched via Chromium');
-  }
-
-  if (!rawMap) {
-    console.error('[oblast-catalog] failed to extract DisconSchedule.streets');
-    process.exit(1);
-  }
-
+  const csvText = await fetchUkrposhtaCsv();
+  const rawMap = parseUkrposhtaKyivOblastCsv(csvText);
   const { settlements, streetsBySettlement, totalStreets } = buildOblastCatalogs(rawMap);
+
   if (settlements.length < MIN_SETTLEMENTS) {
-    console.error(`[oblast-catalog] suspiciously small catalog: ${settlements.length} settlements (< ${MIN_SETTLEMENTS})`);
+    console.error(
+      `[oblast-catalog] suspiciously small catalog: ${settlements.length} settlements (< ${MIN_SETTLEMENTS})`
+    );
     process.exit(1);
   }
 
@@ -116,7 +121,7 @@ async function main() {
 
   console.log(
     `[oblast-catalog] saved ${settlements.length} settlements (${Buffer.byteLength(settlementsJson)} B) ` +
-      `and ${totalStreets} streets (${Buffer.byteLength(streetsJson)} B)`
+      `and ${totalStreets} streets (${Buffer.byteLength(streetsJson)} B) from Ukrposhta`
   );
 }
 
