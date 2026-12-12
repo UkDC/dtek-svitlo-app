@@ -110,13 +110,20 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -127,15 +134,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -169,18 +169,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "09:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 4,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -208,12 +216,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "10.1": {
       "groupKey": "GPV10.1",
@@ -317,7 +325,7 @@
         ],
         "totalOnHours": 10.5,
         "totalOffHours": 13.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -334,9 +342,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -376,18 +384,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 390,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "06:30",
-            "durationHours": 6.5,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 390,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "06:30",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -415,12 +423,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "11.1": {
       "groupKey": "GPV11.1",
@@ -524,13 +532,14 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -542,10 +551,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -583,18 +591,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 450,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "07:30",
-            "durationHours": 7.5,
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "07:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 4,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -622,12 +638,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "12.1": {
       "groupKey": "GPV12.1",
@@ -731,13 +747,15 @@
         ],
         "totalOnHours": 9.5,
         "totalOffHours": 14.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -749,11 +767,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -790,18 +806,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 480,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "08:00",
-            "durationHours": 8,
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 390,
+            "start": "01:00",
+            "end": "06:30",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 480,
+            "startMinutes": 390,
             "endMinutes": 750,
-            "start": "08:00",
+            "start": "06:30",
             "end": "12:30",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -829,12 +853,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "13.1": {
       "groupKey": "GPV13.1",
@@ -946,13 +970,20 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -963,15 +994,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -1005,18 +1029,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "09:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 4,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -1044,12 +1076,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "14.1": {
       "groupKey": "GPV14.1",
@@ -1161,7 +1193,7 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -1172,6 +1204,10 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1182,12 +1218,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -1220,26 +1252,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "off"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 600,
-            "start": "02:00",
-            "end": "10:00",
-            "durationHours": 8,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 600,
+            "startMinutes": 540,
             "endMinutes": 870,
-            "start": "10:00",
+            "start": "09:00",
             "end": "14:30",
-            "durationHours": 4.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -1267,12 +1299,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10,
+        "totalOffHours": 14,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "15.1": {
       "groupKey": "GPV15.1",
@@ -1384,7 +1416,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -1397,6 +1429,9 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1408,10 +1443,7 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
           "off",
           "off",
           "off",
@@ -1443,26 +1475,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "off"
           },
           {
-            "startMinutes": 180,
-            "endMinutes": 630,
-            "start": "03:00",
-            "end": "10:30",
-            "durationHours": 7.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 900,
-            "start": "10:30",
+            "start": "10:00",
             "end": "15:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -1482,12 +1514,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 11.5,
-        "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 9.5,
+        "totalOffHours": 14.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "16.1": {
       "groupKey": "GPV16.1",
@@ -1599,7 +1631,7 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -1614,8 +1646,8 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1658,18 +1690,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 240,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "04:00",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 7,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -1697,12 +1729,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12,
-        "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "17.1": {
       "groupKey": "GPV17.1",
@@ -1806,7 +1838,7 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -1814,9 +1846,6 @@
         "status": "ScheduleApplies",
         "slots": [
           "on",
-          "on",
-          "on",
-          "on",
           "off",
           "off",
           "off",
@@ -1824,7 +1853,10 @@
           "off",
           "off",
           "off",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -1865,26 +1897,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "00:30",
+            "durationHours": 0.5,
             "status": "on"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 330,
-            "start": "02:00",
-            "end": "05:30",
-            "durationHours": 3.5,
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 330,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "05:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 6,
+            "durationHours": 5.5,
             "status": "on"
           },
           {
@@ -1912,12 +1944,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12.5,
-        "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10.5,
+        "totalOffHours": 13.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "18.1": {
       "groupKey": "GPV18.1",
@@ -2021,7 +2053,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -2030,10 +2062,10 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -2080,18 +2112,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "01:00",
+            "durationHours": 1,
             "status": "on"
           },
           {
-            "startMinutes": 180,
+            "startMinutes": 60,
             "endMinutes": 390,
-            "start": "03:00",
+            "start": "01:00",
             "end": "06:30",
-            "durationHours": 3.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -2127,12 +2159,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "19.1": {
       "groupKey": "GPV19.1",
@@ -2236,7 +2268,7 @@
         ],
         "totalOnHours": 13,
         "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -2250,7 +2282,6 @@
           "on",
           "on",
           "on",
-          "on",
           "off",
           "off",
           "off",
@@ -2258,8 +2289,9 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -2295,26 +2327,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "03:30",
+            "durationHours": 3.5,
             "status": "on"
           },
           {
-            "startMinutes": 240,
-            "endMinutes": 450,
-            "start": "04:00",
-            "end": "07:30",
-            "durationHours": 3.5,
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "07:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 6,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -2342,12 +2374,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "2.1": {
       "groupKey": "GPV2.1",
@@ -2459,7 +2491,7 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -2470,6 +2502,10 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -2480,12 +2516,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -2518,26 +2550,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "off"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 600,
-            "start": "02:00",
-            "end": "10:00",
-            "durationHours": 8,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 600,
+            "startMinutes": 540,
             "endMinutes": 870,
-            "start": "10:00",
+            "start": "09:00",
             "end": "14:30",
-            "durationHours": 4.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -2565,12 +2597,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10,
+        "totalOffHours": 14,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "20.1": {
       "groupKey": "GPV20.1",
@@ -2674,7 +2706,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -2689,17 +2721,17 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2733,26 +2765,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 330,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "05:30",
-            "durationHours": 5.5,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "on"
           },
           {
-            "startMinutes": 330,
-            "endMinutes": 570,
-            "start": "05:30",
-            "end": "09:30",
-            "durationHours": 4,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 540,
             "endMinutes": 840,
-            "start": "09:30",
+            "start": "09:00",
             "end": "14:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -2772,12 +2804,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "21.1": {
       "groupKey": "GPV21.1",
@@ -2889,7 +2921,7 @@
         ],
         "totalOnHours": 11.5,
         "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -2905,18 +2937,18 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -2948,26 +2980,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "on"
           },
           {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 870,
-            "start": "10:30",
+            "start": "10:00",
             "end": "14:30",
-            "durationHours": 4,
+            "durationHours": 4.5,
             "status": "on"
           },
           {
@@ -2987,12 +3019,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "22.1": {
       "groupKey": "GPV22.1",
@@ -3096,7 +3128,7 @@
         ],
         "totalOnHours": 10.5,
         "totalOffHours": 13.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -3113,9 +3145,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -3155,18 +3187,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 390,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "06:30",
-            "durationHours": 6.5,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 390,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "06:30",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -3194,12 +3226,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "23.1": {
       "groupKey": "GPV23.1",
@@ -3303,13 +3335,14 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -3321,10 +3354,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -3362,18 +3394,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 450,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "07:30",
-            "durationHours": 7.5,
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "07:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 4,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -3401,12 +3441,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "24.1": {
       "groupKey": "GPV24.1",
@@ -3510,13 +3550,15 @@
         ],
         "totalOnHours": 9.5,
         "totalOffHours": 14.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -3528,11 +3570,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -3569,18 +3609,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 480,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "08:00",
-            "durationHours": 8,
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 390,
+            "start": "01:00",
+            "end": "06:30",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 480,
+            "startMinutes": 390,
             "endMinutes": 750,
-            "start": "08:00",
+            "start": "06:30",
             "end": "12:30",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -3608,12 +3656,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "25.1": {
       "groupKey": "GPV25.1",
@@ -3725,13 +3773,20 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -3742,15 +3797,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -3784,18 +3832,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "09:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 4,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -3823,12 +3879,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "26.1": {
       "groupKey": "GPV26.1",
@@ -3940,7 +3996,7 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -3951,6 +4007,10 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -3961,12 +4021,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -3999,26 +4055,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "off"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 600,
-            "start": "02:00",
-            "end": "10:00",
-            "durationHours": 8,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 600,
+            "startMinutes": 540,
             "endMinutes": 870,
-            "start": "10:00",
+            "start": "09:00",
             "end": "14:30",
-            "durationHours": 4.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -4046,12 +4102,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10,
+        "totalOffHours": 14,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "27.1": {
       "groupKey": "GPV27.1",
@@ -4163,7 +4219,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -4176,6 +4232,9 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4187,10 +4246,7 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
           "off",
           "off",
           "off",
@@ -4222,26 +4278,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "off"
           },
           {
-            "startMinutes": 180,
-            "endMinutes": 630,
-            "start": "03:00",
-            "end": "10:30",
-            "durationHours": 7.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 900,
-            "start": "10:30",
+            "start": "10:00",
             "end": "15:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -4261,12 +4317,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 11.5,
-        "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 9.5,
+        "totalOffHours": 14.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "28.1": {
       "groupKey": "GPV28.1",
@@ -4378,7 +4434,7 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -4393,8 +4449,8 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4437,18 +4493,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 240,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "04:00",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 7,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -4476,12 +4532,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12,
-        "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "29.1": {
       "groupKey": "GPV29.1",
@@ -4585,7 +4641,7 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -4593,9 +4649,6 @@
         "status": "ScheduleApplies",
         "slots": [
           "on",
-          "on",
-          "on",
-          "on",
           "off",
           "off",
           "off",
@@ -4603,7 +4656,10 @@
           "off",
           "off",
           "off",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4644,26 +4700,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "00:30",
+            "durationHours": 0.5,
             "status": "on"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 330,
-            "start": "02:00",
-            "end": "05:30",
-            "durationHours": 3.5,
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 330,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "05:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 6,
+            "durationHours": 5.5,
             "status": "on"
           },
           {
@@ -4691,12 +4747,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12.5,
-        "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10.5,
+        "totalOffHours": 13.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "3.1": {
       "groupKey": "GPV3.1",
@@ -4808,7 +4864,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -4821,6 +4877,9 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -4832,10 +4891,7 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
           "off",
           "off",
           "off",
@@ -4867,26 +4923,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "off"
           },
           {
-            "startMinutes": 180,
-            "endMinutes": 630,
-            "start": "03:00",
-            "end": "10:30",
-            "durationHours": 7.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 900,
-            "start": "10:30",
+            "start": "10:00",
             "end": "15:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -4906,12 +4962,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 11.5,
-        "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 9.5,
+        "totalOffHours": 14.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "30.1": {
       "groupKey": "GPV30.1",
@@ -5015,7 +5071,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -5024,10 +5080,10 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -5074,18 +5130,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "01:00",
+            "durationHours": 1,
             "status": "on"
           },
           {
-            "startMinutes": 180,
+            "startMinutes": 60,
             "endMinutes": 390,
-            "start": "03:00",
+            "start": "01:00",
             "end": "06:30",
-            "durationHours": 3.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -5121,12 +5177,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "31.1": {
       "groupKey": "GPV31.1",
@@ -5230,7 +5286,7 @@
         ],
         "totalOnHours": 13,
         "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -5244,7 +5300,6 @@
           "on",
           "on",
           "on",
-          "on",
           "off",
           "off",
           "off",
@@ -5252,8 +5307,9 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -5289,26 +5345,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "03:30",
+            "durationHours": 3.5,
             "status": "on"
           },
           {
-            "startMinutes": 240,
-            "endMinutes": 450,
-            "start": "04:00",
-            "end": "07:30",
-            "durationHours": 3.5,
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "07:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 6,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -5336,12 +5392,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "32.1": {
       "groupKey": "GPV32.1",
@@ -5445,7 +5501,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -5460,17 +5516,17 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -5504,26 +5560,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 330,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "05:30",
-            "durationHours": 5.5,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "on"
           },
           {
-            "startMinutes": 330,
-            "endMinutes": 570,
-            "start": "05:30",
-            "end": "09:30",
-            "durationHours": 4,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 540,
             "endMinutes": 840,
-            "start": "09:30",
+            "start": "09:00",
             "end": "14:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -5543,12 +5599,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "33.1": {
       "groupKey": "GPV33.1",
@@ -5660,7 +5716,7 @@
         ],
         "totalOnHours": 11.5,
         "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -5676,18 +5732,18 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -5719,26 +5775,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "on"
           },
           {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 870,
-            "start": "10:30",
+            "start": "10:00",
             "end": "14:30",
-            "durationHours": 4,
+            "durationHours": 4.5,
             "status": "on"
           },
           {
@@ -5758,12 +5814,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "34.1": {
       "groupKey": "GPV34.1",
@@ -5867,7 +5923,7 @@
         ],
         "totalOnHours": 10.5,
         "totalOffHours": 13.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -5884,9 +5940,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -5926,18 +5982,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 390,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "06:30",
-            "durationHours": 6.5,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 390,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "06:30",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -5965,12 +6021,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "35.1": {
       "groupKey": "GPV35.1",
@@ -6074,13 +6130,14 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -6092,10 +6149,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -6133,18 +6189,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 450,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "07:30",
-            "durationHours": 7.5,
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "07:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 4,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -6172,12 +6236,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "36.1": {
       "groupKey": "GPV36.1",
@@ -6281,13 +6345,15 @@
         ],
         "totalOnHours": 9.5,
         "totalOffHours": 14.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6299,11 +6365,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -6340,18 +6404,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 480,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "08:00",
-            "durationHours": 8,
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 390,
+            "start": "01:00",
+            "end": "06:30",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 480,
+            "startMinutes": 390,
             "endMinutes": 750,
-            "start": "08:00",
+            "start": "06:30",
             "end": "12:30",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -6379,12 +6451,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "37.1": {
       "groupKey": "GPV37.1",
@@ -6496,13 +6568,20 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6513,15 +6592,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -6555,18 +6627,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "09:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 4,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -6594,12 +6674,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "38.1": {
       "groupKey": "GPV38.1",
@@ -6711,7 +6791,7 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -6722,6 +6802,10 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6732,12 +6816,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -6770,26 +6850,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "off"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 600,
-            "start": "02:00",
-            "end": "10:00",
-            "durationHours": 8,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 600,
+            "startMinutes": 540,
             "endMinutes": 870,
-            "start": "10:00",
+            "start": "09:00",
             "end": "14:30",
-            "durationHours": 4.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -6817,12 +6897,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10,
+        "totalOffHours": 14,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "39.1": {
       "groupKey": "GPV39.1",
@@ -6934,7 +7014,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -6947,6 +7027,9 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -6958,10 +7041,7 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
           "off",
           "off",
           "off",
@@ -6993,26 +7073,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "off"
           },
           {
-            "startMinutes": 180,
-            "endMinutes": 630,
-            "start": "03:00",
-            "end": "10:30",
-            "durationHours": 7.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 900,
-            "start": "10:30",
+            "start": "10:00",
             "end": "15:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -7032,12 +7112,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 11.5,
-        "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 9.5,
+        "totalOffHours": 14.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "4.1": {
       "groupKey": "GPV4.1",
@@ -7149,7 +7229,7 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -7164,8 +7244,8 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -7208,18 +7288,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 240,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "04:00",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 7,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -7247,12 +7327,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12,
-        "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "40.1": {
       "groupKey": "GPV40.1",
@@ -7364,7 +7444,7 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -7379,8 +7459,8 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -7423,18 +7503,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 240,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "04:00",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 7,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -7462,12 +7542,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12,
-        "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "41.1": {
       "groupKey": "GPV41.1",
@@ -7571,7 +7651,7 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -7579,9 +7659,6 @@
         "status": "ScheduleApplies",
         "slots": [
           "on",
-          "on",
-          "on",
-          "on",
           "off",
           "off",
           "off",
@@ -7589,7 +7666,10 @@
           "off",
           "off",
           "off",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -7630,26 +7710,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "00:30",
+            "durationHours": 0.5,
             "status": "on"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 330,
-            "start": "02:00",
-            "end": "05:30",
-            "durationHours": 3.5,
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 330,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "05:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 6,
+            "durationHours": 5.5,
             "status": "on"
           },
           {
@@ -7677,12 +7757,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12.5,
-        "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10.5,
+        "totalOffHours": 13.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "42.1": {
       "groupKey": "GPV42.1",
@@ -7786,7 +7866,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -7795,10 +7875,10 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -7845,18 +7925,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "01:00",
+            "durationHours": 1,
             "status": "on"
           },
           {
-            "startMinutes": 180,
+            "startMinutes": 60,
             "endMinutes": 390,
-            "start": "03:00",
+            "start": "01:00",
             "end": "06:30",
-            "durationHours": 3.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -7892,12 +7972,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "43.1": {
       "groupKey": "GPV43.1",
@@ -8001,7 +8081,7 @@
         ],
         "totalOnHours": 13,
         "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -8015,7 +8095,6 @@
           "on",
           "on",
           "on",
-          "on",
           "off",
           "off",
           "off",
@@ -8023,8 +8102,9 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -8060,26 +8140,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "03:30",
+            "durationHours": 3.5,
             "status": "on"
           },
           {
-            "startMinutes": 240,
-            "endMinutes": 450,
-            "start": "04:00",
-            "end": "07:30",
-            "durationHours": 3.5,
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "07:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 6,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -8107,12 +8187,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "44.1": {
       "groupKey": "GPV44.1",
@@ -8216,7 +8296,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -8231,17 +8311,17 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -8275,26 +8355,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 330,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "05:30",
-            "durationHours": 5.5,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "on"
           },
           {
-            "startMinutes": 330,
-            "endMinutes": 570,
-            "start": "05:30",
-            "end": "09:30",
-            "durationHours": 4,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 540,
             "endMinutes": 840,
-            "start": "09:30",
+            "start": "09:00",
             "end": "14:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -8314,12 +8394,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "45.1": {
       "groupKey": "GPV45.1",
@@ -8431,7 +8511,7 @@
         ],
         "totalOnHours": 11.5,
         "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -8447,18 +8527,18 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -8490,26 +8570,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "on"
           },
           {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 870,
-            "start": "10:30",
+            "start": "10:00",
             "end": "14:30",
-            "durationHours": 4,
+            "durationHours": 4.5,
             "status": "on"
           },
           {
@@ -8529,12 +8609,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "46.1": {
       "groupKey": "GPV46.1",
@@ -8638,7 +8718,7 @@
         ],
         "totalOnHours": 10.5,
         "totalOffHours": 13.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -8655,9 +8735,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -8697,18 +8777,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 390,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "06:30",
-            "durationHours": 6.5,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 390,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "06:30",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -8736,12 +8816,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "47.1": {
       "groupKey": "GPV47.1",
@@ -8845,13 +8925,14 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -8863,10 +8944,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -8904,18 +8984,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 450,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "07:30",
-            "durationHours": 7.5,
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "07:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 4,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -8943,12 +9031,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "48.1": {
       "groupKey": "GPV48.1",
@@ -9052,13 +9140,15 @@
         ],
         "totalOnHours": 9.5,
         "totalOffHours": 14.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9070,11 +9160,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -9111,18 +9199,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 480,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "08:00",
-            "durationHours": 8,
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 390,
+            "start": "01:00",
+            "end": "06:30",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 480,
+            "startMinutes": 390,
             "endMinutes": 750,
-            "start": "08:00",
+            "start": "06:30",
             "end": "12:30",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -9150,12 +9246,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "49.1": {
       "groupKey": "GPV49.1",
@@ -9267,13 +9363,20 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9284,15 +9387,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -9326,18 +9422,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 570,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "09:30",
-            "durationHours": 9.5,
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "09:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 4,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -9365,12 +9469,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15.5,
-        "totalOffHours": 8.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "5.1": {
       "groupKey": "GPV5.1",
@@ -9474,7 +9578,7 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -9482,9 +9586,6 @@
         "status": "ScheduleApplies",
         "slots": [
           "on",
-          "on",
-          "on",
-          "on",
           "off",
           "off",
           "off",
@@ -9492,7 +9593,10 @@
           "off",
           "off",
           "off",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9533,26 +9637,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "00:30",
+            "durationHours": 0.5,
             "status": "on"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 330,
-            "start": "02:00",
-            "end": "05:30",
-            "durationHours": 3.5,
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 330,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "05:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 6,
+            "durationHours": 5.5,
             "status": "on"
           },
           {
@@ -9580,12 +9684,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12.5,
-        "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10.5,
+        "totalOffHours": 13.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "50.1": {
       "groupKey": "GPV50.1",
@@ -9697,7 +9801,7 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -9708,6 +9812,10 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9718,12 +9826,8 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -9756,26 +9860,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "off"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 600,
-            "start": "02:00",
-            "end": "10:00",
-            "durationHours": 8,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 600,
+            "startMinutes": 540,
             "endMinutes": 870,
-            "start": "10:00",
+            "start": "09:00",
             "end": "14:30",
-            "durationHours": 4.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -9803,12 +9907,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10,
+        "totalOffHours": 14,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "51.1": {
       "groupKey": "GPV51.1",
@@ -9920,7 +10024,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -9933,6 +10037,9 @@
           "off",
           "off",
           "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9944,10 +10051,7 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
           "off",
           "off",
           "off",
@@ -9979,26 +10083,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "off"
           },
           {
-            "startMinutes": 180,
-            "endMinutes": 630,
-            "start": "03:00",
-            "end": "10:30",
-            "durationHours": 7.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 900,
-            "start": "10:30",
+            "start": "10:00",
             "end": "15:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "off"
           },
           {
@@ -10018,12 +10122,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 11.5,
-        "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 9.5,
+        "totalOffHours": 14.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "52.1": {
       "groupKey": "GPV52.1",
@@ -10135,7 +10239,7 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -10150,8 +10254,8 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10194,18 +10298,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 240,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "04:00",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 7,
+            "durationHours": 6,
             "status": "on"
           },
           {
@@ -10233,12 +10337,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12,
-        "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "53.1": {
       "groupKey": "GPV53.1",
@@ -10342,7 +10446,7 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -10350,9 +10454,6 @@
         "status": "ScheduleApplies",
         "slots": [
           "on",
-          "on",
-          "on",
-          "on",
           "off",
           "off",
           "off",
@@ -10360,7 +10461,10 @@
           "off",
           "off",
           "off",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10401,26 +10505,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 120,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "02:00",
-            "durationHours": 2,
+            "end": "00:30",
+            "durationHours": 0.5,
             "status": "on"
           },
           {
-            "startMinutes": 120,
-            "endMinutes": 330,
-            "start": "02:00",
-            "end": "05:30",
-            "durationHours": 3.5,
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 330,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "05:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 6,
+            "durationHours": 5.5,
             "status": "on"
           },
           {
@@ -10448,12 +10552,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12.5,
-        "totalOffHours": 11.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 10.5,
+        "totalOffHours": 13.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "54.1": {
       "groupKey": "GPV54.1",
@@ -10557,7 +10661,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -10566,10 +10670,10 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -10616,18 +10720,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "01:00",
+            "durationHours": 1,
             "status": "on"
           },
           {
-            "startMinutes": 180,
+            "startMinutes": 60,
             "endMinutes": 390,
-            "start": "03:00",
+            "start": "01:00",
             "end": "06:30",
-            "durationHours": 3.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -10663,12 +10767,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "55.1": {
       "groupKey": "GPV55.1",
@@ -10772,7 +10876,7 @@
         ],
         "totalOnHours": 13,
         "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -10786,7 +10890,6 @@
           "on",
           "on",
           "on",
-          "on",
           "off",
           "off",
           "off",
@@ -10794,8 +10897,9 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10831,26 +10935,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "03:30",
+            "durationHours": 3.5,
             "status": "on"
           },
           {
-            "startMinutes": 240,
-            "endMinutes": 450,
-            "start": "04:00",
-            "end": "07:30",
-            "durationHours": 3.5,
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "07:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 6,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -10878,12 +10982,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "56.1": {
       "groupKey": "GPV56.1",
@@ -10987,7 +11091,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -11002,17 +11106,17 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -11046,26 +11150,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 330,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "05:30",
-            "durationHours": 5.5,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "on"
           },
           {
-            "startMinutes": 330,
-            "endMinutes": 570,
-            "start": "05:30",
-            "end": "09:30",
-            "durationHours": 4,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 540,
             "endMinutes": 840,
-            "start": "09:30",
+            "start": "09:00",
             "end": "14:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -11085,12 +11189,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "57.1": {
       "groupKey": "GPV57.1",
@@ -11202,7 +11306,7 @@
         ],
         "totalOnHours": 11.5,
         "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -11218,18 +11322,18 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -11261,26 +11365,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "on"
           },
           {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 870,
-            "start": "10:30",
+            "start": "10:00",
             "end": "14:30",
-            "durationHours": 4,
+            "durationHours": 4.5,
             "status": "on"
           },
           {
@@ -11300,12 +11404,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "58.1": {
       "groupKey": "GPV58.1",
@@ -11409,7 +11513,7 @@
         ],
         "totalOnHours": 10.5,
         "totalOffHours": 13.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -11426,9 +11530,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -11468,18 +11572,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 390,
+            "endMinutes": 300,
             "start": "00:00",
-            "end": "06:30",
-            "durationHours": 6.5,
+            "end": "05:00",
+            "durationHours": 5,
             "status": "on"
           },
           {
-            "startMinutes": 390,
+            "startMinutes": 300,
             "endMinutes": 660,
-            "start": "06:30",
+            "start": "05:00",
             "end": "11:00",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -11507,12 +11611,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "59.1": {
       "groupKey": "GPV59.1",
@@ -11616,13 +11720,14 @@
         ],
         "totalOnHours": 10,
         "totalOffHours": 14,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -11634,10 +11739,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -11675,18 +11779,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 450,
+            "endMinutes": 30,
             "start": "00:00",
-            "end": "07:30",
-            "durationHours": 7.5,
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 360,
+            "start": "00:30",
+            "end": "06:00",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 360,
             "endMinutes": 690,
-            "start": "07:30",
+            "start": "06:00",
             "end": "11:30",
-            "durationHours": 4,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -11714,12 +11826,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "6.1": {
       "groupKey": "GPV6.1",
@@ -11823,7 +11935,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -11832,10 +11944,10 @@
         "slots": [
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -11882,18 +11994,18 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 180,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "03:00",
-            "durationHours": 3,
+            "end": "01:00",
+            "durationHours": 1,
             "status": "on"
           },
           {
-            "startMinutes": 180,
+            "startMinutes": 60,
             "endMinutes": 390,
-            "start": "03:00",
+            "start": "01:00",
             "end": "06:30",
-            "durationHours": 3.5,
+            "durationHours": 5.5,
             "status": "off"
           },
           {
@@ -11929,12 +12041,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "60.1": {
       "groupKey": "GPV60.1",
@@ -12038,13 +12150,15 @@
         ],
         "totalOnHours": 9.5,
         "totalOffHours": 14.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
         "timestamp": 1797112800,
         "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -12056,11 +12170,9 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "off",
           "off",
           "off",
@@ -12097,18 +12209,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 480,
+            "endMinutes": 60,
             "start": "00:00",
-            "end": "08:00",
-            "durationHours": 8,
+            "end": "01:00",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 60,
+            "endMinutes": 390,
+            "start": "01:00",
+            "end": "06:30",
+            "durationHours": 5.5,
             "status": "on"
           },
           {
-            "startMinutes": 480,
+            "startMinutes": 390,
             "endMinutes": 750,
-            "start": "08:00",
+            "start": "06:30",
             "end": "12:30",
-            "durationHours": 4.5,
+            "durationHours": 6,
             "status": "off"
           },
           {
@@ -12136,12 +12256,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "7.1": {
       "groupKey": "GPV7.1",
@@ -12245,7 +12365,7 @@
         ],
         "totalOnHours": 13,
         "totalOffHours": 11,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -12259,7 +12379,6 @@
           "on",
           "on",
           "on",
-          "on",
           "off",
           "off",
           "off",
@@ -12267,8 +12386,9 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -12304,26 +12424,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 240,
+            "endMinutes": 210,
             "start": "00:00",
-            "end": "04:00",
-            "durationHours": 4,
+            "end": "03:30",
+            "durationHours": 3.5,
             "status": "on"
           },
           {
-            "startMinutes": 240,
-            "endMinutes": 450,
-            "start": "04:00",
-            "end": "07:30",
-            "durationHours": 3.5,
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 450,
+            "startMinutes": 510,
             "endMinutes": 810,
-            "start": "07:30",
+            "start": "08:30",
             "end": "13:30",
-            "durationHours": 6,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -12351,12 +12471,12 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "8.1": {
       "groupKey": "GPV8.1",
@@ -12460,7 +12580,7 @@
         ],
         "totalOnHours": 12,
         "totalOffHours": 12,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -12475,17 +12595,17 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -12519,26 +12639,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 330,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "05:30",
-            "durationHours": 5.5,
+            "end": "04:00",
+            "durationHours": 4,
             "status": "on"
           },
           {
-            "startMinutes": 330,
-            "endMinutes": 570,
-            "start": "05:30",
-            "end": "09:30",
-            "durationHours": 4,
+            "startMinutes": 240,
+            "endMinutes": 540,
+            "start": "04:00",
+            "end": "09:00",
+            "durationHours": 5,
             "status": "off"
           },
           {
-            "startMinutes": 570,
+            "startMinutes": 540,
             "endMinutes": 840,
-            "start": "09:30",
+            "start": "09:00",
             "end": "14:00",
-            "durationHours": 4.5,
+            "durationHours": 5,
             "status": "on"
           },
           {
@@ -12558,12 +12678,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 15,
-        "totalOffHours": 9,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     },
     "9.1": {
       "groupKey": "GPV9.1",
@@ -12675,7 +12795,7 @@
         ],
         "totalOnHours": 11.5,
         "totalOffHours": 12.5,
-        "updatedAt": "12.12.2026 22:45"
+        "updatedAt": "12.12.2026 23:45"
       },
       "tomorrow": {
         "dateKey": "2026-12-13",
@@ -12691,18 +12811,18 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "on",
-          "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
           "on",
           "on",
           "on",
@@ -12734,26 +12854,26 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 360,
+            "endMinutes": 270,
             "start": "00:00",
-            "end": "06:00",
-            "durationHours": 6,
+            "end": "04:30",
+            "durationHours": 4.5,
             "status": "on"
           },
           {
-            "startMinutes": 360,
-            "endMinutes": 630,
-            "start": "06:00",
-            "end": "10:30",
-            "durationHours": 4.5,
+            "startMinutes": 270,
+            "endMinutes": 600,
+            "start": "04:30",
+            "end": "10:00",
+            "durationHours": 5.5,
             "status": "off"
           },
           {
-            "startMinutes": 630,
+            "startMinutes": 600,
             "endMinutes": 870,
-            "start": "10:30",
+            "start": "10:00",
             "end": "14:30",
-            "durationHours": 4,
+            "durationHours": 4.5,
             "status": "on"
           },
           {
@@ -12773,12 +12893,12 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14,
-        "totalOffHours": 10,
-        "updatedAt": "12.12.2026 22:45"
+        "totalOnHours": 13,
+        "totalOffHours": 11,
+        "updatedAt": "12.12.2026 23:45"
       },
       "source": "YASNO API v2",
-      "updatedAt": "12.12.2026 22:45"
+      "updatedAt": "12.12.2026 23:45"
     }
   },
   "krem": {
@@ -15479,6 +15599,6 @@
     "6.1",
     "6.2"
   ],
-  "fetchedAt": "2026-12-12T21:40:43.284Z",
+  "fetchedAt": "2026-12-12T21:45:49.692Z",
   "sourceLabel": "YASNO API v2 + MrKaktuz Область"
 }
