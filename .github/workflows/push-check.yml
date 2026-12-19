@@ -69,13 +69,15 @@ jobs:
           fi
           git commit -m "chore(schedules): sync DTEK/YASNO snapshot [skip ci]"
           # The dedup ledger lives in git: if this push is lost, the next run re-sends alerts.
-          # Retry on races (e.g. the app committing subscriptions.json) and FAIL LOUDLY if it never lands.
-          for attempt in 1 2 3 4; do
+          # Retry on races or brief GitHub network blips (~75s total window) and FAIL LOUDLY if it never lands.
+          for attempt in 1 2 3 4 5 6; do
             if git pull --rebase origin main && git push origin main; then
               exit 0
             fi
             git rebase --abort 2>/dev/null || true
-            sleep $((attempt * 3))
+            if [ "$attempt" -lt 6 ]; then
+              sleep $((attempt * 5))
+            fi
           done
-          echo "::error::Could not push state to main after 4 attempts (dedup ledger NOT persisted)"
+          echo "::error::Could not push state to main after 6 attempts (dedup ledger NOT persisted)"
           exit 1
