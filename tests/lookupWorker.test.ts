@@ -177,52 +177,6 @@ describe('lookup worker: lifecycle', () => {
     expect(await (await result(env, id)).json()).toEqual({ state: 'queued' });
   });
 
-  it('supports kem outage mode, allows group 20.1 for kem, and validates outage payload', async () => {
-    const { env, store } = makeEnv();
-    const startRes = await start(env, { region: 'kem', mode: 'outage', street: 'Хрещатик', house: '10' });
-    expect(startRes.status).toBe(200);
-    const { id } = await startRes.json();
-    const job = JSON.parse(store.get(`job:${id}`)!);
-    expect(job).toEqual({ region: 'kem', mode: 'outage', city: 'м. Київ', street: 'Хрещатик', house: '10' });
-
-    // Bad outage payloads rejected
-    for (const bad of [
-      { ok: true, outage: { active: 'yes' } },
-      { ok: true, outage: { active: true, reason: 'x'.repeat(201) } },
-      { ok: true, outage: { active: true, startDate: '12:00\n19.12.2026' } },
-      { ok: true, group: '61.1', outage: { active: false } },
-    ]) {
-      expect((await handleRequest(internal(`/internal/result?id=${id}`, 'POST', bad), env)).status).toBe(400);
-    }
-
-    const okOutage = {
-      active: true,
-      reason: 'Аварійні ремонтні роботи',
-      startDate: '15:08 19.12.2026',
-      endDate: '23:00 19.12.2026',
-      updatedAt: '20:35 19.12.2026',
-    };
-    const post = await handleRequest(
-      internal(`/internal/result?id=${id}`, 'POST', { ok: true, group: '20.1', outage: okOutage }),
-      env
-    );
-    expect(post.status).toBe(200);
-    expect(await (await result(env, id)).json()).toEqual({ state: 'done', group: '20.1', outage: okOutage });
-
-    // Rejects group 20.1 for krem
-    const krem = await queued();
-    expect(
-      (await handleRequest(internal(`/internal/result?id=${krem.id}`, 'POST', { ok: true, group: '20.1' }), krem.env))
-        .status
-    ).toBe(400);
-  });
-
-  it('rejects invalid region or mode on /start', async () => {
-    const { env } = makeEnv();
-    expect((await start(env, { ...address, region: 'dnem' })).status).toBe(400);
-    expect((await start(env, { ...address, mode: 'scan' })).status).toBe(400);
-  });
-
   it('reports a stale job as timed out and an unknown id as expired', async () => {
     const { env, id } = await queued();
     expect(await (await result(env, id, NOW + 5 * 60_000)).json()).toEqual({ state: 'failed', reason: 'timeout' });

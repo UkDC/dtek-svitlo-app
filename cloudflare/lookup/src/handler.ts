@@ -106,70 +106,19 @@ async function readJson(request: Request): Promise<any | null> {
   }
 }
 
-type LookupRegion = 'krem' | 'kem';
-type LookupMode = 'group' | 'outage';
-
-interface StartJob {
-  region?: LookupRegion;
-  mode?: LookupMode;
+interface Address {
   city: string;
   street: string;
   house: string;
 }
 
-interface OutageRes {
-  active: boolean;
-  reason?: string;
-  startDate?: string;
-  endDate?: string;
-  updatedAt?: string;
-}
-
-const KREM_GROUP_RE = /^[1-6]\.[12]$/;
-const KEM_GROUP_RE = /^([1-9]|[1-5]\d|60)\.[12]$/;
-
-function parseStartJob(raw: any): StartJob | null {
+function parseAddress(raw: any): Address | null {
   if (!raw || typeof raw !== 'object') return null;
-
-  let region: LookupRegion | undefined;
-  if (raw.region !== undefined) {
-    if (raw.region !== 'krem' && raw.region !== 'kem') return null;
-    region = raw.region;
-  }
-
-  let mode: LookupMode | undefined;
-  if (raw.mode !== undefined) {
-    if (raw.mode !== 'group' && raw.mode !== 'outage') return null;
-    mode = raw.mode;
-  }
-
-  let city: string;
-  if (region === 'kem') {
-    if (raw.city === undefined || (typeof raw.city === 'string' && !raw.city.trim())) {
-      city = 'м. Київ';
-    } else if (typeof raw.city === 'string' && raw.city.length <= MAX_FIELD && noControl(raw.city)) {
-      city = raw.city.trim();
-    } else {
-      return null;
-    }
-  } else {
-    const v = raw.city;
-    if (typeof v !== 'string' || !v.trim() || v.length > MAX_FIELD || !noControl(v)) return null;
-    city = v.trim();
-  }
-
-  for (const k of ['street', 'house']) {
+  for (const k of ['city', 'street', 'house']) {
     const v = raw[k];
     if (typeof v !== 'string' || !v.trim() || v.length > MAX_FIELD || !noControl(v)) return null;
   }
-
-  return {
-    ...(region ? { region } : {}),
-    ...(mode ? { mode } : {}),
-    city,
-    street: raw.street.trim(),
-    house: raw.house.trim(),
-  };
+  return { city: raw.city.trim(), street: raw.street.trim(), house: raw.house.trim() };
 }
 
 function randomId(): string {
@@ -181,9 +130,7 @@ function randomId(): string {
 interface Res {
   state: 'queued' | 'running' | 'done' | 'failed';
   createdAt: number;
-  region?: LookupRegion;
   group?: string;
-  outage?: OutageRes;
   reason?: string;
   candidates?: string[];
 }
@@ -241,17 +188,13 @@ async function handleStart(request: Request, env: LookupEnv, origin: string, fet
   if (!(await inviteOk(env, request.headers.get('X-Invite')))) {
     return json({ error: 'invite' }, 401, origin);
   }
-  const job = parseStartJob(await readJson(request));
-  if (!job) return json({ error: 'invalid' }, 400, origin);
+  const address = parseAddress(await readJson(request));
+  if (!address) return json({ error: 'invalid' }, 400, origin);
   if (!(await takeDailySlot(env, now))) return json({ error: 'limit' }, 429, origin);
 
   const id = randomId();
-  await env.LOOKUPS.put(`job:${id}`, JSON.stringify(job), { expirationTtl: TTL });
-  await writeRes(env, id, {
-    state: 'queued',
-    createdAt: now,
-    ...(job.region === 'kem' ? { region: 'kem' } : {}),
-  });
+  await env.LOOKUPS.put(`job:${id}`, JSON.stringify(address), { expirationTtl: TTL });
+  await writeRes(env, id, { state: 'queued', createdAt: now });
   if (!(await dispatchLookup(env, id, fetchImpl))) {
     await env.LOOKUPS.delete(`job:${id}`);
     await env.LOOKUPS.delete(`res:${id}`);
@@ -268,65 +211,19 @@ async function handleResult(url: URL, env: LookupEnv, origin: string, now: numbe
   if ((res.state === 'queued' || res.state === 'running') && now - res.createdAt > STALE_MS) {
     return json({ state: 'failed', reason: 'timeout' }, 200, origin);
   }
-  if (res.state === 'done') {
-    return json(
-      {
-        state: 'done',
-        ...(res.group ? { group: res.group } : {}),
-        ...(res.outage ? { outage: res.outage } : {}),
-      },
-      200,
-      origin
-    );
-  }
+  if (res.state === 'done') return json({ state: 'done', group: res.group }, 200, origin);
   if (res.state === 'failed') {
     return json({ state: 'failed', reason: res.reason, candidates: res.candidates }, 200, origin);
   }
   return json({ state: res.state }, 200, origin);
 }
 
-function parseOutage(raw: any): OutageRes | null {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  if (typeof raw.active !== 'boolean') return null;
-
-  const out: OutageRes = { active: raw.active };
-  if (raw.reason !== undefined) {
-    if (typeof raw.reason !== 'string' || raw.reason.length > 200 || !noControl(raw.reason)) return null;
-    if (raw.reason.trim()) out.reason = raw.reason.trim();
-  }
-  for (const field of ['startDate', 'endDate', 'updatedAt'] as const) {
-    const v = raw[field];
-    if (v !== undefined) {
-      if (typeof v !== 'string' || v.length > 40 || !noControl(v)) return null;
-      if (v.trim()) out[field] = v.trim();
-    }
-  }
-  return out;
-}
-
-function parseResult(raw: any, region: LookupRegion = 'krem'): Omit<Res, 'createdAt' | 'region'> | null {
+function parseResult(raw: any): Omit<Res, 'createdAt'> | null {
   if (!raw || typeof raw !== 'object') return null;
   if (raw.ok === true) {
-    let group: string | undefined;
-    if (raw.group !== undefined) {
-      const re = region === 'kem' ? KEM_GROUP_RE : KREM_GROUP_RE;
-      if (typeof raw.group !== 'string' || !re.test(raw.group)) return null;
-      group = raw.group;
-    }
-
-    let outage: OutageRes | undefined;
-    if (raw.outage !== undefined) {
-      const parsed = parseOutage(raw.outage);
-      if (!parsed) return null;
-      outage = parsed;
-    }
-
-    if (!group && !outage) return null;
-    return {
-      state: 'done',
-      ...(group ? { group } : {}),
-      ...(outage ? { outage } : {}),
-    };
+    return typeof raw.group === 'string' && /^[1-6]\.[12]$/.test(raw.group)
+      ? { state: 'done', group: raw.group }
+      : null;
   }
   if (raw.ok !== false || !REASONS.includes(raw.reason)) return null;
   let candidates: string[] | undefined;
@@ -360,20 +257,12 @@ async function handleInternal(request: Request, url: URL, env: LookupEnv, now: n
   }
 
   if (url.pathname === '/internal/result' && request.method === 'POST') {
-    const rawBody = await readJson(request);
-    const res = await readRes(env, id);
-    if (!res) {
-      if (!parseResult(rawBody, 'krem')) return json({ error: 'invalid' }, 400, null);
-      return json({ error: 'not found' }, 404, null);
-    }
-    const result = parseResult(rawBody, res.region ?? 'krem');
+    const result = parseResult(await readJson(request));
     if (!result) return json({ error: 'invalid' }, 400, null);
+    const res = await readRes(env, id);
+    if (!res) return json({ error: 'not found' }, 404, null);
     if (res.state === 'done' || res.state === 'failed') return json({ ok: true, duplicate: true }, 200, null);
-    await writeRes(env, id, {
-      createdAt: res.createdAt || now,
-      ...(res.region ? { region: res.region } : {}),
-      ...result,
-    });
+    await writeRes(env, id, { createdAt: res.createdAt || now, ...result });
     await env.LOOKUPS.delete(`job:${id}`);
     return json({ ok: true }, 200, null);
   }

@@ -1,31 +1,18 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Check, Loader2, RefreshCw, ShieldAlert, X } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import {
   DaySchedule,
   GroupSchedule,
-  SavedAddress,
   formatDurationHours,
   formatShortKyivMoment,
   getCurrentAddressStatus,
   parseUpdatedAtToMs,
 } from '../services/scheduleNormalizer';
-import {
-  AddressOutageRecord,
-  OblastFailureReason,
-  canCheckAddressOutage,
-  formatOutageMoment,
-} from '../services/oblastLookup';
 import { DayRing } from './DayRing';
 import { LightBulb } from './LightBulb';
 import { ScheduleList } from './ScheduleList';
 
-interface OutageErrorInfo {
-  reason: OblastFailureReason;
-  text: string;
-}
-
 interface DayOverviewProps {
-  address: SavedAddress;
   schedule: GroupSchedule | undefined;
   nowMinutes: number;
   isRefreshing: boolean;
@@ -33,14 +20,6 @@ interface DayOverviewProps {
   fetchedAt?: string;
   todayDateKey?: string;
   onRefresh: () => void;
-  outageRecord?: AddressOutageRecord;
-  outageDismissed?: boolean;
-  isCheckingOutage?: boolean;
-  outageError?: OutageErrorInfo | null;
-  onCheckOutage?: () => void;
-  onCancelOutageCheck?: () => void;
-  onDismissOutage?: () => void;
-  onOpenSettings?: () => void;
 }
 
 type DayKey = 'today' | 'tomorrow';
@@ -62,7 +41,6 @@ function sumHours(day: DaySchedule, status: 'on' | 'off' | 'maybe'): number {
 }
 
 export const DayOverview: React.FC<DayOverviewProps> = ({
-  address,
   schedule,
   nowMinutes,
   isRefreshing,
@@ -70,14 +48,6 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
   fetchedAt,
   todayDateKey,
   onRefresh,
-  outageRecord,
-  outageDismissed = false,
-  isCheckingOutage = false,
-  outageError = null,
-  onCheckOutage,
-  onCancelOutageCheck,
-  onDismissOutage,
-  onOpenSettings,
 }) => {
   const [selectedDay, setSelectedDay] = useState<DayKey>('today');
   const isToday = selectedDay === 'today';
@@ -165,28 +135,6 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
     );
   };
 
-  const canCheckOutage = canCheckAddressOutage(address);
-  const activeOutage = outageRecord?.outage.active ? outageRecord.outage : null;
-  const showOutageBanner = isToday && Boolean(activeOutage) && !outageDismissed;
-  const outageCheckedLabel = outageRecord?.checkedAt
-    ? formatShortKyivMoment(outageRecord.checkedAt, todayDateKey)
-    : '';
-  const outageSourceLabel = activeOutage?.updatedAt
-    ? formatOutageMoment(activeOutage.updatedAt, todayDateKey)
-    : '';
-  const outageStartLabel = activeOutage?.startDate
-    ? formatOutageMoment(activeOutage.startDate, todayDateKey)
-    : '';
-  const outageEndLabel = activeOutage?.endDate
-    ? formatOutageMoment(activeOutage.endDate, todayDateKey)
-    : '';
-  const checkBtnLabel =
-    address.region === 'kem' ? 'Перевірити аварії в ДТЕК' : 'Перевірити аварії за адресою';
-  const checkLoadingSub =
-    address.region === 'kem'
-      ? 'сайт ДТЕК Київські електромережі · 20–60 с'
-      : 'сайт ДТЕК Київська обл. · 20–60 с';
-
   return (
     <section className="day-overview">
       <DayRing
@@ -229,62 +177,6 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
         </button>
       </div>
 
-      {showOutageBanner && activeOutage && (
-        <div className="outage-banner" role="status">
-          <div className="outage-banner-top">
-            <div className="outage-banner-main">
-              <AlertTriangle size={18} strokeWidth={2.2} className="outage-banner-icon" aria-hidden="true" />
-              <div className="outage-banner-body">
-                <div className="outage-banner-title">
-                  {activeOutage.reason || 'Аварійні ремонтні роботи'}
-                </div>
-                {(outageStartLabel || outageEndLabel) && (
-                  <div className="outage-banner-window">
-                    {outageStartLabel && <span>Початок: {outageStartLabel}</span>}
-                    {outageStartLabel && outageEndLabel && <span aria-hidden="true"> · </span>}
-                    {outageEndLabel && (
-                      <span>
-                        Орієнтовно <strong>до {outageEndLabel}</strong>
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="outage-banner-actions">
-              {onCheckOutage && (
-                <button
-                  type="button"
-                  className="outage-banner-icon-btn"
-                  onClick={onCheckOutage}
-                  disabled={isCheckingOutage}
-                  aria-label="Перевірити аварії знову"
-                >
-                  <RefreshCw size={14} className={isCheckingOutage ? 'spin' : ''} aria-hidden="true" />
-                </button>
-              )}
-              {onDismissOutage && (
-                <button
-                  type="button"
-                  className="outage-banner-icon-btn"
-                  onClick={onDismissOutage}
-                  aria-label="Приховати повідомлення про аварію"
-                >
-                  <X size={16} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>
-          {(outageSourceLabel || outageCheckedLabel) && (
-            <div className="outage-banner-meta">
-              {outageSourceLabel && `ДТЕК оновив о ${outageSourceLabel}`}
-              {outageSourceLabel && outageCheckedLabel && ' · '}
-              {outageCheckedLabel && `Перевірено о ${outageCheckedLabel}`}
-            </div>
-          )}
-        </div>
-      )}
-
       {hasData ? (
         <ScheduleList intervals={day.intervals} nowMinutes={isToday ? nowMinutes : null} />
       ) : (
@@ -314,59 +206,6 @@ export const DayOverview: React.FC<DayOverviewProps> = ({
             {updatedSub && <span className="updated-line-sub">{updatedSub}</span>}
           </span>
         </button>
-      )}
-
-      {canCheckOutage && onCheckOutage && (
-        <div className="outage-check-wrap">
-          {isCheckingOutage ? (
-            <div className="outage-check-progress" role="status">
-              <div className="outage-check-progress-main">
-                <Loader2 size={15} className="spin outage-check-spinner" aria-hidden="true" />
-                <div className="outage-check-progress-text">
-                  <span className="outage-check-progress-title">Перевіряємо на сайті ДТЕК…</span>
-                  <span className="outage-check-progress-sub">{checkLoadingSub}</span>
-                </div>
-              </div>
-              {onCancelOutageCheck && (
-                <button
-                  type="button"
-                  className="outage-check-cancel"
-                  onClick={onCancelOutageCheck}
-                >
-                  Скасувати
-                </button>
-              )}
-            </div>
-          ) : !showOutageBanner ? (
-            outageRecord && !outageRecord.outage.active ? (
-              <div className="outage-ok-pill" role="status">
-                <Check size={15} strokeWidth={2.4} aria-hidden="true" />
-                <span>
-                  Аварій за адресою не зафіксовано{outageCheckedLabel ? ` · ${outageCheckedLabel}` : ''}
-                </span>
-                <button type="button" className="outage-ok-refresh" onClick={onCheckOutage}>
-                  Оновити
-                </button>
-              </div>
-            ) : (
-              <button type="button" className="outage-check-btn" onClick={onCheckOutage}>
-                <ShieldAlert size={15} strokeWidth={2.1} aria-hidden="true" />
-                <span>{checkBtnLabel}</span>
-              </button>
-            )
-          ) : null}
-
-          {outageError && (
-            <div className="outage-error" role="alert">
-              <span>{outageError.text}</span>
-              {outageError.reason === 'invite' && onOpenSettings && (
-                <button type="button" className="outage-error-action" onClick={onOpenSettings}>
-                  Ввести код
-                </button>
-              )}
-            </div>
-          )}
-        </div>
       )}
 
       {schedule?.emergencyNote && day?.status !== 'EmergencyShutdowns' && (

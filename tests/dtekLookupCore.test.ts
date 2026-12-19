@@ -3,20 +3,14 @@ import {
   extractAttentionText,
   extractCsrf,
   extractFact,
-  extractOutageInfo,
-  extractStreetsList,
   extractStreetsMap,
   findCity,
-  findHouseEntries,
   findStreet,
   groupsOfEntry,
   housesOf,
-  isKemGroup,
-  isStabilizationReason,
   looksLikeRealPage,
   normalizeHouse,
   resolveHouse,
-  updateTimestampOf,
 } from '../scripts/dtek/lookupCore.ts';
 
 const entry = (...reasons: string[]) => ({ sub_type_reason: reasons });
@@ -217,85 +211,5 @@ describe('house resolution', () => {
     expect(housesOf({ result: true, data: { '1': entry('GPV1.1') } })).toBeDefined();
     expect(housesOf({ data: [] })).toBeUndefined();
     expect(housesOf(null)).toBeUndefined();
-  });
-
-  it('extracts houses from a non-empty array payload and merges duplicate house numbers', () => {
-    const parsed = housesOf({
-      data: [
-        { num: '12', sub_type_reason: ['GPV1.1'], sub_type: '' },
-        { num: '12', sub_type_reason: ['GPV1.2'], sub_type: 'Аварійні ремонтні роботи', start_date: '15:08 19.12.2026', end_date: '23:00 19.12.2026' },
-      ],
-    });
-    expect(parsed).toBeDefined();
-    expect(findHouseEntries(parsed!, '12')).toHaveLength(2);
-    expect(extractOutageInfo(findHouseEntries(parsed!, '12'), '20:35 19.12.2026')).toEqual({
-      active: true,
-      reason: 'Аварійні ремонтні роботи',
-      startDate: '15:08 19.12.2026',
-      endDate: '23:00 19.12.2026',
-      updatedAt: '20:35 19.12.2026',
-    });
-  });
-});
-
-describe('kem helpers and outage extraction', () => {
-  it('validates Kyiv city groups 1.1..60.2', () => {
-    expect(isKemGroup('1.1')).toBe(true);
-    expect(isKemGroup('20.1')).toBe(true);
-    expect(isKemGroup('60.2')).toBe(true);
-    expect(isKemGroup('0.1')).toBe(false);
-    expect(isKemGroup('61.1')).toBe(false);
-    expect(isKemGroup('12.3')).toBe(false);
-    expect(groupsOfEntry(entry('GPV20.1'), 'kem')).toEqual(['20.1']);
-    expect(groupsOfEntry(entry('GPV20.1'), 'krem')).toEqual([]);
-  });
-
-  it('extracts a flat streets list from both array and object layouts', () => {
-    expect(extractStreetsList('<script>DisconSchedule.streets = ["вул. Хрещатик", "вул. Лесі Українки"];</script>'))
-      .toEqual(['вул. Хрещатик', 'вул. Лесі Українки']);
-    expect(extractStreetsList('<script>DisconSchedule.streets = {"м. Київ": ["вул. Хрещатик", ""]};</script>'))
-      .toEqual(['вул. Хрещатик']);
-    expect(extractStreetsList('<script>DisconSchedule.streets = [];</script>')).toBeUndefined();
-  });
-
-  it('distinguishes stabilization schedules from emergency/repair/planned outages', () => {
-    expect(isStabilizationReason('Стабілізаційне відключення (згідно графіку погодинних відключень)')).toBe(true);
-    expect(isStabilizationReason('Застосування ГПВ')).toBe(true);
-    expect(isStabilizationReason('Аварійні ремонтні роботи')).toBe(false);
-    expect(isStabilizationReason('Планові роботи')).toBe(false);
-    expect(isStabilizationReason('Екстрене відключення')).toBe(false);
-    expect(isStabilizationReason('Стабілізаційне + аварійний ремонт')).toBe(false);
-  });
-
-  it('extracts outage info and ignores routine stabilization entries', () => {
-    expect(
-      extractOutageInfo(
-        [{ sub_type: 'Стабілізаційне відключення', start_date: '15:00 19.12.2026', end_date: '19:00 19.12.2026' }],
-        '20:35 19.12.2026'
-      )
-    ).toEqual({ active: false, updatedAt: '20:35 19.12.2026' });
-
-    expect(
-      extractOutageInfo(
-        [{ sub_type: 'Аварійні\nремонтні роботи', start_date: '15:08 19.12.2026', end_date: '23:00 19.12.2026' }],
-        '20:35 19.12.2026'
-      )
-    ).toEqual({
-      active: true,
-      reason: 'Аварійні ремонтні роботи',
-      startDate: '15:08 19.12.2026',
-      endDate: '23:00 19.12.2026',
-      updatedAt: '20:35 19.12.2026',
-    });
-
-    expect(extractOutageInfo([{ start_date: '10:00 19.12.2026', end_date: '14:00 19.12.2026' }])).toEqual({
-      active: true,
-      reason: 'Аварійне відключення',
-      startDate: '10:00 19.12.2026',
-      endDate: '14:00 19.12.2026',
-    });
-
-    expect(updateTimestampOf({ updateTimestamp: ' 20:35 19.12.2026 ' })).toBe('20:35 19.12.2026');
-    expect(updateTimestampOf({})).toBeUndefined();
   });
 });
