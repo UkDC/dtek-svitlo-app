@@ -9,6 +9,7 @@ import {
   searchStreets,
 } from '../services/clientScheduleApi';
 import {
+  AddressOutageInfo,
   OblastFailureReason,
   lookupOblastGroup,
   oblastFailureText,
@@ -19,7 +20,7 @@ interface AddressPageProps {
   initialAddress?: SavedAddress | null;
   kemGroups: string[];
   kremGroups: string[];
-  onSave: (address: SavedAddress) => void;
+  onSave: (address: SavedAddress, detectedOutage?: AddressOutageInfo) => void;
   onDelete?: (id: string) => void;
   onClose: () => void;
 }
@@ -79,6 +80,7 @@ export const AddressPage: React.FC<AddressPageProps> = ({
   } | null>(null);
   const [invite, setInvite] = useState(() => loadInviteCode());
   const [needInvite, setNeedInvite] = useState(() => !loadInviteCode());
+  const [detectedOutage, setDetectedOutage] = useState<AddressOutageInfo | undefined>(undefined);
   const lookupAbort = useRef<AbortController | null>(null);
 
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -110,6 +112,7 @@ export const AddressPage: React.FC<AddressPageProps> = ({
   const invalidateGroup = () => {
     cancelOblastLookup();
     setGroup(null);
+    setDetectedOutage(undefined);
     setManualOpen(false);
     setKyivFailure(null);
     setOblastFailure(null);
@@ -209,7 +212,9 @@ export const AddressPage: React.FC<AddressPageProps> = ({
       setNeedInvite(false);
       setGroup(result.group);
       setGroupVia('auto');
+      setDetectedOutage(result.outage);
     } else {
+      setDetectedOutage(undefined);
       if (result.reason === 'invite') setNeedInvite(true);
       setOblastFailure({ reason: result.reason, candidates: result.candidates });
       const needsUserInput =
@@ -286,20 +291,23 @@ export const AddressPage: React.FC<AddressPageProps> = ({
     const autoName =
       [street.trim(), house.trim() ? `буд. ${house.trim()}` : ''].filter(Boolean).join(', ') ||
       `Адреса (гр. ${group})`;
-    onSave({
-      id: initialAddress?.id || `addr_${Date.now()}`,
-      label: label.trim() || autoName,
-      icon: initialAddress?.icon || '🏠',
-      region,
-      city: region === 'kem' ? 'м. Київ' : city.trim() || 'Київська обл.',
-      street: street.trim(),
-      house: house.trim(),
-      group,
-      notifyBeforeOff: initialAddress?.notifyBeforeOff ?? true,
-      notifyBeforeOn: initialAddress?.notifyBeforeOn ?? true,
-      notifyOnChange: initialAddress?.notifyOnChange ?? true,
-      createdAt: initialAddress?.createdAt || new Date().toISOString(),
-    });
+    onSave(
+      {
+        id: initialAddress?.id || `addr_${Date.now()}`,
+        label: label.trim() || autoName,
+        icon: initialAddress?.icon || '🏠',
+        region,
+        city: region === 'kem' ? 'м. Київ' : city.trim() || 'Київська обл.',
+        street: street.trim(),
+        house: house.trim(),
+        group,
+        notifyBeforeOff: initialAddress?.notifyBeforeOff ?? true,
+        notifyBeforeOn: initialAddress?.notifyBeforeOn ?? true,
+        notifyOnChange: initialAddress?.notifyOnChange ?? true,
+        createdAt: initialAddress?.createdAt || new Date().toISOString(),
+      },
+      detectedOutage
+    );
   };
 
   const ctaLabel = (() => {

@@ -19,6 +19,18 @@ import {
   purgeLegacyGitHubToken,
   syncSubscriberState,
 } from './services/pushSyncService';
+import {
+  AddressOutageInfo,
+  AddressOutageRecord,
+  OblastFailureReason,
+  checkAddressOutage,
+  clearOutageRecord,
+  isOutageRecordFresh,
+  loadOutageRecords,
+  makeOutageAddressKey,
+  oblastFailureText,
+  saveOutageRecord,
+} from './services/oblastLookup';
 import { AddressSheet, addressTitle, regionName } from './components/AddressSheet';
 import { DayOverview } from './components/DayOverview';
 import { PullToRefresh } from './components/PullToRefresh';
@@ -32,7 +44,7 @@ const STORAGE_KEY_QUIET = 'svitlo_quiet_hours_v1';
 // v2: the old key stored 'dark' for everyone (it was the default); the new default follows the system
 const STORAGE_KEY_THEME = 'svitlo_theme_v2';
 const SUBS_REFRESH_KEY = 'svitlo_subs_refreshed_at';
-const CURRENT_BUILD_TIMESTAMP = '2026-12-19T16:48:30.964Z';
+const CURRENT_BUILD_TIMESTAMP = '2026-12-19T19:08:45.623Z';
 
 export const App: React.FC = () => {
   const [addresses, setAddresses] = useState<SavedAddress[]>(() => {
@@ -78,6 +90,15 @@ export const App: React.FC = () => {
   // (Turning notifications off keeps the OS permission granted, so permission alone is not enough.)
   const [pushEnabled, setPushEnabled] = useState<boolean>(false);
   const [pushChecked, setPushChecked] = useState<boolean>(false);
+  const [outageByAddressId, setOutageByAddressId] = useState<Record<string, AddressOutageRecord>>(
+    () => loadOutageRecords()
+  );
+  const [outageCheckStatus, setOutageCheckStatus] = useState<Record<string, 'idle' | 'running'>>({});
+  const [outageCheckError, setOutageCheckError] = useState<
+    Record<string, { reason: OblastFailureReason; text: string } | null>
+  >({});
+  const [dismissedOutageAt, setDismissedOutageAt] = useState<Record<string, string>>({});
+  const outageAbortRef = useRef<Map<string, AbortController>>(new Map());
   const [themePref, setThemePref] = useState<ThemePreference>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_THEME);
@@ -279,8 +300,111 @@ export const App: React.FC = () => {
   }, [bundle, addresses, kyivClock.todayDateKey, kyivClock.tomorrowDateKey]);
 
   const activeSchedule = activeAddress ? schedulesByAddressId[activeAddress.id] : undefined;
+  const activeOutageRecord = useMemo(() => {
+    if (!activeAddress) return undefined;
+    const rec = outageByAddressId[activeAddress.id];
+    return isOutageRecordFresh(rec, activeAddress) ? rec : undefined;
+  }, [activeAddress, outageByAddressId, kyivClock.nowMinutes]);
 
-  const handleSaveAddress = (saved: SavedAddress) => {
+  const cancelOutageCheck = useCallback((addressId: string) => {
+    const ctl = outageAbortRef.current.get(addressId);
+    if (ctl) {
+      ctl.abort();
+      outageAbortRef.current.delete(addressId);
+    }
+    setOutageCheckStatus((prev) => ({ ...prev, [addressId]: 'idle' }));
+  }, []);
+
+  const handleCheckOutage = useCallback(async (addr: SavedAddress) => {
+    if (outageAbortRef.current.has(addr.id)) return;
+    const invite = loadInviteCode().trim();
+    if (!invite) {
+      setOutageCheckError((prev) => ({
+        ...prev,
+        [addr.id]: {
+          reason: 'invite',
+          text: 'Для перевірки потрібен код-запрошення у «Сповіщення → Додатково».',
+        },
+      }));
+      return;
+    }
+
+    const ctl = new AbortController();
+    outageAbortRef.current.set(addr.id, ctl);
+    setOutageCheckError((prev) => ({ ...prev, [addr.id]: null }));
+    setOutageCheckStatus((prev) => ({ ...prev, [addr.id]: 'running' }));
+
+    const result = await checkAddressOutage(
+      {
+        region: addr.region,
+        city: addr.city,
+        street: addr.street,
+        house: addr.house,
+      },
+      { invite, signal: ctl.signal }
+    );
+
+    if (outageAbortRef.current.get(addr.id) === ctl) {
+      outageAbortRef.current.delete(addr.id);
+    }
+    if (ctl.signal.aborted) return;
+
+    setOutageCheckStatus((prev) => ({ ...prev, [addr.id]: 'idle' }));
+    if (result.ok) {
+      const record: AddressOutageRecord = {
+        checkedAt: new Date().toISOString(),
+        addressKey: makeOutageAddressKey(addr),
+        outage: result.outage,
+      };
+      saveOutageRecord(addr.id, record);
+      setOutageByAddressId((prev) => ({ ...prev, [addr.id]: record }));
+      setDismissedOutageAt((prev) => {
+        if (!(addr.id in prev)) return prev;
+        const next = { ...prev };
+        delete next[addr.id];
+        return next;
+      });
+      setOutageCheckError((prev) => ({ ...prev, [addr.id]: null }));
+    } else if (result.reason !== 'cancelled') {
+      const isAddressMismatch =
+        result.reason === 'city_not_found' ||
+        result.reason === 'city_ambiguous' ||
+        result.reason === 'street_not_found' ||
+        result.reason === 'street_ambiguous' ||
+        result.reason === 'house_not_found';
+      const baseText = oblastFailureText(result.reason);
+      const text = isAddressMismatch
+        ? `${baseText} Перевірте написання адреси в її налаштуваннях.`
+        : baseText;
+      setOutageCheckError((prev) => ({
+        ...prev,
+        [addr.id]: { reason: result.reason, text },
+      }));
+    }
+  }, []);
+
+  const handleSaveAddress = (saved: SavedAddress, detectedOutage?: AddressOutageInfo) => {
+    const nextKey = makeOutageAddressKey(saved);
+    const prevRec = outageByAddressId[saved.id];
+    if (prevRec && prevRec.addressKey !== nextKey) {
+      cancelOutageCheck(saved.id);
+      clearOutageRecord(saved.id);
+      setOutageByAddressId((prev) => {
+        const next = { ...prev };
+        delete next[saved.id];
+        return next;
+      });
+      setOutageCheckError((prev) => ({ ...prev, [saved.id]: null }));
+    }
+    if (detectedOutage) {
+      const record: AddressOutageRecord = {
+        checkedAt: new Date().toISOString(),
+        addressKey: nextKey,
+        outage: detectedOutage,
+      };
+      saveOutageRecord(saved.id, record);
+      setOutageByAddressId((prev) => ({ ...prev, [saved.id]: record }));
+    }
     setAddresses((prev) => {
       const exists = prev.some((a) => a.id === saved.id);
       if (exists) {
@@ -298,6 +422,20 @@ export const App: React.FC = () => {
   };
 
   const handleDeleteAddress = (id: string) => {
+    cancelOutageCheck(id);
+    clearOutageRecord(id);
+    setOutageByAddressId((prev) => {
+      if (!(id in prev)) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+    setOutageCheckError((prev) => {
+      if (!(id in prev)) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
     setAddresses((prev) => {
       const next = prev.filter((a) => a.id !== id);
       if (selectedId === id) {
@@ -445,6 +583,7 @@ export const App: React.FC = () => {
       {activeAddress ? (
         <DayOverview
           key={activeAddress.id}
+          address={activeAddress}
           schedule={activeSchedule}
           nowMinutes={kyivClock.nowMinutes}
           isRefreshing={isRefreshing}
@@ -452,6 +591,22 @@ export const App: React.FC = () => {
           fetchedAt={bundle?.fetchedAt}
           todayDateKey={kyivClock.todayDateKey}
           onRefresh={() => refreshSchedules(true)}
+          outageRecord={activeOutageRecord}
+          outageDismissed={Boolean(
+            activeOutageRecord && dismissedOutageAt[activeAddress.id] === activeOutageRecord.checkedAt
+          )}
+          isCheckingOutage={outageCheckStatus[activeAddress.id] === 'running'}
+          outageError={outageCheckError[activeAddress.id] ?? null}
+          onCheckOutage={() => handleCheckOutage(activeAddress)}
+          onCancelOutageCheck={() => cancelOutageCheck(activeAddress.id)}
+          onDismissOutage={() => {
+            if (!activeOutageRecord) return;
+            setDismissedOutageAt((prev) => ({
+              ...prev,
+              [activeAddress.id]: activeOutageRecord.checkedAt,
+            }));
+          }}
+          onOpenSettings={() => setIsNotificationsModalOpen(true)}
         />
       ) : (
         <EmptyState onAdd={openAddAddress} />

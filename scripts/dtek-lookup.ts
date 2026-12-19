@@ -16,14 +16,15 @@ import { parseJob, runLookup } from './dtek/lookupRun.ts';
 import type { AjaxResponse, DtekTransport, PageResponse } from './dtek/lookupRun.ts';
 import type { LookupResult } from './dtek/lookupCore.ts';
 
-const SITE = 'https://www.dtek-krem.com.ua';
+const SITE_KREM = 'https://www.dtek-krem.com.ua';
+const SITE_KEM = 'https://www.dtek-kem.com.ua';
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15';
 
 const log = (msg: string) => console.log(`[lookup] ${msg}`);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function curlTransport(dir: string): DtekTransport {
+function curlTransport(dir: string, site: string): DtekTransport {
   const jar = join(dir, 'jar.txt');
   const run = (args: string[], outFile: string) => {
     const out = execFileSync(
@@ -41,7 +42,7 @@ function curlTransport(dir: string): DtekTransport {
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
           const r = run(
-            ['-H', 'Accept: text/html,application/xhtml+xml', '-H', 'Accept-Language: uk-UA,uk;q=0.9', `${SITE}/ua/shutdowns`],
+            ['-H', 'Accept: text/html,application/xhtml+xml', '-H', 'Accept-Language: uk-UA,uk;q=0.9', `${site}/ua/shutdowns`],
             file
           );
           last = { ...r, html: r.bytes > 0 ? readFileSync(file, 'utf8') : '' };
@@ -65,13 +66,13 @@ function curlTransport(dir: string): DtekTransport {
       try {
         const r = run(
           [
-            '-X', 'POST', `${SITE}/ua/ajax`,
+            '-X', 'POST', `${site}/ua/ajax`,
             '-H', `X-CSRF-Token: ${csrf}`,
             '-H', 'X-Requested-With: XMLHttpRequest',
             '-H', 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8',
             '-H', 'Accept: application/json, text/javascript, */*; q=0.01',
-            '-H', `Origin: ${SITE}`,
-            '-H', `Referer: ${SITE}/ua/shutdowns`,
+            '-H', `Origin: ${site}`,
+            '-H', `Referer: ${site}/ua/shutdowns`,
             '--data-binary', `@${join(dir, 'body.txt')}`,
           ],
           out
@@ -148,10 +149,11 @@ async function main() {
     process.exit(1);
   }
 
+  const site = job.region === 'kem' ? SITE_KEM : SITE_KREM;
   const dir = mkdtempSync(join(tmpdir(), 'lookup-'));
   let result: LookupResult;
   try {
-    result = await runLookup(job, curlTransport(dir));
+    result = await runLookup(job, curlTransport(dir, site));
   } catch {
     result = { ok: false, reason: 'parse' };
   } finally {

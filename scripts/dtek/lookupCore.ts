@@ -19,14 +19,28 @@ export const LOOKUP_REASONS = [
 ] as const;
 export type LookupReason = (typeof LOOKUP_REASONS)[number];
 
+export type LookupRegion = 'krem' | 'kem';
+export type LookupMode = 'group' | 'outage';
+
+export interface AddressOutageInfo {
+  active: boolean;
+  reason?: string;
+  startDate?: string;
+  endDate?: string;
+  updatedAt?: string;
+}
+
 export type LookupResult =
-  | { ok: true; group: string }
+  | { ok: true; group?: string; outage?: AddressOutageInfo }
   | { ok: false; reason: LookupReason; candidates?: string[] };
 
 export const MAX_CANDIDATES = 8;
 
 /** Groups that exist for DTEK Kyiv oblast: 1.1 … 6.2 */
 export const isKremGroup = (g: string): boolean => /^[1-6]\.[12]$/.test(g);
+
+/** Groups that exist for DTEK Kyiv city: 1.1 … 60.2 */
+export const isKemGroup = (g: string): boolean => /^([1-9]|[1-5]\d|60)\.[12]$/.test(g);
 
 // ---------------------------------------------------------------------------------------------
 // Page parsing
@@ -88,6 +102,26 @@ export function extractStreetsMap(html: string): StreetsMap | undefined {
     out[city] = streets.filter((s): s is string => typeof s === 'string');
   }
   return Object.keys(out).length > 0 ? out : undefined;
+}
+
+/** Flat street list for Kyiv city (dtek-kem.com.ua), supporting both array and map layouts. */
+export function extractStreetsList(html: string): string[] | undefined {
+  const raw = extractAssignedJson(html, 'streets');
+  if (Array.isArray(raw)) {
+    const out = raw.filter((s): s is string => typeof s === 'string' && s.trim().length > 0);
+    return out.length > 0 ? out : undefined;
+  }
+  if (raw && typeof raw === 'object') {
+    const set = new Set<string>();
+    for (const streets of Object.values(raw as Record<string, unknown>)) {
+      if (!Array.isArray(streets)) continue;
+      for (const s of streets) {
+        if (typeof s === 'string' && s.trim().length > 0) set.add(s);
+      }
+    }
+    return set.size > 0 ? [...set] : undefined;
+  }
+  return undefined;
 }
 
 export interface DtekFact {
@@ -283,17 +317,33 @@ export function normalizeHouse(value: string): string {
 
 export interface HouseEntry {
   sub_type_reason?: unknown;
+  sub_type?: unknown;
+  type?: unknown;
+  start_date?: unknown;
+  end_date?: unknown;
 }
-export type HousesMap = Record<string, HouseEntry>;
+export type HousesMap = Record<string, HouseEntry | HouseEntry[]>;
+
+function flattenHouseEntry(entry: HouseEntry | HouseEntry[] | undefined): HouseEntry[] {
+  if (!entry) return [];
+  if (Array.isArray(entry)) return entry.filter((x): x is HouseEntry => !!x && typeof x === 'object');
+  return typeof entry === 'object' ? [entry] : [];
+}
 
 /** One group from the entry's reasons ("GPV5.2" -> "5.2"); non-GPV reasons (emergencies) are ignored. */
-export function groupsOfEntry(entry: HouseEntry | undefined): string[] {
-  const r = entry?.sub_type_reason;
-  if (!Array.isArray(r)) return [];
+export function groupsOfEntry(
+  entry: HouseEntry | HouseEntry[] | undefined,
+  region: LookupRegion = 'krem'
+): string[] {
+  const valid = region === 'kem' ? isKemGroup : isKremGroup;
   const set = new Set<string>();
-  for (const x of r) {
-    const m = typeof x === 'string' ? /^GPV(\d)\.(\d)$/i.exec(x.trim()) : null;
-    if (m && isKremGroup(`${m[1]}.${m[2]}`)) set.add(`${m[1]}.${m[2]}`);
+  for (const item of flattenHouseEntry(entry)) {
+    const r = item?.sub_type_reason;
+    if (!Array.isArray(r)) continue;
+    for (const x of r) {
+      const m = typeof x === 'string' ? /^GPV(\d{1,2})\.(\d)$/i.exec(x.trim()) : null;
+      if (m && valid(`${m[1]}.${m[2]}`)) set.add(`${m[1]}.${m[2]}`);
+    }
   }
   return [...set];
 }
@@ -302,22 +352,44 @@ export type HouseResult =
   | { ok: true; group: string }
   | { ok: false; reason: 'house_not_found' | 'group_unknown' | 'group_ambiguous' };
 
+function matchHouseHits(houses: HousesMap, house: string): Array<{ key: string; v: HouseEntry | HouseEntry[] }> {
+  const q = normalizeHouse(house);
+  if (!q) return [];
+  const entries = Object.entries(houses).map(([k, v]) => ({ key: normalizeHouse(k), v }));
+  const exact = entries.filter((e) => e.key === q);
+  if (exact.length > 0) return exact;
+  return entries.filter((e) => e.key.startsWith(q + '/'));
+}
+
+/**
+ * Returns flattened house entries matching the normalised house number (exact first, then "/…" siblings).
+ * "12" never matches "12А": that is a different building.
+ */
+export function findHouseEntries(houses: HousesMap, house: string): HouseEntry[] {
+  const hits = matchHouseHits(houses, house);
+  const out: HouseEntry[] = [];
+  for (const h of hits) {
+    out.push(...flattenHouseEntry(h.v));
+  }
+  return out;
+}
+
 /**
  * Exact (normalised) key first. Otherwise keys that are the typed number plus a "/…" part
  * ("12" vs "12/кв.3"): accepted only when ALL of them agree on one group. "12" never matches "12А":
  * that is a different building.
  */
-export function resolveHouse(houses: HousesMap, house: string): HouseResult {
-  const q = normalizeHouse(house);
-  if (!q) return { ok: false, reason: 'house_not_found' };
-  const entries = Object.entries(houses).map(([k, v]) => ({ key: normalizeHouse(k), v }));
-  let hits = entries.filter((e) => e.key === q);
-  if (hits.length === 0) hits = entries.filter((e) => e.key.startsWith(q + '/'));
+export function resolveHouse(
+  houses: HousesMap,
+  house: string,
+  region: LookupRegion = 'krem'
+): HouseResult {
+  const hits = matchHouseHits(houses, house);
   if (hits.length === 0) return { ok: false, reason: 'house_not_found' };
   const groups = new Set<string>();
   let unknown = false;
   for (const h of hits) {
-    const g = groupsOfEntry(h.v);
+    const g = groupsOfEntry(h.v, region);
     if (g.length === 0) unknown = true;
     g.forEach((x) => groups.add(x));
   }
@@ -326,8 +398,80 @@ export function resolveHouse(houses: HousesMap, house: string): HouseResult {
   return { ok: false, reason: 'group_ambiguous' };
 }
 
-/** `data` of a getHomeNum answer. */
+function cleanText(value: unknown, maxLen: number): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const cleaned = value.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return undefined;
+  return cleaned.length > maxLen ? cleaned.slice(0, maxLen).trim() : cleaned;
+}
+
+/** True for routine stabilization schedule notices so they are not shown as emergency outages. */
+export function isStabilizationReason(reason: string): boolean {
+  const r = reason.trim();
+  if (!r) return false;
+  if (/аварійн|ремонт|екстре?н|планов/i.test(r)) return false;
+  return /стабілізаційн|графік[уа]?\s+погодин|згідно\s+графік|гпв/i.test(r);
+}
+
+/** Extracts an active non-stabilization outage (e.g. emergency repairs) for a matched house. */
+export function extractOutageInfo(
+  entries: HouseEntry[],
+  updateTimestamp?: string
+): AddressOutageInfo {
+  const updatedAt = cleanText(updateTimestamp, 40);
+  const flat = flattenHouseEntry(entries);
+
+  for (const rec of flat) {
+    const subType = cleanText(rec.sub_type, 200);
+    const startDate = cleanText(rec.start_date, 40);
+    const endDate = cleanText(rec.end_date, 40);
+
+    const hasNonStabReason = Boolean(subType && !isStabilizationReason(subType));
+    const hasWindowWithoutStab = Boolean(
+      startDate && endDate && (!subType || !isStabilizationReason(subType))
+    );
+
+    if (hasNonStabReason || hasWindowWithoutStab) {
+      return {
+        active: true,
+        reason: subType || 'Аварійне відключення',
+        ...(startDate ? { startDate } : {}),
+        ...(endDate ? { endDate } : {}),
+        ...(updatedAt ? { updatedAt } : {}),
+      };
+    }
+  }
+
+  return {
+    active: false,
+    ...(updatedAt ? { updatedAt } : {}),
+  };
+}
+
+/** `updateTimestamp` of a getHomeNum answer. */
+export function updateTimestampOf(answer: unknown): string | undefined {
+  return cleanText((answer as { updateTimestamp?: unknown } | null)?.updateTimestamp, 40);
+}
+
+/** `data` of a getHomeNum answer (supports both object map and array layouts). */
 export function housesOf(answer: unknown): HousesMap | undefined {
   const d = (answer as { data?: unknown } | null)?.data;
-  return d && typeof d === 'object' && !Array.isArray(d) ? (d as HousesMap) : undefined;
+  if (!d || typeof d !== 'object') return undefined;
+  if (!Array.isArray(d)) return d as HousesMap;
+
+  if (d.length === 0) return undefined;
+  const out: HousesMap = {};
+  for (const item of d) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const rec = item as Record<string, unknown>;
+    const rawNum = rec.num ?? rec.house_num ?? rec.house_number ?? rec.name ?? rec.id;
+    if (typeof rawNum !== 'string' && typeof rawNum !== 'number') continue;
+    const key = String(rawNum).trim();
+    if (!key) continue;
+    const prev = out[key];
+    if (!prev) out[key] = rec as HouseEntry;
+    else if (Array.isArray(prev)) prev.push(rec as HouseEntry);
+    else out[key] = [prev, rec as HouseEntry];
+  }
+  return out;
 }

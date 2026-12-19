@@ -1,5 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-import { lookupOblastGroup, oblastFailureText } from '../src/services/oblastLookup';
+import {
+  canCheckAddressOutage,
+  checkAddressOutage,
+  formatOutageMoment,
+  isOutageRecordFresh,
+  lookupOblastGroup,
+  makeOutageAddressKey,
+  oblastFailureText,
+  parseDtekDateTimeToMs,
+} from '../src/services/oblastLookup';
 
 const q = { city: ' м. Бориспіль ', street: 'Київський Шлях', house: '9' };
 const json = (body: unknown, status = 200) =>
@@ -98,5 +107,76 @@ describe('lookupOblastGroup', () => {
       expect(oblastFailureText(r).length).toBeGreaterThan(10);
     }
     expect(oblastFailureText('cancelled')).toBe('');
+  });
+});
+
+describe('checkAddressOutage and outage helpers', () => {
+  it('sends region and outage mode and returns outage info', async () => {
+    const outage = {
+      active: true,
+      reason: 'Аварійні ремонтні роботи',
+      startDate: '15:08 19.12.2026',
+      endDate: '23:00 19.12.2026',
+      updatedAt: '20:35 19.12.2026',
+    };
+    const { opts, calls } = setup([
+      json({ id: 'f'.repeat(32) }),
+      json({ state: 'done', group: '20.1', outage }),
+    ]);
+    const res = await checkAddressOutage(
+      { region: 'kem', city: '', street: 'Хрещатик', house: '10' },
+      opts
+    );
+    expect(res).toEqual({ ok: true, group: '20.1', outage });
+    expect(JSON.parse(calls[0][1]!.body as string)).toEqual({
+      region: 'kem',
+      mode: 'outage',
+      city: 'м. Київ',
+      street: 'Хрещатик',
+      house: '10',
+    });
+  });
+
+  it('parses DTEK Kyiv-local date strings in both orders', () => {
+    const a = parseDtekDateTimeToMs('15:08 19.12.2026');
+    const b = parseDtekDateTimeToMs('19.12.2026 15:08');
+    expect(a).not.toBeNull();
+    expect(a).toBe(b);
+    // December in Europe/Kyiv is UTC+2 -> 13:08Z
+    expect(new Date(a!).toISOString()).toBe('2026-12-19T13:08:00.000Z');
+    expect(parseDtekDateTimeToMs('invalid')).toBeNull();
+    expect(parseDtekDateTimeToMs('15:08 31.02.2026')).toBeNull();
+  });
+
+  it('checks freshness for active/inactive records and invalidates on address change', () => {
+    const addr = { region: 'krem' as const, city: 'м. Бориспіль', street: 'Київський Шлях', house: '9' };
+    const checkedMs = Date.UTC(2026, 11, 19, 18, 41, 0); // 20:41 Kyiv
+    const endMs = Date.UTC(2026, 11, 19, 21, 0, 0); // 23:00 Kyiv
+
+    const activeRec = {
+      checkedAt: new Date(checkedMs).toISOString(),
+      addressKey: makeOutageAddressKey(addr),
+      outage: { active: true, reason: 'Аварійні ремонтні роботи', endDate: '23:00 19.12.2026' },
+    };
+    expect(isOutageRecordFresh(activeRec, addr, endMs + 29 * 60_000)).toBe(true);
+    expect(isOutageRecordFresh(activeRec, addr, endMs + 31 * 60_000)).toBe(false);
+    expect(isOutageRecordFresh(activeRec, { ...addr, house: '10' }, checkedMs + 1000)).toBe(false);
+
+    const okRec = {
+      checkedAt: new Date(checkedMs).toISOString(),
+      addressKey: makeOutageAddressKey(addr),
+      outage: { active: false },
+    };
+    expect(isOutageRecordFresh(okRec, addr, checkedMs + 29 * 60_000)).toBe(true);
+    expect(isOutageRecordFresh(okRec, addr, checkedMs + 31 * 60_000)).toBe(false);
+  });
+
+  it('formats outage moments and checks address eligibility', () => {
+    expect(formatOutageMoment('15:08 19.12.2026', '2026-12-19')).toBe('15:08');
+    expect(formatOutageMoment('23:00 20.12.2026', '2026-12-19')).toBe('23:00 20.12');
+    expect(formatOutageMoment('2026-12-19 20:35', '2026-12-19')).toBe('2026-12-19 20:35');
+    expect(canCheckAddressOutage({ region: 'kem', city: '', street: 'Хрещатик', house: '1' })).toBe(true);
+    expect(canCheckAddressOutage({ region: 'krem', city: '', street: 'Шевченка', house: '1' })).toBe(false);
+    expect(canCheckAddressOutage({ region: 'krem', city: 'м. Бровари', street: 'Шевченка', house: '1' })).toBe(true);
   });
 });
