@@ -381,11 +381,18 @@ body {
   justify-content: center;
 }
 
+.round-btn-on {
+  background: var(--status-on-bg);
+  border-color: var(--status-on-border);
+  color: var(--status-on);
+}
+
 .round-btn-off {
   color: var(--text-secondary);
 }
 
 .round-btn-warn {
+  background: var(--status-off-bg);
   color: var(--status-off);
   border-color: var(--status-off-border);
 }

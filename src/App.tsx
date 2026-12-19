@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, BellOff, ChevronDown, Sparkles } from 'lucide-react';
+import { Bell, BellOff, BellRing, ChevronDown, Sparkles } from 'lucide-react';
 import {
   GroupSchedule,
   SavedAddress,
@@ -32,7 +32,7 @@ const STORAGE_KEY_QUIET = 'svitlo_quiet_hours_v1';
 // v2: the old key stored 'dark' for everyone (it was the default); the new default follows the system
 const STORAGE_KEY_THEME = 'svitlo_theme_v2';
 const SUBS_REFRESH_KEY = 'svitlo_subs_refreshed_at';
-const CURRENT_BUILD_TIMESTAMP = '2026-12-19T16:39:02.449Z';
+const CURRENT_BUILD_TIMESTAMP = '2026-12-19T16:48:30.964Z';
 
 export const App: React.FC = () => {
   const [addresses, setAddresses] = useState<SavedAddress[]>(() => {
@@ -361,6 +361,13 @@ export const App: React.FC = () => {
   };
 
   const pushNeedsAttention = pushChecked && !pushEnabled && isPushDesired();
+  const bellStateClass = pushChecked
+    ? pushEnabled
+      ? ' round-btn-on'
+      : pushNeedsAttention
+      ? ' round-btn-warn'
+      : ' round-btn-off'
+    : '';
 
   return (
     <div className="app-shell">
@@ -391,7 +398,7 @@ export const App: React.FC = () => {
             </time>
             <button
               type="button"
-              className={`round-btn${pushChecked && !pushEnabled ? (pushNeedsAttention ? ' round-btn-warn' : ' round-btn-off') : ''}`}
+              className={`round-btn${bellStateClass}`}
               aria-label={
                 pushNeedsAttention
                   ? 'Сповіщення вимкнені — потрібна увага'
@@ -401,8 +408,12 @@ export const App: React.FC = () => {
               }
               onClick={() => setIsNotificationsModalOpen(true)}
             >
-              {pushChecked && !pushEnabled ? (
-                <BellOff size={20} aria-hidden="true" />
+              {pushChecked ? (
+                pushEnabled ? (
+                  <BellRing size={20} aria-hidden="true" />
+                ) : (
+                  <BellOff size={20} aria-hidden="true" />
+                )
               ) : (
                 <Bell size={20} aria-hidden="true" />
               )}
