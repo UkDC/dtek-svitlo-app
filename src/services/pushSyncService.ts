@@ -18,6 +18,20 @@ const DEVICE_ID_KEY = 'svitlo_device_subscriber_id';
 const DEVICE_TOKEN_KEY = 'svitlo_device_write_token';
 const INVITE_KEY = 'svitlo_invite_code';
 const LEGACY_GH_CONFIG_KEY = 'svitlo_gh_cloud_config_v1';
+const PUSH_DESIRED_KEY = 'svitlo_push_desired';
+const LAST_SYNCED_ENDPOINT_KEY = 'svitlo_last_synced_endpoint';
+
+/**
+ * Whether the user wants push notifications active on this device.
+ * Explicit '0' / '1' wins; legacy devices registered before this flag existed
+ * are inferred from having both an invite code and a device write token.
+ */
+export function isPushDesired(): boolean {
+  const flag = storageGet(PUSH_DESIRED_KEY);
+  if (flag === '0') return false;
+  if (flag === '1') return true;
+  return Boolean(storageGet(INVITE_KEY) && storageGet(DEVICE_TOKEN_KEY));
+}
 
 function storageGet(key: string): string | null {
   try {
@@ -184,6 +198,10 @@ export async function registerAndSubscribePush(): Promise<{
     }
   }
 
+  if (sub) {
+    storageSet(PUSH_DESIRED_KEY, '1');
+  }
+
   return {
     ok: true,
     subscription: sub,
@@ -276,6 +294,10 @@ export async function syncSubscriberState(
   } catch {
     // ignore
   }
+  storageSet(LAST_SYNCED_ENDPOINT_KEY, subJson.endpoint);
+  if (storageGet(PUSH_DESIRED_KEY) !== '0') {
+    storageSet(PUSH_DESIRED_KEY, '1');
+  }
   return { syncedBackend, syncedCloud: true };
 }
 
@@ -309,12 +331,75 @@ export async function hasPushSubscription(): Promise<boolean> {
   }
 }
 
+let inFlightEnsure: Promise<boolean> | null = null;
+
+/**
+ * Checks the live Web Push subscription when permission is granted:
+ * - if a subscription exists and its endpoint changed since last sync, re-syncs it to the cloud;
+ * - if iOS silently dropped the subscription while `isPushDesired()` is true, silently re-subscribes
+ *   and syncs the fresh endpoint to the cloud.
+ * Deduplicates concurrent calls from mount / visibilitychange / focus / pageshow.
+ */
+export function ensurePushSubscription(
+  addresses: SavedAddress[],
+  quietHours: QuietHoursSettings
+): Promise<boolean> {
+  if (inFlightEnsure) return inFlightEnsure;
+  const p = (async () => {
+    try {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') {
+        return false;
+      }
+      if (!('serviceWorker' in navigator)) return false;
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (!reg?.pushManager) return false;
+
+      const existing = await reg.pushManager.getSubscription();
+      if (existing) {
+        if (storageGet(PUSH_DESIRED_KEY) === null) {
+          storageSet(PUSH_DESIRED_KEY, '1');
+        }
+        if (
+          existing.endpoint &&
+          existing.endpoint !== storageGet(LAST_SYNCED_ENDPOINT_KEY) &&
+          loadInviteCode()
+        ) {
+          await syncSubscriberState(addresses, quietHours, existing);
+        }
+        return true;
+      }
+
+      if (!isPushDesired()) return false;
+
+      const publicKey = await fetchVapidPublicKey();
+      if (!publicKey) return false;
+
+      const fresh = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey) as unknown as BufferSource,
+      });
+      if (!fresh) return false;
+
+      await syncSubscriberState(addresses, quietHours, fresh);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      inFlightEnsure = null;
+    }
+  })();
+  inFlightEnsure = p;
+  return p;
+}
+
 /**
  * Turns notifications off for this device: removes the record from the private store (when the
  * device is registered there) and drops the local push subscription. The OS permission stays
  * granted, so enabling again later needs no new prompt.
  */
 export async function disablePush(): Promise<{ ok: boolean; cloudRemoved: boolean }> {
+  storageSet(PUSH_DESIRED_KEY, '0');
+  storageSet(LAST_SYNCED_ENDPOINT_KEY, null);
   const invite = loadInviteCode();
   const token = storageGet(DEVICE_TOKEN_KEY);
   let cloudRemoved = false;

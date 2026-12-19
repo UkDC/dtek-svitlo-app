@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, ChevronDown, Sparkles } from 'lucide-react';
+import { Bell, BellOff, ChevronDown, Sparkles } from 'lucide-react';
 import {
   GroupSchedule,
   SavedAddress,
@@ -13,7 +13,8 @@ import {
 } from './services/clientScheduleApi';
 import {
   QuietHoursSettings,
-  hasPushSubscription,
+  ensurePushSubscription,
+  isPushDesired,
   loadInviteCode,
   purgeLegacyGitHubToken,
   syncSubscriberState,
@@ -31,7 +32,7 @@ const STORAGE_KEY_QUIET = 'svitlo_quiet_hours_v1';
 // v2: the old key stored 'dark' for everyone (it was the default); the new default follows the system
 const STORAGE_KEY_THEME = 'svitlo_theme_v2';
 const SUBS_REFRESH_KEY = 'svitlo_subs_refreshed_at';
-const CURRENT_BUILD_TIMESTAMP = '2026-12-04T06:07:52.092Z';
+const CURRENT_BUILD_TIMESTAMP = '2026-12-19T16:39:02.449Z';
 
 export const App: React.FC = () => {
   const [addresses, setAddresses] = useState<SavedAddress[]>(() => {
@@ -76,6 +77,7 @@ export const App: React.FC = () => {
   // «On» means: the OS permission is granted AND this device holds a push subscription.
   // (Turning notifications off keeps the OS permission granted, so permission alone is not enough.)
   const [pushEnabled, setPushEnabled] = useState<boolean>(false);
+  const [pushChecked, setPushChecked] = useState<boolean>(false);
   const [themePref, setThemePref] = useState<ThemePreference>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_THEME);
@@ -103,30 +105,46 @@ export const App: React.FC = () => {
     }
   }, [themePref]);
 
-  // Reflect the real push state (permission + subscription) on mount
-  useEffect(() => {
-    let cancelled = false;
-    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-    hasPushSubscription()
-      .then((has) => {
-        if (!cancelled) setPushEnabled(has);
+  const addressesRef = useRef(addresses);
+  const quietHoursRef = useRef(quietHours);
+  addressesRef.current = addresses;
+  quietHoursRef.current = quietHours;
+
+  const checkPushState = useCallback(() => {
+    ensurePushSubscription(addressesRef.current, quietHoursRef.current)
+      .then((enabled) => {
+        setPushEnabled(enabled);
+        setPushChecked(true);
       })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
+      .catch(() => {
+        setPushChecked(true);
+      });
   }, []);
+
+  // Reflect and recover the real push state (permission + subscription) on mount
+  useEffect(() => {
+    checkPushState();
+  }, [checkPushState]);
+
+  // Re-check when the Service Worker reports a subscription change
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'PUSH_SUBSCRIPTION_CHANGED') {
+        checkPushState();
+      }
+    };
+    navigator.serviceWorker.addEventListener('message', onMessage);
+    return () => {
+      navigator.serviceWorker.removeEventListener('message', onMessage);
+    };
+  }, [checkPushState]);
 
   // Older builds kept a repo-write GitHub token on the phone; it is unused now, so drop it
   useEffect(() => {
     purgeLegacyGitHubToken();
     loadInviteCode(); // also picks up a #invite=… link
   }, []);
-
-  const addressesRef = useRef(addresses);
-  const quietHoursRef = useRef(quietHours);
-  addressesRef.current = addresses;
-  quietHoursRef.current = quietHours;
 
   // Persist addresses
   useEffect(() => {
@@ -182,6 +200,7 @@ export const App: React.FC = () => {
     const handleResume = () => {
       setKyivClock(getKyivTimeContext());
       refreshSchedules(true);
+      checkPushState();
 
       // Keep the server-side subscription fresh (it is purged after 30 days without updates);
       // at most once per 12 h, so a long-lived PWA that is never cold-started is not dropped.
@@ -228,7 +247,7 @@ export const App: React.FC = () => {
       window.removeEventListener('pageshow', handleResume);
       window.removeEventListener('focus', handleResume);
     };
-  }, [refreshSchedules]);
+  }, [refreshSchedules, checkPushState]);
 
   // Initial load + 10-minute background polling
   useEffect(() => {
@@ -341,6 +360,8 @@ export const App: React.FC = () => {
     setIsAddressModalOpen(true);
   };
 
+  const pushNeedsAttention = pushChecked && !pushEnabled && isPushDesired();
+
   return (
     <div className="app-shell">
       <PullToRefresh
@@ -370,11 +391,22 @@ export const App: React.FC = () => {
             </time>
             <button
               type="button"
-              className="round-btn"
-              aria-label="Сповіщення"
+              className={`round-btn${pushChecked && !pushEnabled ? (pushNeedsAttention ? ' round-btn-warn' : ' round-btn-off') : ''}`}
+              aria-label={
+                pushNeedsAttention
+                  ? 'Сповіщення вимкнені — потрібна увага'
+                  : pushChecked && !pushEnabled
+                  ? 'Сповіщення вимкнені'
+                  : 'Сповіщення'
+              }
               onClick={() => setIsNotificationsModalOpen(true)}
             >
-              <Bell size={20} aria-hidden="true" />
+              {pushChecked && !pushEnabled ? (
+                <BellOff size={20} aria-hidden="true" />
+              ) : (
+                <Bell size={20} aria-hidden="true" />
+              )}
+              {pushNeedsAttention && <span className="round-btn-dot" aria-hidden="true" />}
             </button>
           </div>
         </header>

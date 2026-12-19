@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import webpush from 'web-push';
@@ -325,7 +326,8 @@ export async function sendPushPayload(
         url: payload.url || './',
         icon: payload.icon,
         timestamp: Date.now(),
-      })
+      }),
+      { urgency: 'high' }
     );
     return true;
   } catch (err: any) {
@@ -356,6 +358,11 @@ export function buildChangeDedupeHash(changes: ScheduleChange[]): string {
         `${c.dayLabel}:${c.next.dateKey}:${c.prev.status}:${c.prev.slots.join('')}->${c.next.status}:${c.next.slots.join('')}`
     )
     .join('|');
+}
+
+export function buildChangeNotificationTag(addressId: string, changeHash: string): string {
+  const digest = createHash('sha256').update(changeHash).digest('hex').slice(0, 12);
+  return `change-${addressId}-${digest}`;
 }
 
 export function diffGroupSnapshot(
@@ -529,7 +536,7 @@ export async function runScheduleAndNotificationCheck(options?: {
           const sent = await sendPushPayload(sub.subscription, {
             title: changeTitle,
             body: changeBody,
-            tag: `change-${addr.id}`,
+            tag: buildChangeNotificationTag(addr.id, changeHash),
             addressId: addr.id,
             icon: './icon-change.svg',
           });

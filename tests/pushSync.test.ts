@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   disablePush,
+  ensurePushSubscription,
   getDeviceSubscriberId,
+  isPushDesired,
   purgeLegacyGitHubToken,
   saveInviteCode,
   syncSubscriberState,
@@ -175,6 +177,163 @@ describe('disabled push stays disabled', () => {
     calls.length = 0;
     const r = await syncSubscriberState(addresses, quiet);
     expect(r.syncedCloud).toBe(false);
+    expect(subsCalls()).toHaveLength(0);
+  });
+});
+
+describe('isPushDesired and ensurePushSubscription', () => {
+  const validPublicKey = Buffer.alloc(65, 1).toString('base64url');
+
+  function makeSub(endpoint: string) {
+    return {
+      endpoint,
+      toJSON: () => ({
+        endpoint,
+        keys: { p256dh: 'B'.repeat(87), auth: 'a'.repeat(22) },
+      }),
+      unsubscribe: vi.fn(async () => true),
+    };
+  }
+
+  function stubBrowser(opts: {
+    permission: string;
+    existing: ReturnType<typeof makeSub> | null;
+    fresh?: ReturnType<typeof makeSub>;
+  }) {
+    const subscribe = vi.fn(async () => opts.fresh ?? makeSub('https://web.push.apple.com/fresh'));
+    vi.stubGlobal('Notification', { permission: opts.permission });
+    vi.stubGlobal('window', {
+      location: { hash: '', pathname: '/', search: '' },
+      history: { replaceState: () => {} },
+      atob: (s: string) => Buffer.from(s, 'base64').toString('binary'),
+    });
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        getRegistration: async () => ({
+          pushManager: {
+            getSubscription: async () => opts.existing,
+            subscribe,
+          },
+        }),
+      },
+    });
+    return { subscribe };
+  }
+
+  function stubVapidAndSubs() {
+    stubFetch((url) => {
+      if (url.includes('vapid-public.json')) {
+        return new Response(JSON.stringify({ publicKey: validPublicKey }), { status: 200 });
+      }
+      if (url.endsWith('/subscribe') && url.startsWith('https://')) {
+        return new Response(JSON.stringify({ ok: true, token: 't'.repeat(32) }), { status: 200 });
+      }
+      return new Response('{}', { status: 404 });
+    });
+  }
+
+  it('fresh device does not auto-subscribe when getSubscription() returns null', async () => {
+    const { subscribe } = stubBrowser({ permission: 'granted', existing: null });
+    stubVapidAndSubs();
+    expect(isPushDesired()).toBe(false);
+    expect(await ensurePushSubscription(addresses, quiet)).toBe(false);
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(subsCalls()).toHaveLength(0);
+  });
+
+  it('legacy device (invite + write token, no flag) auto-resubscribes and syncs', async () => {
+    saveInviteCode('AAAA-BBBB-CCCC-DDDD');
+    store.set('svitlo_device_write_token', 'tok');
+    const fresh = makeSub('https://web.push.apple.com/recovered-legacy');
+    const { subscribe } = stubBrowser({ permission: 'granted', existing: null, fresh });
+    stubVapidAndSubs();
+
+    expect(isPushDesired()).toBe(true);
+    expect(await ensurePushSubscription(addresses, quiet)).toBe(true);
+    expect(subscribe).toHaveBeenCalledTimes(1);
+    expect(subsCalls()).toHaveLength(1);
+    expect(JSON.parse(subsCalls()[0].init.body).subscription.endpoint).toBe(
+      'https://web.push.apple.com/recovered-legacy'
+    );
+    expect(store.get('svitlo_last_synced_endpoint')).toBe(
+      'https://web.push.apple.com/recovered-legacy'
+    );
+  });
+
+  it('explicitly opted-in device auto-resubscribes and syncs', async () => {
+    saveInviteCode('AAAA-BBBB-CCCC-DDDD');
+    store.set('svitlo_push_desired', '1');
+    const fresh = makeSub('https://web.push.apple.com/recovered-explicit');
+    const { subscribe } = stubBrowser({ permission: 'granted', existing: null, fresh });
+    stubVapidAndSubs();
+
+    expect(isPushDesired()).toBe(true);
+    expect(await ensurePushSubscription(addresses, quiet)).toBe(true);
+    expect(subscribe).toHaveBeenCalledTimes(1);
+    expect(subsCalls()).toHaveLength(1);
+    expect(JSON.parse(subsCalls()[0].init.body).subscription.endpoint).toBe(
+      'https://web.push.apple.com/recovered-explicit'
+    );
+  });
+
+  it.each([
+    ['cloud removed', () => new Response('{"ok":true}', { status: 200 })],
+    ['cloud unreachable', () => { throw new Error('offline'); }],
+  ])('stays disabled after disablePush (%s) even when permission is granted', async (_label, handler) => {
+    saveInviteCode('AAAA-BBBB-CCCC-DDDD');
+    store.set('svitlo_device_write_token', 'tok');
+    store.set('svitlo_push_desired', '1');
+    let live: ReturnType<typeof makeSub> | null = makeSub('https://web.push.apple.com/live');
+    live.unsubscribe = vi.fn(async () => {
+      live = null;
+      return true;
+    });
+    const subscribe = vi.fn(async () => makeSub('https://web.push.apple.com/nope'));
+    vi.stubGlobal('Notification', { permission: 'granted' });
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        getRegistration: async () => ({
+          pushManager: { getSubscription: async () => live, subscribe },
+        }),
+      },
+    });
+    vi.stubGlobal('fetch', async (url: string, init: any) => {
+      calls.push({ url: String(url), init });
+      return handler();
+    });
+
+    await disablePush();
+    calls.length = 0;
+    expect(isPushDesired()).toBe(false);
+    expect(await ensurePushSubscription(addresses, quiet)).toBe(false);
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(subsCalls()).toHaveLength(0);
+  });
+
+  it('re-syncs live subscription immediately when endpoint changed', async () => {
+    saveInviteCode('AAAA-BBBB-CCCC-DDDD');
+    store.set('svitlo_last_synced_endpoint', 'https://web.push.apple.com/old');
+    const existing = makeSub('https://web.push.apple.com/new');
+    const { subscribe } = stubBrowser({ permission: 'granted', existing });
+    stubVapidAndSubs();
+
+    expect(await ensurePushSubscription(addresses, quiet)).toBe(true);
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(subsCalls()).toHaveLength(1);
+    expect(JSON.parse(subsCalls()[0].init.body).subscription.endpoint).toBe(
+      'https://web.push.apple.com/new'
+    );
+    expect(store.get('svitlo_last_synced_endpoint')).toBe('https://web.push.apple.com/new');
+  });
+
+  it('returns false when Notification.permission is not granted', async () => {
+    saveInviteCode('AAAA-BBBB-CCCC-DDDD');
+    store.set('svitlo_push_desired', '1');
+    const { subscribe } = stubBrowser({ permission: 'default', existing: null });
+    stubVapidAndSubs();
+
+    expect(await ensurePushSubscription(addresses, quiet)).toBe(false);
+    expect(subscribe).not.toHaveBeenCalled();
     expect(subsCalls()).toHaveLength(0);
   });
 });

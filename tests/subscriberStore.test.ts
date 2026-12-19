@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import webpush from 'web-push';
 import {
+  buildChangeNotificationTag,
   loadSubscribers,
   removeSubscriberByEndpoint,
+  sendPushPayload,
 } from '../server/services/notificationScheduler';
 
 afterEach(() => {
@@ -83,5 +86,43 @@ describe('server subscriber store', () => {
     });
     await removeSubscriberByEndpoint('https://web.push.apple.com/dead');
     expect(JSON.parse(bodies[0])).toEqual({ endpoint: 'https://web.push.apple.com/dead' });
+  });
+});
+
+describe('push notification tag and urgency', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('buildChangeNotificationTag is deterministic and unique per change hash', () => {
+    const t1 = buildChangeNotificationTag('addr_1', 'hash-a');
+    const t1Again = buildChangeNotificationTag('addr_1', 'hash-a');
+    const t2 = buildChangeNotificationTag('addr_1', 'hash-b');
+
+    expect(t1).toMatch(/^change-addr_1-[0-9a-f]{12}$/);
+    expect(t1Again).toBe(t1);
+    expect(t2).toMatch(/^change-addr_1-[0-9a-f]{12}$/);
+    expect(t2).not.toBe(t1);
+  });
+
+  it('sendPushPayload sends notifications with urgency: high', async () => {
+    vi.stubEnv('VAPID_PUBLIC_KEY', 'B'.repeat(87));
+    vi.stubEnv('VAPID_PRIVATE_KEY', 'P'.repeat(43));
+    vi.spyOn(webpush, 'setVapidDetails').mockImplementation(() => {});
+    const sendSpy = vi
+      .spyOn(webpush, 'sendNotification')
+      .mockResolvedValue({ statusCode: 201, body: '', headers: {} } as any);
+
+    const ok = await sendPushPayload(
+      {
+        endpoint: 'https://web.push.apple.com/test',
+        keys: { p256dh: 'B'.repeat(87), auth: 'a'.repeat(22) },
+      },
+      { title: 'Test', body: 'Body', tag: 'change-addr_1-0123456789ab' }
+    );
+
+    expect(ok).toBe(true);
+    expect(sendSpy).toHaveBeenCalledTimes(1);
+    expect(sendSpy.mock.calls[0][2]).toEqual({ urgency: 'high' });
   });
 });

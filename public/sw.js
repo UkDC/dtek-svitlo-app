@@ -1,4 +1,4 @@
-const CACHE_NAME = 'svitlo-pwa-v18-7-27';
+const CACHE_NAME = 'svitlo-pwa-v18-7-28';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -84,6 +84,50 @@ self.addEventListener('push', (event) => {
   };
 
   event.waitUntil(self.registration.showNotification(data.title, options));
+});
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = self.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        if (!event.newSubscription) {
+          let appServerKey = event.oldSubscription?.options?.applicationServerKey || null;
+          if (!appServerKey) {
+            const res = await fetch('./state/vapid-public.json', { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              if (data?.publicKey) {
+                appServerKey = urlBase64ToUint8Array(data.publicKey);
+              }
+            }
+          }
+          if (appServerKey) {
+            await self.registration.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: appServerKey,
+            });
+          }
+        }
+        const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        for (const client of clients) {
+          client.postMessage({ type: 'PUSH_SUBSCRIPTION_CHANGED' });
+        }
+      } catch {
+        // Never reject unhandled inside SW lifecycle handler
+      }
+    })()
+  );
 });
 
 self.addEventListener('notificationclick', (event) => {
