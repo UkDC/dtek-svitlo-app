@@ -8684,12 +8684,12 @@
         ],
         "totalOnHours": 13,
         "totalOffHours": 11,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
           "on",
           "on",
@@ -8703,6 +8703,23 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -8716,46 +8733,69 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on"
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 360,
             "start": "00:00",
-            "end": "24:00",
-            "durationHours": 24,
+            "end": "06:00",
+            "durationHours": 6,
             "status": "on"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 450,
+            "start": "06:00",
+            "end": "07:30",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 450,
+            "endMinutes": 630,
+            "start": "07:30",
+            "end": "10:30",
+            "durationHours": 3,
+            "status": "on"
+          },
+          {
+            "startMinutes": 630,
+            "endMinutes": 870,
+            "start": "10:30",
+            "end": "14:30",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 870,
+            "endMinutes": 1260,
+            "start": "14:30",
+            "end": "21:00",
+            "durationHours": 6.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1260,
+            "endMinutes": 1440,
+            "start": "21:00",
+            "end": "24:00",
+            "durationHours": 3,
+            "status": "off"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "1.2": {
       "groupKey": "GPV1.2",
@@ -8843,13 +8883,21 @@
         ],
         "totalOnHours": 19,
         "totalOffHours": 5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -8863,6 +8911,16 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -8874,47 +8932,61 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on"
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "24:00",
-            "durationHours": 24,
+            "end": "04:00",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 240,
+            "endMinutes": 630,
+            "start": "04:00",
+            "end": "10:30",
+            "durationHours": 6.5,
             "status": "on"
+          },
+          {
+            "startMinutes": 630,
+            "endMinutes": 930,
+            "start": "10:30",
+            "end": "15:30",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 930,
+            "endMinutes": 1260,
+            "start": "15:30",
+            "end": "21:00",
+            "durationHours": 5.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1260,
+            "endMinutes": 1440,
+            "start": "21:00",
+            "end": "24:00",
+            "durationHours": 3,
+            "status": "off"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "2.1": {
       "groupKey": "GPV2.1",
@@ -9002,13 +9074,21 @@
         ],
         "totalOnHours": 17.5,
         "totalOffHours": 6.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9024,27 +9104,19 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9061,19 +9133,43 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 240,
             "start": "00:00",
+            "end": "04:00",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 240,
+            "endMinutes": 690,
+            "start": "04:00",
+            "end": "11:30",
+            "durationHours": 7.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 690,
+            "endMinutes": 1080,
+            "start": "11:30",
+            "end": "18:00",
+            "durationHours": 6.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1080,
+            "endMinutes": 1440,
+            "start": "18:00",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 6,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "2.2": {
       "groupKey": "GPV2.2",
@@ -9161,13 +9257,21 @@
         ],
         "totalOnHours": 20,
         "totalOffHours": 4,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9183,6 +9287,19 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9191,48 +9308,59 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on"
+          "off",
+          "off",
+          "off",
+          "off"
         ],
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 240,
             "start": "00:00",
-            "end": "24:00",
-            "durationHours": 24,
+            "end": "04:00",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 240,
+            "endMinutes": 690,
+            "start": "04:00",
+            "end": "11:30",
+            "durationHours": 7.5,
             "status": "on"
+          },
+          {
+            "startMinutes": 690,
+            "endMinutes": 1080,
+            "start": "11:30",
+            "end": "18:00",
+            "durationHours": 6.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1080,
+            "endMinutes": 1320,
+            "start": "18:00",
+            "end": "22:00",
+            "durationHours": 4,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1320,
+            "endMinutes": 1440,
+            "start": "22:00",
+            "end": "24:00",
+            "durationHours": 2,
+            "status": "off"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 11.5,
+        "totalOffHours": 12.5,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "3.1": {
       "groupKey": "GPV3.1",
@@ -9328,12 +9456,12 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
           "on",
           "on",
@@ -9342,6 +9470,14 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9355,24 +9491,16 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9387,19 +9515,51 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 210,
             "start": "00:00",
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 450,
+            "start": "03:30",
+            "end": "07:30",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 450,
+            "endMinutes": 840,
+            "start": "07:30",
+            "end": "14:00",
+            "durationHours": 6.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 840,
+            "endMinutes": 1140,
+            "start": "14:00",
+            "end": "19:00",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1140,
+            "endMinutes": 1440,
+            "start": "19:00",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 5,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 15,
+        "totalOffHours": 9,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "3.2": {
       "groupKey": "GPV3.2",
@@ -9503,12 +9663,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
           "on",
           "on",
@@ -9517,6 +9677,16 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9528,26 +9698,16 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9562,19 +9722,51 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 210,
             "start": "00:00",
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 510,
+            "endMinutes": 840,
+            "start": "08:30",
+            "end": "14:00",
+            "durationHours": 5.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 840,
+            "endMinutes": 1140,
+            "start": "14:00",
+            "end": "19:00",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1140,
+            "endMinutes": 1440,
+            "start": "19:00",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 5,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "4.1": {
       "groupKey": "GPV4.1",
@@ -9678,12 +9870,12 @@
         ],
         "totalOnHours": 14.5,
         "totalOffHours": 9.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
           "on",
           "on",
@@ -9692,6 +9884,16 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9705,26 +9907,16 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9737,19 +9929,51 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 210,
             "start": "00:00",
+            "end": "03:30",
+            "durationHours": 3.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 210,
+            "endMinutes": 510,
+            "start": "03:30",
+            "end": "08:30",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 510,
+            "endMinutes": 900,
+            "start": "08:30",
+            "end": "15:00",
+            "durationHours": 6.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 900,
+            "endMinutes": 1200,
+            "start": "15:00",
+            "end": "20:00",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1200,
+            "endMinutes": 1440,
+            "start": "20:00",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 4,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "4.2": {
       "groupKey": "GPV4.2",
@@ -9853,12 +10077,12 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
           "on",
           "on",
@@ -9872,6 +10096,16 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9882,27 +10116,17 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -9912,19 +10136,51 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 360,
             "start": "00:00",
+            "end": "06:00",
+            "durationHours": 6,
+            "status": "on"
+          },
+          {
+            "startMinutes": 360,
+            "endMinutes": 660,
+            "start": "06:00",
+            "end": "11:00",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 660,
+            "endMinutes": 960,
+            "start": "11:00",
+            "end": "16:00",
+            "durationHours": 5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 960,
+            "endMinutes": 1290,
+            "start": "16:00",
+            "end": "21:30",
+            "durationHours": 5.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1290,
+            "endMinutes": 1440,
+            "start": "21:30",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 2.5,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "5.1": {
       "groupKey": "GPV5.1",
@@ -10020,13 +10276,14 @@
         ],
         "totalOnHours": 15,
         "totalOffHours": 9,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -10042,6 +10299,14 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10055,23 +10320,14 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on"
@@ -10079,19 +10335,59 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 30,
             "start": "00:00",
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 480,
+            "start": "00:30",
+            "end": "08:00",
+            "durationHours": 7.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 480,
+            "endMinutes": 720,
+            "start": "08:00",
+            "end": "12:00",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 720,
+            "endMinutes": 1110,
+            "start": "12:00",
+            "end": "18:30",
+            "durationHours": 6.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1110,
+            "endMinutes": 1350,
+            "start": "18:30",
+            "end": "22:30",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1350,
+            "endMinutes": 1440,
+            "start": "22:30",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 1.5,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "5.2": {
       "groupKey": "GPV5.2",
@@ -10187,13 +10483,14 @@
         ],
         "totalOnHours": 17.5,
         "totalOffHours": 6.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -10209,6 +10506,19 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10217,27 +10527,13 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10246,19 +10542,59 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 30,
             "start": "00:00",
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 480,
+            "start": "00:30",
+            "end": "08:00",
+            "durationHours": 7.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 480,
+            "endMinutes": 870,
+            "start": "08:00",
+            "end": "14:30",
+            "durationHours": 6.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 870,
+            "endMinutes": 1110,
+            "start": "14:30",
+            "end": "18:30",
+            "durationHours": 4,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1110,
+            "endMinutes": 1320,
+            "start": "18:30",
+            "end": "22:00",
+            "durationHours": 3.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1320,
+            "endMinutes": 1440,
+            "start": "22:00",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 2,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 13.5,
+        "totalOffHours": 10.5,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "6.1": {
       "groupKey": "GPV6.1",
@@ -10362,12 +10698,12 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
           "on",
           "on",
@@ -10383,6 +10719,16 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10394,24 +10740,14 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10421,19 +10757,51 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 420,
             "start": "00:00",
+            "end": "07:00",
+            "durationHours": 7,
+            "status": "on"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 720,
+            "start": "07:00",
+            "end": "12:00",
+            "durationHours": 5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 720,
+            "endMinutes": 1050,
+            "start": "12:00",
+            "end": "17:30",
+            "durationHours": 5.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1050,
+            "endMinutes": 1290,
+            "start": "17:30",
+            "end": "21:30",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1290,
+            "endMinutes": 1440,
+            "start": "21:30",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 2.5,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 15,
+        "totalOffHours": 9,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     },
     "6.2": {
       "groupKey": "GPV6.2",
@@ -10537,13 +10905,14 @@
         ],
         "totalOnHours": 12.5,
         "totalOffHours": 11.5,
-        "updatedAt": "23.12.2026 09:24"
+        "updatedAt": "23.12.2026 21:17"
       },
       "tomorrow": {
         "dateKey": "2026-12-24",
-        "timestamp": 0,
-        "status": "WaitingForSchedule",
+        "timestamp": 1798063200,
+        "status": "ScheduleApplies",
         "slots": [
+          "off",
           "on",
           "on",
           "on",
@@ -10557,6 +10926,14 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10570,24 +10947,15 @@
           "on",
           "on",
           "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
           "on",
           "on",
@@ -10596,19 +10964,59 @@
         "intervals": [
           {
             "startMinutes": 0,
-            "endMinutes": 1440,
+            "endMinutes": 30,
             "start": "00:00",
+            "end": "00:30",
+            "durationHours": 0.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 30,
+            "endMinutes": 420,
+            "start": "00:30",
+            "end": "07:00",
+            "durationHours": 6.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 420,
+            "endMinutes": 660,
+            "start": "07:00",
+            "end": "11:00",
+            "durationHours": 4,
+            "status": "off"
+          },
+          {
+            "startMinutes": 660,
+            "endMinutes": 1050,
+            "start": "11:00",
+            "end": "17:30",
+            "durationHours": 6.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 1050,
+            "endMinutes": 1320,
+            "start": "17:30",
+            "end": "22:00",
+            "durationHours": 4.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 1320,
+            "endMinutes": 1440,
+            "start": "22:00",
             "end": "24:00",
-            "durationHours": 24,
+            "durationHours": 2,
             "status": "on"
           }
         ],
-        "totalOnHours": 24,
-        "totalOffHours": 0,
-        "updatedAt": "23.12.2026 09:24"
+        "totalOnHours": 15,
+        "totalOffHours": 9,
+        "updatedAt": "23.12.2026 21:17"
       },
       "source": "ДТЭК Киевская обл. (MrKaktuz)",
-      "updatedAt": "23.12.2026 09:24"
+      "updatedAt": "23.12.2026 21:17"
     }
   },
   "kemGroups": [
@@ -10687,6 +11095,6 @@
     "6.1",
     "6.2"
   ],
-  "fetchedAt": "2026-12-23T07:40:48.350Z",
+  "fetchedAt": "2026-12-23T19:25:51.990Z",
   "sourceLabel": "YASNO API v2 + MrKaktuz Область"
 }
