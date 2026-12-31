@@ -30,9 +30,10 @@
 1. `./api/schedules` — есть только в локальной разработке (`DEV`/`localhost`, Express `server/index.ts`); в продакшене на Pages не запрашивается.
 2. **Прямой канал Киева (YASNO API v2):** Worker `svitlo-address` (`/kyiv-schedules`, Edge-кэш 60 с) — канонический основной источник для Киева (`kem`, без привязки к циклу `push-check`).
 3. **Снимок сервера** `state/combined-schedules.json` из `main` через `raw.githubusercontent.com/UkDC/dtek-svitlo-app/main/...` — свежий (бот коммитит каждые ~5 мин при изменениях). Содержит данные YASNO (Киев, включая `EmergencyShutdowns` и `tomorrow`) и прямой `dtek-krem.com.ua` (область, включая баннер `emergencyNote`).
-4. **Живое резервное зеркало** `mrkaktuz/outages-data` (`raw.githubusercontent.com/.../data/dtek-krem.json`, CORS `*`):
-   - для области (`krem`) запрашивается параллельно со снимком и заменяет `main` только если содержит строго более свежую ревизию `fact.update` (либо если `main` недоступен), сохраняя `emergencyNote` и `tomorrow`;
-   - для Киева (`dtek-kem.json`) запрашивается **лениво** — только если упал `/kyiv-schedules` и в `main` нет свежего снимка YASNO (экономит ~395 КБ на каждом обновлении).
+4. **Живые резервные зеркала** (CORS `*`):
+   - `mrkaktuz/outages-data` (`raw.githubusercontent.com/.../data/dtek-krem.json`): для области (`krem`) запрашивается параллельно со снимком и заменяет `main` только если содержит строго более свежую ревизию `fact.update` (либо если `main` недоступен), сохраняя `emergencyNote` и `tomorrow`;
+   - `Baskerville42/outage-data-ua` (`raw.githubusercontent.com/.../data/kyiv-region.json`): для области (`krem`) запрашивается **лениво** — только если ни снимок `main`, ни `mrkaktuz` не дали активного графика на сегодня (например, при одновременной блокировке прямого ДТЭК и `mrkaktuz`, H26);
+   - для Киева (`dtek-kem.json`) `mrkaktuz` запрашивается **лениво** — только если упал `/kyiv-schedules` и в `main` нет свежего снимка YASNO (экономит ~395 КБ на каждом обновлении).
 5. Копия снимка на Pages (`./state/combined-schedules.json`) — **заморожена на момент деплоя**; читается только если `main` недоступен, её флаг экстренности на живые данные не переносится (H16).
 6. Кэш в `localStorage` (`svitlo_cached_schedules_v1`) + перенос через полночь (`rolloverBundle`). При полном отказе сети возвращается с `fromCache: true`, что отражается в кнопке `.updated-line`.
 
@@ -44,7 +45,7 @@ svitlo-trigger (Cloudflare cron */5) ──workflow_dispatch──► push-check
    npm run push:check → server/cli-push-check.ts → notificationScheduler.runScheduleAndNotificationCheck()
      1. multiSourceClient:
         - Киев (kem): YASNO API v2 primary → mrkaktuz/outages-data (dtek-kem.json) fallback
-        - Область (krem): прямой dtek-krem.com.ua через curl (DisconSchedule.fact + .m-attention__text) primary → mrkaktuz/outages-data (dtek-krem.json) fallback
+        - Область (krem): прямой dtek-krem.com.ua через curl (DisconSchedule.fact + .m-attention__text) primary → mrkaktuz/outages-data (dtek-krem.json) fallback 1 → Baskerville42/outage-data-ua (kyiv-region.json) fallback 2
         - stabilizeRegionSchedules (не затирает регион пустым {} и не откатывает ScheduleApplies→WaitingForSchedule)
         → state/ и public/state/combined-schedules.json (не перезаписывается, если отличается только fetchedAt)
      2. подписчики: GET svitlo-subs /internal/subscribers (SUBS_SECRET); упал → workflow красный

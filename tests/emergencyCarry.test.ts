@@ -97,7 +97,7 @@ describe('fetchAllSchedules: Variant B sources and stale Pages protection', () =
     expect(r.kem['13.1'].today.status).toBe('ScheduleApplies');
   });
 
-  it('worker /kyiv-schedules is primary and skips lazy dtek-kem.json fetch and Baskerville42', async () => {
+  it('worker /kyiv-schedules is primary and skips lazy dtek-kem.json and Baskerville42 kyiv fetch', async () => {
     const urls: string[] = [];
     vi.stubGlobal(
       'fetch',
@@ -118,7 +118,7 @@ describe('fetchAllSchedules: Variant B sources and stale Pages protection', () =
     const r = await fetchAllSchedules(true);
     expect(r.kem['13.1'].today.status).toBe('EmergencyShutdowns');
     expect(r.kem['13.1'].source).toBe('YASNO API v2');
-    expect(urls.some((u) => u.includes('Baskerville42'))).toBe(false);
+    expect(urls.some((u) => u.includes('kyiv.json'))).toBe(false);
     expect(urls.some((u) => u.includes('dtek-kem.json'))).toBe(false);
   });
 
@@ -193,6 +193,51 @@ describe('fetchAllSchedules: Variant B sources and stale Pages protection', () =
     expect(newerMrk.krem['1.1'].source).toContain('MrKaktuz');
     expect(newerMrk.krem['1.1'].today.totalOffHours).toBe(2);
     expect(newerMrk.krem['1.1'].emergencyNote).toBe('Стабілізаційні відключення');
+  });
+
+  it('krem lazily falls back to Baskerville42 outage-data-ua when mainSnap is WaitingForSchedule and MrKaktuz is blocked', async () => {
+    const waitingKrem: GroupSchedule = {
+      groupKey: 'GPV2.1',
+      displayGroup: '2.1',
+      region: 'krem',
+      today: parseDtekFactDay(undefined, 0, TODAY),
+      tomorrow: parseDtekFactDay(undefined, 0, TOMORROW),
+      source: 'ДТЭК Киевская обл. (MrKaktuz)',
+      updatedAt: '09.11.2026 10:02',
+    };
+    const snap = { ...bundle('ScheduleApplies'), krem: { '2.1': waitingKrem }, kremGroups: ['2.1'] };
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('raw.githubusercontent.com/UkDC')) return json(snap);
+        if (url.includes('mrkaktuz/outages-data') && url.includes('dtek-krem.json')) {
+          return json({
+            updatedAt: '2026-11-10T10:00:00+02:00',
+            status: { ok: false, code: 'waf_blocked' },
+            raw: { fact: { update: '09.11.2026 10:02', data: {} } },
+          });
+        }
+        if (url.includes('Baskerville42/outage-data-ua') && url.includes('kyiv-region.json')) {
+          return json({
+            lastUpdated: '2026-11-10T11:01:00Z',
+            attention: { text: 'Відновлено планові графіки. Резервні дані.' },
+            lastUpdateStatus: { ok: true, code: 200 },
+            fact: {
+              update: null,
+              today: TODAY_TS,
+              data: { [String(TODAY_TS)]: { 'GPV2.1': { '4': 'no', '5': 'no' } } },
+            },
+          });
+        }
+        return missing;
+      })
+    );
+    const r = await fetchAllSchedules(true);
+    expect(r.krem['2.1'].source).toContain('Outage-Data-UA');
+    expect(r.krem['2.1'].today.status).toBe('ScheduleApplies');
+    expect(r.krem['2.1'].today.totalOffHours).toBe(2);
+    expect(r.krem['2.1'].updatedAt).toBe('10.11.2026 13:01');
   });
 
   it('broken json response does not crash fetchAllSchedules and falls back to cache with fromCache', async () => {

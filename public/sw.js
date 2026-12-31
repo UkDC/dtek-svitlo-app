@@ -1,4 +1,4 @@
-const CACHE_NAME = 'svitlo-pwa-v18-7-31';
+const CACHE_NAME = 'svitlo-pwa-v18-7-32';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

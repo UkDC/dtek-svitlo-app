@@ -22,6 +22,8 @@ export const MRKAKTUZ_KREM_URL =
   'https://raw.githubusercontent.com/mrkaktuz/outages-data/data/dtek-krem.json';
 export const MRKAKTUZ_KEM_URL =
   'https://raw.githubusercontent.com/mrkaktuz/outages-data/data/dtek-kem.json';
+export const OUTAGE_DATA_UA_KREM_URL =
+  'https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv-region.json';
 
 /**
  * The bot refreshes `state/combined-schedules.json` on `main` every few minutes, but the copy that ships
@@ -429,6 +431,61 @@ export async function fetchAllSchedules(
       }
       if (usedMrk) {
         sourceParts.push('ДТЭК Область (MrKaktuz)');
+      }
+    }
+  }
+
+  // Oblast lazy fallback: Baskerville42/outage-data-ua when neither main snapshot nor MrKaktuz
+  // provided an active today schedule (e.g. both direct DTEK KREM and MrKaktuz are WAF-blocked).
+  const hasActiveKremToday = Object.values(krem).some(
+    (g) => g.today.status === 'ScheduleApplies' || g.today.status === 'EmergencyShutdowns'
+  );
+  if (!hasActiveKremToday) {
+    const odKremJson = await fetchJsonSafe<OutageDataUaJson>(
+      `${OUTAGE_DATA_UA_KREM_URL}${cacheBust}`,
+      fetchOpts
+    );
+    if (odKremJson && isOutageMirrorHealthy(odKremJson)) {
+      const parsedOd = parseOutageDataUaBundle(
+        odKremJson,
+        'krem',
+        'ДТЭК Киевская обл. (Outage-Data-UA)'
+      );
+      if (Object.keys(parsedOd).length > 0) {
+        let usedOd = false;
+        for (const [grp, sched] of Object.entries(parsedOd)) {
+          const existing = krem[grp];
+          if (!existing || !snapshotIsFresh) {
+            krem[grp] = sched;
+            usedOd = true;
+            continue;
+          }
+          const waitingToApplies =
+            existing.today.status === 'WaitingForSchedule' &&
+            sched.today.status === 'ScheduleApplies';
+          const odMs = parseUpdatedAtToMs(sched.updatedAt);
+          const exMs = parseUpdatedAtToMs(existing.updatedAt);
+          const isStrictlyNewer = odMs !== null && (exMs === null || odMs > exMs);
+          if (waitingToApplies || isStrictlyNewer) {
+            const merged: GroupSchedule = {
+              ...sched,
+              ...(existing.emergencyNote && !sched.emergencyNote
+                ? { emergencyNote: existing.emergencyNote }
+                : {}),
+            };
+            if (
+              existing.tomorrow.status === 'ScheduleApplies' &&
+              merged.tomorrow.status === 'WaitingForSchedule'
+            ) {
+              merged.tomorrow = existing.tomorrow;
+            }
+            krem[grp] = merged;
+            usedOd = true;
+          }
+        }
+        if (usedOd) {
+          sourceParts.push('ДТЭК Область (Outage-Data-UA)');
+        }
       }
     }
   }

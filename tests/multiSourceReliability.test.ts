@@ -308,6 +308,59 @@ describe('stabilizeRegionSchedules & fetchMultiSourceSchedules', () => {
     expect(bundle.krem['1.1'].today.status).toBe('ScheduleApplies');
     expect(bundle.krem['1.1'].emergencyNote).toBe('У Бучанському районі екстрені відключення.');
   });
+
+  it('falls back to Baskerville42 outage-data-ua (with null fact.update) when both direct DTEK KREM and MrKaktuz are WAF-blocked', async () => {
+    const jsonRes = (body: unknown) =>
+      new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('app.yasno.ua')) {
+          return jsonRes({
+            '1.1': {
+              updatedOn: '2026-12-02T07:44:15+00:00',
+              today: { date: `${TODAY}T00:00:00+02:00`, status: 'ScheduleApplies', slots: [] },
+              tomorrow: { date: `${TOMORROW}T00:00:00+02:00`, status: 'WaitingForSchedule', slots: [] },
+            },
+          });
+        }
+        if (url.includes('mrkaktuz/outages-data') && url.includes('dtek-krem.json')) {
+          return jsonRes({
+            updatedAt: '2026-12-02T10:00:00+02:00',
+            status: { ok: false, code: 'waf_blocked', message: 'Incapsula error 15' },
+            raw: { fact: { update: '01.12.2026 10:02', data: {} } },
+          });
+        }
+        if (url.includes('Baskerville42/outage-data-ua') && url.includes('kyiv-region.json')) {
+          return jsonRes({
+            lastUpdated: '2026-12-02T11:01:39.031Z',
+            attention: { text: 'Відновлено планові графіки. Резервні дані.' },
+            lastUpdateStatus: { ok: true, code: 200 },
+            fact: {
+              update: null,
+              today: TODAY_TS,
+              data: { [String(TODAY_TS)]: { 'GPV2.1': { '4': 'no', '5': 'no' } } },
+            },
+          });
+        }
+        return new Response('not found', { status: 404 });
+      })
+    );
+
+    const bundle = await fetchMultiSourceSchedules(true, {
+      persist: false,
+      fetchDirectKrem: async () => ({ status: 200, bytes: 212, html: '<script src="/_Incapsula_Resource"/>' }),
+    });
+    expect(bundle.krem['2.1'].source).toContain('Outage-Data-UA');
+    expect(bundle.krem['2.1'].today.status).toBe('ScheduleApplies');
+    expect(bundle.krem['2.1'].today.totalOffHours).toBe(2);
+    expect(bundle.krem['2.1'].updatedAt).toBe('02.12.2026 13:01');
+    expect(bundle.krem['2.1'].emergencyNote).toBe('Відновлено планові графіки. Резервні дані.');
+  });
 });
 
 describe('notificationScheduler dedupe hash and midnight diff', () => {

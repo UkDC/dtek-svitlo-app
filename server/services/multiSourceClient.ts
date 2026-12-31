@@ -20,8 +20,11 @@ import {
   MRKAKTUZ_KEM_URL,
   MRKAKTUZ_KREM_URL,
   MrKaktuzJson,
+  OUTAGE_DATA_UA_KREM_URL,
+  OutageDataUaJson,
   RegionSchedulesBundle,
   isMrKaktuzHealthy,
+  isOutageMirrorHealthy,
   parseMrKaktuzBundle,
   parseOutageDataUaBundle,
 } from '../../src/services/clientScheduleApi.ts';
@@ -179,7 +182,7 @@ function loadPreviousSnapshotBundle(): RegionSchedulesBundle | null {
  * Aggregates operational sources:
  * - Kyiv (`kem`): YASNO API v2 canonical primary, MrKaktuz `dtek-kem.json` fallback
  * - Oblast (`krem`): direct `dtek-krem.com.ua` (HTML `DisconSchedule.fact` + `.m-attention__text`) primary,
- *   MrKaktuz `dtek-krem.json` fallback
+ *   MrKaktuz `dtek-krem.json` first fallback, Baskerville42 `outage-data-ua` (`kyiv-region.json`) second fallback
  * Saves the unified RegionSchedulesBundle to state/combined-schedules.json
  */
 export async function fetchMultiSourceSchedules(
@@ -253,6 +256,32 @@ export async function fetchMultiSourceSchedules(
           if (Object.keys(parsedMk).length > 0) {
             krem = parsedMk;
             activeSources.push('MrKaktuz Область');
+          }
+        }
+      }
+    } catch {
+      // ignore -> stabilizeRegionSchedules preserves previous snapshot
+    }
+  }
+
+  // Oblast fallback 2: Baskerville42 outage-data-ua when both direct DTEK KREM and MrKaktuz are blocked
+  if (Object.keys(krem).length === 0) {
+    try {
+      const odRes = await fetch(`${OUTAGE_DATA_UA_KREM_URL}?t=${now}`, {
+        headers: { 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (odRes.ok) {
+        const od = (await odRes.json()) as OutageDataUaJson;
+        if (isOutageMirrorHealthy(od)) {
+          const parsedOd = parseOutageDataUaBundle(
+            od,
+            'krem',
+            'ДТЭК Киевская обл. (Outage-Data-UA)'
+          );
+          if (Object.keys(parsedOd).length > 0) {
+            krem = parsedOd;
+            activeSources.push('Outage-Data-UA Область');
           }
         }
       }
