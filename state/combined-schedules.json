@@ -10693,10 +10693,11 @@
           "off",
           "off",
           "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -10706,7 +10707,6 @@
           "on",
           "on",
           "on",
-          "on",
           "off",
           "off",
           "off",
@@ -10715,10 +10715,10 @@
           "off",
           "off",
           "off",
-          "on",
-          "on",
-          "on",
-          "on"
+          "off",
+          "off",
+          "off",
+          "off"
         ],
         "intervals": [
           {
@@ -10739,40 +10739,48 @@
           },
           {
             "startMinutes": 450,
-            "endMinutes": 870,
+            "endMinutes": 660,
             "start": "07:30",
-            "end": "14:30",
-            "durationHours": 7,
+            "end": "11:00",
+            "durationHours": 3.5,
             "status": "off"
           },
           {
-            "startMinutes": 870,
+            "startMinutes": 660,
+            "endMinutes": 810,
+            "start": "11:00",
+            "end": "13:30",
+            "durationHours": 2.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 810,
+            "endMinutes": 900,
+            "start": "13:30",
+            "end": "15:00",
+            "durationHours": 1.5,
+            "status": "off"
+          },
+          {
+            "startMinutes": 900,
             "endMinutes": 1080,
-            "start": "14:30",
+            "start": "15:00",
             "end": "18:00",
-            "durationHours": 3.5,
+            "durationHours": 3,
             "status": "on"
           },
           {
             "startMinutes": 1080,
-            "endMinutes": 1320,
-            "start": "18:00",
-            "end": "22:00",
-            "durationHours": 4,
-            "status": "off"
-          },
-          {
-            "startMinutes": 1320,
             "endMinutes": 1440,
-            "start": "22:00",
+            "start": "18:00",
             "end": "24:00",
-            "durationHours": 2,
-            "status": "on"
+            "durationHours": 6,
+            "status": "off"
           }
         ],
         "totalOnHours": 11.5,
         "totalOffHours": 12.5,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -10840,10 +10848,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "1.2": {
@@ -10879,12 +10887,12 @@
           "off",
           "off",
           "off",
+          "on",
+          "on",
+          "on",
           "off",
           "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
           "on",
           "on",
           "on",
@@ -10923,18 +10931,34 @@
           },
           {
             "startMinutes": 540,
-            "endMinutes": 900,
+            "endMinutes": 720,
             "start": "09:00",
-            "end": "15:00",
-            "durationHours": 6,
+            "end": "12:00",
+            "durationHours": 3,
             "status": "off"
           },
           {
-            "startMinutes": 900,
+            "startMinutes": 720,
+            "endMinutes": 810,
+            "start": "12:00",
+            "end": "13:30",
+            "durationHours": 1.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 810,
+            "endMinutes": 870,
+            "start": "13:30",
+            "end": "14:30",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 870,
             "endMinutes": 1080,
-            "start": "15:00",
+            "start": "14:30",
             "end": "18:00",
-            "durationHours": 3,
+            "durationHours": 3.5,
             "status": "on"
           },
           {
@@ -10946,9 +10970,9 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 10.5,
-        "totalOffHours": 13.5,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 12.5,
+        "totalOffHours": 11.5,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -11016,10 +11040,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "2.1": {
@@ -11051,15 +11075,15 @@
           "on",
           "on",
           "on",
+          "off",
+          "off",
+          "off",
+          "off",
           "on",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
-          "off",
+          "on",
+          "on",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -11091,26 +11115,26 @@
           },
           {
             "startMinutes": 90,
-            "endMinutes": 630,
+            "endMinutes": 600,
             "start": "01:30",
-            "end": "10:30",
-            "durationHours": 9,
+            "end": "10:00",
+            "durationHours": 8.5,
             "status": "on"
           },
           {
-            "startMinutes": 630,
-            "endMinutes": 870,
-            "start": "10:30",
-            "end": "14:30",
-            "durationHours": 4,
+            "startMinutes": 600,
+            "endMinutes": 720,
+            "start": "10:00",
+            "end": "12:00",
+            "durationHours": 2,
             "status": "off"
           },
           {
-            "startMinutes": 870,
+            "startMinutes": 720,
             "endMinutes": 1050,
-            "start": "14:30",
+            "start": "12:00",
             "end": "17:30",
-            "durationHours": 3,
+            "durationHours": 5.5,
             "status": "on"
           },
           {
@@ -11122,9 +11146,9 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 12,
-        "totalOffHours": 12,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 14,
+        "totalOffHours": 10,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -11192,10 +11216,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "2.2": {
@@ -11229,14 +11253,6 @@
           "off",
           "off",
           "off",
-          "off",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
-          "on",
           "on",
           "on",
           "on",
@@ -11244,6 +11260,12 @@
           "on",
           "off",
           "off",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
+          "on",
           "off",
           "off",
           "off",
@@ -11253,8 +11275,10 @@
           "off",
           "off",
           "off",
-          "off",
-          "off"
+          "on",
+          "on",
+          "on",
+          "on"
         ],
         "intervals": [
           {
@@ -11275,32 +11299,56 @@
           },
           {
             "startMinutes": 540,
-            "endMinutes": 690,
+            "endMinutes": 660,
             "start": "09:00",
-            "end": "11:30",
-            "durationHours": 2.5,
+            "end": "11:00",
+            "durationHours": 2,
             "status": "off"
           },
           {
-            "startMinutes": 690,
+            "startMinutes": 660,
+            "endMinutes": 810,
+            "start": "11:00",
+            "end": "13:30",
+            "durationHours": 2.5,
+            "status": "on"
+          },
+          {
+            "startMinutes": 810,
+            "endMinutes": 870,
+            "start": "13:30",
+            "end": "14:30",
+            "durationHours": 1,
+            "status": "off"
+          },
+          {
+            "startMinutes": 870,
             "endMinutes": 1050,
-            "start": "11:30",
+            "start": "14:30",
             "end": "17:30",
-            "durationHours": 6,
+            "durationHours": 3,
             "status": "on"
           },
           {
             "startMinutes": 1050,
-            "endMinutes": 1440,
+            "endMinutes": 1320,
             "start": "17:30",
-            "end": "24:00",
-            "durationHours": 6.5,
+            "end": "22:00",
+            "durationHours": 4.5,
             "status": "off"
+          },
+          {
+            "startMinutes": 1320,
+            "endMinutes": 1440,
+            "start": "22:00",
+            "end": "24:00",
+            "durationHours": 2,
+            "status": "on"
           }
         ],
-        "totalOnHours": 13,
-        "totalOffHours": 11,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 14.5,
+        "totalOffHours": 9.5,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -11368,10 +11416,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "3.1": {
@@ -11405,7 +11453,7 @@
           "on",
           "on",
           "on",
-          "off",
+          "on",
           "off",
           "off",
           "off",
@@ -11451,18 +11499,18 @@
           },
           {
             "startMinutes": 240,
-            "endMinutes": 660,
+            "endMinutes": 690,
             "start": "04:00",
-            "end": "11:00",
-            "durationHours": 7,
+            "end": "11:30",
+            "durationHours": 7.5,
             "status": "on"
           },
           {
-            "startMinutes": 660,
+            "startMinutes": 690,
             "endMinutes": 1110,
-            "start": "11:00",
+            "start": "11:30",
             "end": "18:30",
-            "durationHours": 7.5,
+            "durationHours": 7,
             "status": "off"
           },
           {
@@ -11482,9 +11530,9 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 11,
-        "totalOffHours": 13,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 11.5,
+        "totalOffHours": 12.5,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -11552,10 +11600,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "3.2": {
@@ -11589,7 +11637,7 @@
           "on",
           "on",
           "on",
-          "off",
+          "on",
           "off",
           "off",
           "off",
@@ -11635,18 +11683,18 @@
           },
           {
             "startMinutes": 270,
-            "endMinutes": 660,
+            "endMinutes": 690,
             "start": "04:30",
-            "end": "11:00",
-            "durationHours": 6.5,
+            "end": "11:30",
+            "durationHours": 7,
             "status": "on"
           },
           {
-            "startMinutes": 660,
+            "startMinutes": 690,
             "endMinutes": 1110,
-            "start": "11:00",
+            "start": "11:30",
             "end": "18:30",
-            "durationHours": 7.5,
+            "durationHours": 7,
             "status": "off"
           },
           {
@@ -11666,9 +11714,9 @@
             "status": "off"
           }
         ],
-        "totalOnHours": 10.5,
-        "totalOffHours": 13.5,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 11,
+        "totalOffHours": 13,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -11736,10 +11784,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "4.1": {
@@ -11836,7 +11884,7 @@
         ],
         "totalOnHours": 13.5,
         "totalOffHours": 10.5,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -11904,10 +11952,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "4.2": {
@@ -12020,7 +12068,7 @@
         ],
         "totalOnHours": 14,
         "totalOffHours": 10,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -12088,10 +12136,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "5.1": {
@@ -12180,7 +12228,7 @@
         ],
         "totalOnHours": 16.5,
         "totalOffHours": 7.5,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -12248,10 +12296,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "5.2": {
@@ -12284,7 +12332,7 @@
           "on",
           "on",
           "on",
-          "off",
+          "on",
           "on",
           "on",
           "on",
@@ -12331,26 +12379,10 @@
           },
           {
             "startMinutes": 330,
-            "endMinutes": 630,
-            "start": "05:30",
-            "end": "10:30",
-            "durationHours": 5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 660,
-            "start": "10:30",
-            "end": "11:00",
-            "durationHours": 0.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 660,
             "endMinutes": 840,
-            "start": "11:00",
+            "start": "05:30",
             "end": "14:00",
-            "durationHours": 3,
+            "durationHours": 8.5,
             "status": "on"
           },
           {
@@ -12370,9 +12402,9 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 17.5,
-        "totalOffHours": 6.5,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 18,
+        "totalOffHours": 6,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -12440,10 +12472,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "6.1": {
@@ -12476,7 +12508,7 @@
           "on",
           "on",
           "on",
-          "off",
+          "on",
           "on",
           "on",
           "on",
@@ -12531,26 +12563,10 @@
           },
           {
             "startMinutes": 480,
-            "endMinutes": 630,
-            "start": "08:00",
-            "end": "10:30",
-            "durationHours": 2.5,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 660,
-            "start": "10:30",
-            "end": "11:00",
-            "durationHours": 0.5,
-            "status": "off"
-          },
-          {
-            "startMinutes": 660,
             "endMinutes": 870,
-            "start": "11:00",
+            "start": "08:00",
             "end": "14:30",
-            "durationHours": 3.5,
+            "durationHours": 6.5,
             "status": "on"
           },
           {
@@ -12570,9 +12586,9 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 11.5,
-        "totalOffHours": 12.5,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 12,
+        "totalOffHours": 12,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -12640,10 +12656,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     },
     "6.2": {
@@ -12676,8 +12692,8 @@
           "on",
           "on",
           "on",
-          "off",
-          "off",
+          "on",
+          "on",
           "on",
           "on",
           "on",
@@ -12731,26 +12747,10 @@
           },
           {
             "startMinutes": 270,
-            "endMinutes": 630,
-            "start": "04:30",
-            "end": "10:30",
-            "durationHours": 6,
-            "status": "on"
-          },
-          {
-            "startMinutes": 630,
-            "endMinutes": 690,
-            "start": "10:30",
-            "end": "11:30",
-            "durationHours": 1,
-            "status": "off"
-          },
-          {
-            "startMinutes": 690,
             "endMinutes": 870,
-            "start": "11:30",
+            "start": "04:30",
             "end": "14:30",
-            "durationHours": 3,
+            "durationHours": 10,
             "status": "on"
           },
           {
@@ -12770,9 +12770,9 @@
             "status": "on"
           }
         ],
-        "totalOnHours": 14.5,
-        "totalOffHours": 9.5,
-        "updatedAt": "01.01.2027 09:25"
+        "totalOnHours": 15.5,
+        "totalOffHours": 8.5,
+        "updatedAt": "01.01.2027 10:01"
       },
       "tomorrow": {
         "dateKey": "2027-01-02",
@@ -12840,10 +12840,10 @@
         ],
         "totalOnHours": 24,
         "totalOffHours": 0,
-        "updatedAt": "01.01.2027 09:25"
+        "updatedAt": "01.01.2027 10:01"
       },
       "source": "ДТЭК Киевская обл. (Outage-Data-UA)",
-      "updatedAt": "01.01.2027 09:25",
+      "updatedAt": "01.01.2027 10:01",
       "emergencyNote": "Плановий графік із резервного джерела."
     }
   },
@@ -12923,6 +12923,6 @@
     "6.1",
     "6.2"
   ],
-  "fetchedAt": "2027-01-01T07:30:44.347Z",
+  "fetchedAt": "2027-01-01T08:05:50.107Z",
   "sourceLabel": "YASNO API v2 + Outage-Data-UA Область"
 }
